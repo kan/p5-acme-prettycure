@@ -1,27 +1,40 @@
-cover_db
-META.yml
-MYMETA.yml
-MYMETA.json
-Makefile
-blib
-inc
-pm_to_blib
-MANIFEST
-Makefile.old
-nytprof.out
-MANIFEST.bak
-*.sw[po]
-Build
-_build/
-.build
-_build_params
+# Made by Build.PL / Minilla
+/.build/
+/_build/
 /Build
-!Build/
-!META.json
-/Acme-PrettyCure-*
-/.build
+/Build.bat
+/blib
+/Makefile
+/pm_to_blib
 /_build_params
-!LICENSE
+MYMETA.*
+META.yml
+MANIFEST
+MANIFEST.bak
+/Acme-PrettyCure-*
+
+# The dependencies installed by cpm / carton (local544/: those of a Perl 5.44 of its own)
+/carton.lock
+/.carton/
 /local/
 /local544/
+
+# Profiling and coverage
+nytprof.out
+nytprof/
+cover_db/
+
+# Editors and compilers
+*.bak
+*.old
+*~
+*.swp
+*.swo
+*.o
+*.obj
+
+# Secrets and local settings: the PAUSE credentials of the old manual upload, and the uid / gid of
+# docker-compose.yml (AGENTS.md)
+.envrc
 /.env
+.pause
