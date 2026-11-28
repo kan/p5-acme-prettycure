@@ -75,6 +75,33 @@ jobs:
           # the Imager it builds dies when loaded: the tests that draw with Imager are skipped there (#21).
           ACME_PRETTYCURE_SKIP_IMAGER: ${{ runner.os == 'Windows' && '1' || '' }}
 
+  # The coverage of the tests, sent to Coveralls with Devel::Cover::Report::Coveralls (the module of the
+  # author; #21). The repository is enabled on coveralls.io; GITHUB_TOKEN is the token there.
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: perl:5.44
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # The checkout belongs to another user than the container's root, and the report runs git.
+      - name: Configure git
+        run: git config --system --add safe.directory '*'
+      - name: Install dependencies
+        run: |
+          cpanm --quiet --notest --installdeps --with-configure .
+          cpanm --quiet --notest Devel::Cover Devel::Cover::Report::Coveralls
+      - name: Test with Devel::Cover
+        env:
+          HARNESS_PERL_SWITCHES: -MDevel::Cover=+ignore,^t/
+        run: prove -l -r t
+      - name: Send the coverage to Coveralls
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: cover -report coveralls
+
   # The author tests of xt/ (Perl::Critic, with xt/perlcriticrc).
   author:
     runs-on: ubuntu-latest
