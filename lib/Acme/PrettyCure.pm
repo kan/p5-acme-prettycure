@@ -22,7 +22,7 @@ $SERIES{FiveGoGo} = [ @{ $SERIES{Five} },  'MilkyRose' ];
 $SERIES{AllStar} = [
     @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
     @{ $SERIES{Fresh} }, @{ $SERIES{HeartCatch} }, @{ $SERIES{Suite} },
-    @{ $SERIES{Smile} },
+    @{ $SERIES{Smile} }, @{ $SERIES{DokiDoki} },
 ];
 $SERIES{AllStarDX1} = [
     @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
