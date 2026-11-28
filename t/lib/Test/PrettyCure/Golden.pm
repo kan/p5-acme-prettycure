@@ -41,7 +41,9 @@ sub collect {
                 or $error .= 'die: ' . ($@ =~ s/ at \S+ line \d+\.?\n\z//r =~ s/\n\z//r);
         }
         close $out;
-        my %r = (output => decode_utf8($output));
+        # CureHeart calls out to the user by name: the name is the user's, not a part of the record.
+        my $user = scalar(getpwuid $>) // $ENV{USER} // $ENV{LOGNAME} // 'だれか';
+        my %r = (output => decode_utf8($output) =~ s/悲しい\Q$user\Eさん/悲しい{user}さん/gr);
         $r{error} = $error if defined $error;
         return \%r;
     }
