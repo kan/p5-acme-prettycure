@@ -203,7 +203,8 @@ jobs:
       - name: Build the image
         run: docker compose build
       # -T: no tty on the runner (docker-compose.yml asks for one, for the terminal).
+      # With recommends: Imager::File::GIF is built against the libgif-dev of the Dockerfile.
       - name: Install the dependencies
-        run: docker compose run --rm -T perl cpm install --with-test --with-configure
+        run: docker compose run --rm -T perl cpm install --top-level-relationship requires,recommends
       - name: Test
         run: docker compose run --rm -T perl prove -lr t

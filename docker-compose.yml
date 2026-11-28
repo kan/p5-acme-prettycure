@@ -1,6 +1,6 @@
 # The development container (AGENTS.md, "テスト"):
 #
-#   docker compose run --rm perl cpm install --with-test --with-configure --with-develop
+#   docker compose run --rm perl cpm install --top-level-relationship requires,recommends
 #   docker compose run --rm perl prove -lr t
 services:
   perl:

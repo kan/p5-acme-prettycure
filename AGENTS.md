@@ -51,7 +51,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 `Dockerfile`（公式の `perl:5.44` に cpm を足したもの）からビルドされる。
 
 ```sh
-docker compose run --rm perl cpm install --with-test --with-configure --with-develop  # 依存を入れる（下のボリューム）
+docker compose run --rm perl cpm install --top-level-relationship requires,recommends  # 依存を入れる（下のボリューム）
 docker compose run --rm perl prove -lr t      # 全テスト
 docker compose run --rm perl prove -l xt      # author tests（Perl::Critic、POD、META.json）
 docker compose run --rm perl minil build      # 生成物の作り直し（下の「生成物」）
@@ -63,6 +63,9 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
   ボリュームの所有者は作ったときの uid のまま変わらないので、作った後なら `docker compose down -v` で
   消してから入れ直す
 - 依存は名前付きボリューム `perl-local-5.44` に入る（repo の `local/` ではない）
+- cpm は既定で全 phase（configure、test、develop など）を入れる。`recommends` は既定では入らないので、
+  `--top-level-relationship requires,recommends` で足す。JPEG と GIF の画像を読む Imager::File::JPEG と
+  Imager::File::GIF は `recommends` にある（GIF に要る `libgif-dev` は `Dockerfile` が入れる）
 - コンテナの `HOME` は同じボリュームの中の `/app/local/.home`。`cpm install` が失敗したら、
   `docker compose run --rm perl cat /app/local/.home/.perl-cpm/build.log` でログを読む
 - カバレッジは `HARNESS_PERL_SWITCHES=-MDevel::Cover=+ignore,^t/ prove -lr t` の後に `cover`
