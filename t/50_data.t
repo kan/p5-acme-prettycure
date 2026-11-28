@@ -93,6 +93,53 @@ subtest 'teams of the movies' => sub {
     }
 };
 
+subtest 'more about the girls' => sub {
+    for my $name (sort keys %girl) {
+        my $g = $data->girl($name);
+        ok($g->{color} >= 0 && $g->{color} <= 255, "$name: color is 0 to 255")
+            if defined $g->{color};
+
+        # Her buddy is a girl of the same series (or another form of one).
+        if (my $needs = $g->{needs}) {
+            is(
+                $data->girl(root($needs->{buddy}))->{series} // '',
+                $data->girl(root($name))->{series} // '',
+                "$name: her buddy $needs->{buddy} is of her series"
+            );
+        }
+
+        # A girl who transforms with her series is one of its members (another form of a girl and
+        # a girl who transforms alone, as CureFlower, need not be).
+        next if $g->{isa} || ($g->{transform} // '') eq 'alone' || !defined $g->{series};
+        ok(
+            (grep { $_ eq $name } $data->members($g->{series})),
+            "$name is a member of her series $g->{series}"
+        );
+    }
+
+    my $allstar = $data->team('AllStar')->{allstar};
+    for my $group (@$allstar) {
+        my @names = ref $group ? @$group : $data->members($group);
+        ok(@names && !(grep { !$girl{$_} } @names),
+            'AllStar transforms ' . (ref $group ? "@$group" : $group));
+    }
+};
+
+# Perl keeps the last of two pairs with the same key, without a word: a girl or a series written twice
+# in Data.pm (by a copy and paste in a pull request) would be lost. The names are read from the source.
+subtest 'no name twice in Data.pm' => sub {
+    open my $fh, '<:encoding(UTF-8)', 'lib/Acme/PrettyCure/Data.pm' or die $!;
+    my ($hash, %count);
+    while (<$fh>) {
+        $hash = $1    if /^my %(SERIES|TEAMS|GIRLS) = \(/;
+        $hash = undef if /^\);/;
+        $count{"$hash $1"}++ if $hash && /^    (\w+) => \{/;
+    }
+    ok(scalar(keys %count) > 50, 'the names are read');
+    my @twice = grep { $count{$_} > 1 } sort keys %count;
+    is(\@twice, [], 'each series, team and girl once');
+};
+
 subtest 'class files' => sub {
     my @files =
         map { s{\Alib/Acme/PrettyCure/Girl/(\w+)\.pm\z}{$1}r } glob 'lib/Acme/PrettyCure/Girl/*.pm';

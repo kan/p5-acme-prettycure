@@ -61,24 +61,37 @@ Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
 
 =head1 SYNOPSIS
 
+  use v5.44;
   use Acme::PrettyCure;
 
-  # retrieve member on their teams
-  my @allstar =  Acme::PrettyCure->girls('AllStar');    # retrieve all
-  my @allstar1 = Acme::PrettyCure->girls('AllStarDX1'); # retrieve first .. fresh
-  my @allstar2 = Acme::PrettyCure->girls('AllStarDX2'); # retrieve first .. heart_catch
-  my @first    = Acme::PrettyCure->girls;
-  my @mh       = Acme::PrettyCure->girls('MaxHeart');
-  my @ss       = Acme::PrettyCure->girls('SplashStar');
+  # チームのメンバー
+  my @first    = Acme::PrettyCure->girls;                # ふたりはプリキュア
   my @five     = Acme::PrettyCure->girls('Five');
+  my @allstar  = Acme::PrettyCure->girls('AllStar');     # オールスターズ
 
-  my $hc = Acme::PrettyCure->now; # retrieve active team members
+  # 変身
+  my ($tsubomi, @buddies) = Acme::PrettyCure->girls('HeartCatch');
+  say $tsubomi->name;                 # 花咲つぼみ
+  $tsubomi->transform(@buddies);      # プリキュア・オープンマイハート!!!! ...
+  say $tsubomi->name;                 # キュアブロッサム
+
+  # 放送中の作品のメンバー（日付も渡せる）
+  my @now  = Acme::PrettyCure->now;
+  my @then = Acme::PrettyCure->now(on => '2010-03-01');   # ハートキャッチ
+
+  # 作品と妖精
+  my $work = Acme::PrettyCure->work('HeartCatch');
+  say $work->title;                   # ハートキャッチプリキュア!
+  say $tsubomi->fairy->name;          # シプレ
+
+  # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
+  $tsubomi->image;
 
 =head1 DESCRIPTION
 
-"Acme::PrettyCure" is most famous Japanese battle heroine.
+日本のアニメ「プリキュア」シリーズのキャラクター、チーム、作品を、Perl のオブジェクトとして扱うモジュールです。変身すると、名乗りと決め台詞を端末に（色付きで）出します。
 
-http://en.wikipedia.org/wiki/Pretty_Cure
+L<https://ja.wikipedia.org/wiki/プリキュアシリーズ>
 
 =head1 REQUIREMENTS（動作環境）
 
@@ -102,36 +115,88 @@ Moo は使わず、Perl 本体の C<feature 'class'> で書いています。キ
 
 =back
 
+=head1 使っている Perl の機能
+
+誇らしげに並べます。（試験的）は C<use experimental> で警告を止めて使っているものです。
+
+=over 4
+
+=item * C<use v5.44>（5.44）
+
+全部のファイルの先頭。strict、warnings、say、シグネチャなどがまとめて有効になる。C<1;> で終わらなくてよい（C<module_true>、5.38）ので、キャラクターごとのクラスは本当に 1 行
+
+=item * C<class> / C<field> / C<method> / C<ADJUST> / C<:isa> / C<:param>（5.38、試験的）
+
+L<Acme::PrettyCure::Girl>、L<Acme::PrettyCure::Team>、L<Acme::PrettyCure::Work>、L<Acme::PrettyCure::Fairy>、L<Acme::PrettyCure::Image> と、キャラクターごとのクラス。作品ごとの変身の流れは、ロールの代わりに C<Team> を C<:isa> で継いだクラス（futari / each / chain）
+
+=item * C<field :reader>、フィールドの初期値での C<__CLASS__>（5.40）
+
+キャラクターは、C<__CLASS__> から自分のデータを引く。ブライトのように別の姿のクラスでも、利用者のサブクラスでも
+
+=item * C<my method> と C<< ->& >>（5.42）
+
+外から呼べないメソッド（作品の日付の読み取り、別の姿の元の子）
+
+=item * C<any> 演算子（5.42、試験的）
+
+相方がいるか、別の姿か。List::MoreUtils の代わり
+
+=item * 名前付き引数のシグネチャ（5.44、試験的）
+
+C<< now(on => $day) >>、C<< image(protocol => 'kitty', width => 20) >>。知らない名前を渡すと死ぬ
+
+=item * C<defer>（5.36、試験的）
+
+端末に DA1 を問い合わせた後、端末の設定を必ず元に戻す
+
+=item * C<builtin::true> / C<false> / C<is_bool> / C<load_module> / C<indexed>（5.36〜5.40）
+
+C<is_precure> の真偽値、クラスの読み込み（UNIVERSAL::require の代わり）、Kitty の画像の分割
+
+=item * 複数変数の C<foreach>（5.36）、C<isa> 演算子（5.36）
+
+=back
+
+使いたかったが、まだ使えていないもの:
+
+=over 4
+
+=item * 複数変数の C<foreach> と参照エイリアス C<foreach my ($k, \%v) (%h)>（5.44、試験的）
+
+5.44.0 では、同じループを 2 回目に通ると死ぬ。直ったら C<t/90_perl_features.t> の TODO が通るので、そこで使い始める
+
+=back
+
 =head1 METHODS
 
 =head2 girls
 
-  my @precures = Acme::PrettyCure->girls('AllStar');
+  my @girls = Acme::PrettyCure->girls('AllStar');
 
-returns the girls of the team, as C<Acme::PrettyCure::Girl> objects.
+チーム（作品、またはオールスターズ映画のチーム）のメンバーを、L<Acme::PrettyCure::Girl> のオブジェクトで返す。チームを省くと C<First>（ふたりはプリキュア）。チームの名前は C<all_series> で分かる。
 
 =head2 members
 
-  alias of girls.
+C<girls> と同じ。
 
 =head2 tv_series
 
-  my @tv_series_names = Acme::PrettyCure->tv_series;
+  my @names = Acme::PrettyCure->tv_series;
+
+テレビシリーズの名前を、放送の順に返す。
 
 =head2 all_series
 
-tv series with all movies.
+  my @names = Acme::PrettyCure->all_series;
 
-  my @all_series_names = Acme::PrettyCure->all_series;
+テレビシリーズと、オールスターズ映画のチームの名前を返す。
 
 =head2 now
 
   my @girls = Acme::PrettyCure->now;
-  my @girls = Acme::PrettyCure->now(on => '2010-03-01');   # HeartCatch
+  my @girls = Acme::PrettyCure->now(on => '2010-03-01');   # ハートキャッチ
 
-returns the girls of the series on air today, or on the day of C<on> (a C<Time::Piece>, or
-YYYY-MM-DD). Between two series, or after the last series in the data, the series aired last before
-the day; before the first one, none.
+今日（または C<on> の日。C<Time::Piece> か YYYY-MM-DD）に放送中の作品のメンバーを返す。作品と作品の間の日や、データにある最後の作品より後の日は、その前の作品。最初の作品より前の日は、空。
 
 =head2 work
 
@@ -140,13 +205,27 @@ the day; before the first one, none.
   say $work->first_aired->ymd;    # 2010-02-07
   my @fairies = $work->fairies;   # シプレ, コフレ, ポプリ, コロン
 
-returns the TV series, as an C<Acme::PrettyCure::Work> object.
+作品を L<Acme::PrettyCure::Work> のオブジェクトで返す。
 
 =head2 works
 
   my @works = Acme::PrettyCure->works;
 
-returns all the TV series, in the order they were on air.
+すべての作品を、放送の順に返す。
+
+=head2 allstar
+
+  Acme::PrettyCure->allstar;
+
+オールスターズの全員が、作品ごとに変身する。
+
+=head1 キャラクター
+
+キャラクターは L<Acme::PrettyCure::Girl> のオブジェクト（クラスは C<Acme::PrettyCure::Girl::CureXxx>）。C<name>、C<human_name>、C<precure_name>、C<transform>、C<fairy>、C<form> / C<powerup>、C<image> などは、そちらを見てください。
+
+=head1 データ
+
+作品、チーム、キャラクターの情報は L<Acme::PrettyCure::Data> にあります。新しい作品を足すのは、そこへの追記と、キャラクターごとのクラスのファイル（C<author/generate-girls.pl> が作る）と、テストだけです。データの整合性は C<t/50_data.t> が確かめます。
 
 =head1 AUTHOR
 

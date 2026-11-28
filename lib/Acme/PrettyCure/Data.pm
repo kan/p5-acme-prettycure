@@ -619,3 +619,23 @@ sub members ($class, $name) {
 }
 
 1;
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Data - プリキュアの作品、チーム、キャラクターのデータ
+
+=head1 DESCRIPTION
+
+作品（C<%SERIES>）、オールスターズ映画のチーム（C<%TEAMS>）、キャラクター（C<%GIRLS>）を、依存の無い Perl のデータとして持つ。項目の意味は、このファイルのコメントにある。
+
+新しい作品を足すときは、ここに作品とキャラクターを足し、C<perl -Ilib author/generate-girls.pl> でキャラクターごとのクラスのファイルを作り、テストを足す。C<t/50_data.t> が整合性（必須の項目、参照先があるか、放送期間が重ならないか、名前の重複など）を確かめる。手順は C<AGENTS.md>。
+
+=head1 FUNCTIONS
+
+C<series($name)>、C<series_names>（放送の順）、C<team($name)>、C<team_names>、C<girl($name)>（別の姿は元の子のデータと合わせて）、C<girl_names>、C<members($name)>（作品またはチームのキャラクターの名前）。
+
+=cut

@@ -68,3 +68,22 @@ sub slurp ($file) {
 }
 
 1;
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Image - キャラクターの画像の取得とキャッシュ
+
+=head1 SYNOPSIS
+
+  my $image  = Acme::PrettyCure::Image->new(url => $girl->image_url);
+  my $imager = $image->imager;    # Imager のオブジェクト
+
+=head1 DESCRIPTION
+
+画像を HTTP::Tiny で取り（HTTPS には IO::Socket::SSL）、C<$XDG_CACHE_HOME/acme-prettycure>（C<~/.cache/acme-prettycure>）に置く。2 回目からはそこから読む。C<http>（HTTP::Tiny と同じ C<get> を持つもの）と C<cache_dir> を渡せる。端末に出すのは L<Acme::PrettyCure::Image::Terminal>。
+
+=cut
