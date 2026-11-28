@@ -1,0 +1,34 @@
+name: publish
+
+# Ships a tagged version to CPAN. Started by `tagpr.yml` with `workflow_dispatch` on the tag it made (a
+# tag pushed with GITHUB_TOKEN does not start `push: tags`). `push: tags` is for a tag pushed by hand.
+# The jobs are the shared workflow of kan/tagpr-scripts ("The CPAN publish workflow" of
+# scripts/tagpr/README.md): test, `minil dist`, upload to PAUSE, then the GitHub release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# One run per tag, never cancelled. A run stopped after the upload leaves a version on CPAN with no
+# GitHub release.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  publish:
+    # The same commit as scripts/tagpr/ (the tagpr-subtree job of ci.yml checks it)
+    uses: kan/tagpr-scripts/.github/workflows/publish-cpan.yml@9e5100de49478db963b03e9ecbd270bc05ccda4f
+    permissions:
+      contents: write  # read the repository, create the release
+    # The PAUSE credentials are in the `cpan` environment of this repository (RELEASE.md)
+    secrets: inherit
+    with:
+      # `-I.`: the tests load t/Utils.pm as `t::Utils` (as in ci.yml)
+      test: prove -l -I. -r t
+      # Build.PL is made for Module::Build::Tiny (module_maker of minil.toml)
+      cpanm-modules: Module::Build::Tiny
+      # The Perl of ci.yml
+      perl-version: '5.44'
