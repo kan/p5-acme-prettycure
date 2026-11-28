@@ -48,6 +48,14 @@ subtest 'girls' => sub {
             );
         }
         ok(length $g->{fairy}, "$name: her fairy has a name") if exists $g->{fairy};
+
+        # The images are on the official site, over HTTPS. Whether they are still there is checked
+        # by hand in the pull requests that update the data (AGENTS.md).
+        like(
+            $g->{image_url},
+            qr{\Ahttps://www\.toei-anim\.co\.jp/\S+\.(?:jpe?g|gif|png)\z},
+            "$name: image_url is an image of the official site"
+        ) if length $g->{image_url};
     }
 };
 

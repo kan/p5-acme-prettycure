@@ -24,6 +24,9 @@ like(
 );
 delete $golden->{is_precure_invalid}{error};
 
+# The images moved on the official site, so the URLs are new ones (t/50_data.t checks them).
+delete $_->{image_url} for values $now->{girl}->%*, values $golden->{girl}->%*;
+
 for my $key (sort keys %$golden) {
     is($now->{$key}, $golden->{$key}, $key);
 }

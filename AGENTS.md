@@ -55,6 +55,16 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
   `t/50_data.t` が、データとファイルが合っているかを確かめる
 - `t/data/golden.json` は 1.0.0 の振る舞いの記録（`author/record-golden.pl`）。作り直さない
 
+## キャラクターの画像
+
+- 画像は配布物に含めず、`image_url`（公式サイトのキャラクター紹介の画像）から実行時に取得し、
+  `~/.cache/acme-prettycure/` に保存する
+- 公式サイトは過去の作品の画像を移すことがある（スマイルとドキドキは `/tv/precure/` から
+  `/tv/smile_precure/` と `/tv/dokidoki_precure/` へ移った）。**データを更新する PR では、
+  `perl -Ilib author/check-image-urls.pl` で、すべての画像がまだあるかを確かめる**（ネットワークが要る）。
+  消えていたら、公式サイトで新しい場所を探して直す
+- テストはネットワークに出ない（HTTP はモック）
+
 ## 変更とリリース
 
 - `master` へ直接 push しない。ブランチを切って PR で入れる

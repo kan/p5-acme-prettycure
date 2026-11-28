@@ -3,11 +3,12 @@
 requires 'perl' => '5.044';
 requires 'Time::Piece';
 
-# For `image`. It is rewritten in a later step of #8, with HTTP::Tiny and without these.
+# For `image`: fetched with HTTP::Tiny (core) over HTTPS, read and scaled with Imager.
 requires 'Imager';
-requires 'Furl';
-requires 'Cache::LRU';
-requires 'Net::DNS::Lite';
+requires 'IO::Socket::SSL', '1.968';
+# Most of the images are JPEG or GIF. These need libjpeg and giflib on the system.
+recommends 'Imager::File::JPEG';
+recommends 'Imager::File::GIF';
 
 on 'configure' => sub {
     requires 'Module::Build::Tiny';

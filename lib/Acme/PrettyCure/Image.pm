@@ -1,0 +1,70 @@
+use v5.44;
+use utf8;
+use experimental qw(class);
+
+# The image of a girl, from the URL in Acme::PrettyCure::Data: fetched over HTTP(S) once, and kept in
+# the cache directory (XDG_CACHE_HOME, ~/.cache by default) after that. The images are not part of the
+# distribution.
+class Acme::PrettyCure::Image;
+
+use File::Spec;
+use File::Path  qw(make_path);
+use File::Temp  ();
+use Digest::MD5 qw(md5_hex);
+
+field $url :param :reader;
+
+# An HTTP::Tiny, or anything with its `get` (the tests give one of their own).
+field $http :param = undef;
+
+field $cache_dir :param :reader = default_cache_dir();
+
+# $XDG_CACHE_HOME/acme-prettycure, or ~/.cache/acme-prettycure.
+sub default_cache_dir () {
+    my $base =
+        $ENV{XDG_CACHE_HOME} || File::Spec->catdir($ENV{HOME} // File::Spec->tmpdir, '.cache');
+    return File::Spec->catdir($base, 'acme-prettycure');
+}
+
+# The file of the image in the cache: named by the URL, with its extension.
+method cache_file {
+    my ($ext) = $url =~ m{(\.[A-Za-z0-9]+)(?:\?.*)?\z};
+    return File::Spec->catfile($cache_dir, md5_hex($url) . lc($ext // ''));
+}
+
+# The bytes of the image, from the cache or else fetched (and then kept in the cache).
+method bytes {
+    my $file = $self->cache_file;
+    return slurp($file) if -s $file;
+
+    require HTTP::Tiny;
+    $http //= HTTP::Tiny->new(agent => 'Acme-PrettyCure/' . ($Acme::PrettyCure::VERSION // 'dev'));
+    my $res = $http->get($url);
+    die "can't get $url: $res->{status} $res->{reason}\n" unless $res->{success};
+
+    # Written to a file of its own first: a fetch cut off halfway is never taken from the cache.
+    make_path($cache_dir);
+    my $tmp = File::Temp->new(DIR => $cache_dir, UNLINK => 0);
+    binmode $tmp;
+    print {$tmp} $res->{content};
+    close $tmp or die "$tmp: $!";
+    rename "$tmp", $file or die "$file: $!";
+    return $res->{content};
+}
+
+# The image, as an Imager object. The format is told from the bytes; JPEG and GIF need the
+# Imager::File::JPEG and Imager::File::GIF plugins (and libjpeg and giflib).
+method imager {
+    require Imager;
+    my $img = Imager->new;
+    $img->read(data => $self->bytes) or die "can't read the image of $url: " . $img->errstr . "\n";
+    return $img;
+}
+
+sub slurp ($file) {
+    open my $fh, '<:raw', $file or die "$file: $!";
+    local $/;
+    return scalar <$fh>;
+}
+
+1;

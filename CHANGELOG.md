@@ -12,6 +12,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `now` is the series on air on a day, from the days each series was on air, and takes `on => $day`; after the last series in the data, it is the last one (#8)
 - `work` and `works` give the TV series (Acme::PrettyCure::Work): the title, the days on air, the number of episodes, the girls and the fairies (#8)
 - `fairy` of a girl is her partner fairy (Acme::PrettyCure::Fairy), and `form` and `forms` give her other forms; `powerup` is her first other form (#8)
+- **Breaking:** `image` draws the image in the terminal itself, by the Kitty graphics protocol, the inline images of iTerm2, Sixel, or 24-bit colors and half blocks, as the terminal has (`protocol => ...` to choose), `width` cells wide; aview is no longer used. The image is fetched over HTTPS with HTTP::Tiny and kept in `~/.cache/acme-prettycure`; Furl, Net::DNS::Lite and Cache::LRU are no longer needed (#8)
+- The images of the girls of Smile and DokiDoki, which moved on the official site, are found again, and CureBerry shows her own image instead of CurePeach's (#8)
 - **Breaking:** `is_precure` returns a boolean (`true` or `false`) instead of 1 or 0, and also takes one (#8)
 
 ## [1.0.0] - 2026-11-28
