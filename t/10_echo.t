@@ -1,6 +1,7 @@
 use strict;
 use warnings;
 use utf8;
+use Test::More;
 use t::Utils;
 
 use Acme::PrettyCure::Girl::CureEcho;
