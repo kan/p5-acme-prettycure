@@ -10,6 +10,12 @@ FROM perl:5.44
 ARG UID=1000
 ARG GID=1000
 
+# giflib's headers, for Imager::File::GIF (recommended by cpanfile; the images of some girls are GIF).
+# libjpeg-dev, for Imager::File::JPEG, is in the image already.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgif-dev \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN cpanm --quiet --notest App::cpm \
     && mkdir -p /app/local/.home \
     && chown -R "$UID:$GID" /app/local
