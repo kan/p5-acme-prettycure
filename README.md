@@ -38,7 +38,7 @@ http://en.wikipedia.org/wiki/Pretty\_Cure
 
 # METHODS
 
-## members
+## girls
 
 ```perl
 my @precures = Acme::PrettyCure->girls('AllStar');
@@ -75,8 +75,10 @@ returns team girls when now on air.
 # AUTHOR
 
 Kan Fushihara &lt;kan.fushihara at gmail.com>
-Kazuhiro Osawa &lt;ko@yappo.ne.jp&lt;gt>
-Makamaka Hannyaharamitu, &lt;makamaka\[at\]cpan.org>
+
+Kazuhiro Osawa <ko@yappo.ne.jp>
+
+Makamaka Hannyaharamitu &lt;makamaka\[at\]cpan.org>
 
 # SEE ALSO
 
