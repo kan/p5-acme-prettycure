@@ -44,7 +44,7 @@ http://en.wikipedia.org/wiki/Pretty\_Cure
 my @precures = Acme::PrettyCure->girls('AllStar');
 ```
 
-returns `Acme::PrettyCure::Girl::Role` act objects.
+returns the girls of the team, as `Acme::PrettyCure::Girl` objects.
 
 ## members
 
@@ -68,9 +68,33 @@ my @all_series_names = Acme::PrettyCure->all_series;
 
 ## now
 
+```perl
+my @girls = Acme::PrettyCure->now;
+my @girls = Acme::PrettyCure->now(on => '2010-03-01');   # HeartCatch
 ```
-returns team girls when now on air.
+
+returns the girls of the series on air today, or on the day of `on` (a `Time::Piece`, or
+YYYY-MM-DD). Between two series, or after the last series in the data, the series aired last before
+the day; before the first one, none.
+
+## work
+
+```perl
+my $work = Acme::PrettyCure->work('HeartCatch');
+say $work->title;               # ハートキャッチプリキュア!
+say $work->first_aired->ymd;    # 2010-02-07
+my @fairies = $work->fairies;   # シプレ, コフレ, ポプリ, コロン
 ```
+
+returns the TV series, as an `Acme::PrettyCure::Work` object.
+
+## works
+
+```perl
+my @works = Acme::PrettyCure->works;
+```
+
+returns all the TV series, in the order they were on air.
 
 # AUTHOR
 
