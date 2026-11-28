@@ -1,9 +1,9 @@
-requires 'perl' => '5.010001';
-requires 'Moo';
+# Only the latest stable Perl (README.md, "REQUIREMENTS"): the code is on `feature 'class'` and the
+# other features of 5.44.
+requires 'perl' => '5.044';
 requires 'Time::Piece';
-requires 'UNIVERSAL::require';
-requires 'List::MoreUtils';
-requires 'Math::Random::MT';
+
+# For `image`. It is rewritten in a later step of #8, with HTTP::Tiny and without these.
 requires 'Imager';
 requires 'Furl';
 requires 'Cache::LRU';
@@ -14,11 +14,8 @@ on 'configure' => sub {
 };
 
 on 'test' => sub {
-    requires 'Test::More' => '0.98';
-    requires 'Test::Requires' => 0;
-    requires 'Test::Exception';
-    # t/Utils.pm is on Test2; the tests move to Test2::V0 in phase 2 (#6)
     requires 'Test2::V0';
+    requires 'JSON::PP';
 };
 
 on 'develop' => sub {

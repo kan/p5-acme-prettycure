@@ -34,7 +34,7 @@ http://en.wikipedia.org/wiki/Pretty\_Cure
 
 - 新しい安定版の Perl が出たら（例年、夏ごろ）、それに合わせて対象を上げます。前の版の Perl で動き続けることは保証しません。
 - CI では、最新の安定版に加えて、開発版（今は 5.45.x）でもテストしています。試験的な機能の仕様が変わるのを、早めに見つけるためです。
-- 今の版は、まだ古い Perl でも動くコードのままです。これから順に、新しい機能を使う形へ書き換えていきます。
+- Moo は使わず、Perl 本体の `feature 'class'` で書いています。キャラクターの情報は [Acme::PrettyCure::Data](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AData) にデータとして持っています。
 
 # METHODS
 

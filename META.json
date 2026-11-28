@@ -49,21 +49,15 @@
             "Cache::LRU" : "0",
             "Furl" : "0",
             "Imager" : "0",
-            "List::MoreUtils" : "0",
-            "Math::Random::MT" : "0",
-            "Moo" : "0",
             "Net::DNS::Lite" : "0",
             "Time::Piece" : "0",
-            "UNIVERSAL::require" : "0",
-            "perl" : "5.010001"
+            "perl" : "v5.44.0"
          }
       },
       "test" : {
          "requires" : {
-            "Test2::V0" : "0",
-            "Test::Exception" : "0",
-            "Test::More" : "0.98",
-            "Test::Requires" : "0"
+            "JSON::PP" : "0",
+            "Test2::V0" : "0"
          }
       }
    },

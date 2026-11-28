@@ -22,3 +22,7 @@ equivalent_modules = Moo Moo::Role
 [-Modules::RequireExplicitPackage]
 [-Modules::RequireEndWithOne]
 [-ValuesAndExpressions::ProhibitVersionStrings]
+
+# PPI reads the signatures of `use v5.44` as prototypes in a file that also has `use experimental`
+# (`use experimental qw(class)`, say). The code has signatures everywhere and no prototype.
+[-Subroutines::ProhibitSubroutinePrototypes]

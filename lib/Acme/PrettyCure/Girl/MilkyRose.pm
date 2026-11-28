@@ -1,43 +1,25 @@
-package Acme::PrettyCure::Girl::MilkyRose;
-use utf8;
-use Moo;
+# Made by author/generate-girls.pl. Her data is in Acme::PrettyCure::Data.
+use v5.44;
+use experimental qw(class builtin);
 
-with 'Acme::PrettyCure::Girl::Role';
+class Acme::PrettyCure::Girl::MilkyRose :isa(Acme::PrettyCure::Girl);
 
-has 'is_fairy' => (
-    is  => 'rw',
-    isa => sub { die "$_[0] is not a boolean" if $_[0] !~ /^[01]$/ },
-    default => sub {0}
-);
+# She is also the fairy Milk: she turns back into the fairy with powerdown.
+field $is_fairy = false;
 
-sub fairy_name   {'ミルク'}
-sub human_name   {'美々野くるみ'}
-sub precure_name {'ミルキィーローズ'}
-sub age          {14}
-sub challenge { '青いバラは秘密の印、ミルキィローズ!' }
-sub color { 93 }
-sub image_url { '' }
-
-sub name {
-    my $self = shift;
-
-    return
-          $self->is_fairy   ? $self->fairy_name
-        : $self->is_precure ? $self->precure_name
-        :                     $self->human_name;
+method is_fairy (@value) {
+    $is_fairy = $value[0] ? true : false if @value;
+    return $is_fairy;
 }
 
-sub powerdown {
-    my $self = shift;
+method name { $is_fairy ? $self->fairy_name : $self->SUPER::name }
 
-    $self->is_precure(0);
-    $self->is_fairy(1);
+method powerdown {
+    $self->is_precure(false);
+    $is_fairy = true;
 }
 
-before 'transform' => sub {
-    my $self = shift;
-
-    $self->is_fairy(0);
-};
-
-1;
+method transform (@buddies) {
+    $is_fairy = false;
+    return $self->SUPER::transform(@buddies);
+}

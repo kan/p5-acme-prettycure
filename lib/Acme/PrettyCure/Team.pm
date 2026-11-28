@@ -1,0 +1,107 @@
+use v5.44;
+use utf8;
+use experimental qw(class keyword_any);
+
+# How a girl transforms with her buddies: what she checks first, what the team says before and after,
+# and how the buddies transform. This is the girl transforming on her own; the girls of a series
+# transform as `transform` of the series in Acme::PrettyCure::Data says, with the subclasses below:
+#
+#   futari  Acme::PrettyCure::Team::Futari
+#   each    Acme::PrettyCure::Team::Each
+#   chain   Acme::PrettyCure::Team::Chain
+class Acme::PrettyCure::Team;
+
+use Acme::PrettyCure::Data;
+
+# `transform` of the series (the calls, the finale), or empty for a girl on her own.
+field $how :param :reader = {};
+
+# The team of a girl: how her series transforms, unless she transforms on her own.
+sub for_girl ($class, $girl) {
+    return Acme::PrettyCure::Team->new if ($girl->transform_style // '') eq 'alone';
+    my $series = Acme::PrettyCure::Data->series($girl->series_name // '')
+        or return Acme::PrettyCure::Team->new;
+    my $how = $series->{transform};
+    return "Acme::PrettyCure::Team::\u$how->{style}"->new(how => $how);
+}
+
+method transform ($leader, @buddies) {
+    $self->check_needs($leader, @buddies);
+    $self->before($leader, @buddies);
+    $leader->transform_alone;
+    $self->after($leader, @buddies);
+    return $leader;
+}
+
+# The buddy the leader cannot transform without (`needs`): one of the buddies.
+method check_needs ($leader, @buddies) {
+    my $needs = $leader->needs or return;
+    my $buddy = "Acme::PrettyCure::Girl::$needs->{buddy}";
+    die "$needs->{message}\n" unless any { $_ isa $buddy } @buddies;
+}
+
+method before ($leader, @buddies) { }
+method after  ($leader, @buddies) { }
+
+# Whether the leader starts the transform of her team: the first buddy has not transformed yet.
+method is_first (@buddies) { !($buddies[0] && $buddies[0]->is_precure) }
+
+# Says the lines with the placeholders filled in for this many buddies ({!}, {count}).
+method say_lines ($leader, $lines, @buddies) {
+    my $excla = '!' x (@buddies + 1);
+    my $count = ($how->{count} // [])->[ scalar @buddies ] // '';
+    for my $line (@$lines) {
+        $leader->say($line =~ s/\{!\}/$excla/gr =~ s/\{count\}/$count/gr);
+    }
+}
+
+# A pair: the leader needs her partner as the first buddy, who transforms with her without a word.
+class Acme::PrettyCure::Team::Futari :isa(Acme::PrettyCure::Team);
+
+method check_needs ($leader, @buddies) {
+    my $needs = $leader->needs or return;
+    my $buddy = "Acme::PrettyCure::Girl::$needs->{buddy}";
+    die "$needs->{message}\n" unless $buddies[0] && $buddies[0] isa $buddy;
+}
+
+method after ($leader, @buddies) {
+    my $buddy = $buddies[0] or return;
+    $buddy->is_precure(true) unless $buddy->is_precure;
+}
+
+# Each girl transforms on her own; the whole team (`finale_with` buddies) says the finale.
+class Acme::PrettyCure::Team::Each :isa(Acme::PrettyCure::Team);
+
+method after ($leader, @buddies) {
+    $_->transform for @buddies;
+    $self->say_lines($leader, $self->how->{finale}, @buddies)
+        if @buddies == $self->how->{finale_with};
+}
+
+# The leader calls, the buddies transform after her, and she says the finale.
+class Acme::PrettyCure::Team::Chain :isa(Acme::PrettyCure::Team);
+
+method before ($leader, @buddies) {
+    return unless $self->is_first(@buddies);
+    my $call = $leader->call // $self->how->{call} // return;
+    $self->say_lines($leader, [$call], @buddies);
+}
+
+method after ($leader, @buddies) {
+    my $first = $self->is_first(@buddies);
+    for my $buddy (@buddies) {
+        $buddy->transform($leader) unless $buddy->is_precure;
+    }
+    if (!@buddies && ($self->how->{alone} // '') eq 'message') {
+
+        # Some of the messages call out to the user by name (%s).
+        my $message = $leader->message;
+        $message = sprintf $message, scalar getpwuid $> if $message =~ /%s/;
+        $leader->say($message);
+    }
+    elsif ($first) {
+        $self->say_lines($leader, $self->how->{finale}, @buddies);
+    }
+}
+
+1;

@@ -7,6 +7,10 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- **Breaking:** Perl 5.44 or later is required. The classes are written with `feature 'class'` instead of Moo, and Moo, UNIVERSAL::require, List::MoreUtils and Math::Random::MT are no longer needed (#8)
+- The data of the series and the girls is in Acme::PrettyCure::Data, and how a team transforms is Acme::PrettyCure::Team; what the girls say and return is the same as in 1.0.0 (#8)
+- **Breaking:** `is_precure` returns a boolean (`true` or `false`) instead of 1 or 0, and also takes one (#8)
+
 ## [1.0.0] - 2026-11-28
 
 - Document that only the latest stable Perl is supported, and why (#6)
