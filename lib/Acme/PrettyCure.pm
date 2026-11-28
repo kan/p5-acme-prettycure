@@ -122,6 +122,8 @@ sub _get {
 1;
 __END__
 
+=encoding utf8
+
 =head1 NAME
 
 Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
@@ -146,6 +148,28 @@ Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
 "Acme::PrettyCure" is most famous Japanese battle heroine.
 
 http://en.wikipedia.org/wiki/Pretty_Cure
+
+=head1 REQUIREMENTS（動作環境）
+
+B<最新の安定版の Perl だけ> を対象にしています（今は Perl 5.44）。
+
+このモジュールのコンセプトは「最新の Perl の機能を、無駄に惜しげもなく使う」ことです。C<feature 'class'> やシグネチャなど、新しい Perl で入った機能や試験的な機能を、必要かどうかにかかわらず使っていきます。そのため、古い Perl で動くようにはしません。
+
+=over 4
+
+=item *
+
+新しい安定版の Perl が出たら（例年、夏ごろ）、それに合わせて対象を上げます。前の版の Perl で動き続けることは保証しません。
+
+=item *
+
+CI では、最新の安定版に加えて、開発版（今は 5.45.x）でもテストしています。試験的な機能の仕様が変わるのを、早めに見つけるためです。
+
+=item *
+
+今の版は、まだ古い Perl でも動くコードのままです。これから順に、新しい機能を使う形へ書き換えていきます。
+
+=back
 
 =head1 METHODS
 
