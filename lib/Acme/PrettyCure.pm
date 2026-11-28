@@ -1,7 +1,7 @@
 package Acme::PrettyCure;
 use Moo;
 use 5.008005;
-our $VERSION = '0.1.3';
+our $VERSION = '1.0.0';
 
 use UNIVERSAL::require;
 

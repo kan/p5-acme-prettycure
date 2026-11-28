@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
 - Document that only the latest stable Perl is supported, and why (#6)
 - Build the distribution with Module::Build::Tiny instead of Module::Build (#6)
 - Pass the tests when installed from CPAN: they no longer need `.` in `@INC`, which Perl has not had since 5.26 (#7)
@@ -69,6 +71,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 - Original version
 
+[1.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v1.0.0
 [0.1.3]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1.3
 [0.1]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1
 [0.08]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.08
