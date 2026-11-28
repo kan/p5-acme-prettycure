@@ -9,6 +9,12 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 - Document that only the latest stable Perl is supported, and why (#6)
 - Build the distribution with Module::Build::Tiny instead of Module::Build (#6)
+- Pass the tests when installed from CPAN: they no longer need `.` in `@INC`, which Perl has not had since 5.26 (#7)
+- `birthday` returns the birthday as a Time::Piece; it died for CureBlack, CureBloom, CureEgret and ShinyLuminous, and gave the current time for CureWhite (#7)
+- `girls` with an unknown team dies with the name of the team, not `$team` (#7)
+- The `AllStar` team has the members of "DokiDoki! Precure", whom the `allstar` method already transforms (#7)
+- A girl of "DokiDoki! Precure" who transforms alone no longer warns "Redundant argument in sprintf" (#7)
+- Fix the heading of `girls` and the addresses of the authors in the documentation (#7)
 
 ## [0.1.3] - 2014-01-03
 
@@ -63,14 +69,14 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 - Original version
 
-[0.1.3]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.1.3
-[0.1]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.1
-[0.08]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.08
-[0.072]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.072
-[0.07]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.07
-[0.06]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.06
-[0.05]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.05
-[0.04]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.04
-[0.03]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.03
-[0.02]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.02
-[0.01]: https://metacpan.org/release/KAN/Acme-PrettyCure-0.01
+[0.1.3]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1.3
+[0.1]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1
+[0.08]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.08
+[0.072]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.072
+[0.07]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.07
+[0.06]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.06
+[0.05]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.05
+[0.04]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.04
+[0.03]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.03
+[0.02]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.02
+[0.01]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.01

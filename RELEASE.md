@@ -40,7 +40,7 @@
 
 - Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」を
   有効にする（無いと最初の tagpr の run が 403 で落ちる）
-- Settings → Environments に `cpan` を作り、secret `PAUSE_USER`（PAUSE の ID）と `PAUSE_PASSWORD` を
+- Settings → Environments に `cpan` を作り、secret `PAUSE_USER`（PAUSE の ID。今までの版は `MIKIHOSHI` で上げている）と `PAUSE_PASSWORD` を
   置く。「Deployment branches and tags」で、タグ `v*` だけに絞る
 - ブランチ保護を設定する（下の「ブランチ保護」）
 
