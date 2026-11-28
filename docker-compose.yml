@@ -1,0 +1,29 @@
+# The development container (AGENTS.md, "テスト"):
+#
+#   docker compose run --rm perl cpm install --with-test --with-configure --with-develop
+#   docker compose run --rm perl prove -lr t
+services:
+  perl:
+    build:
+      context: .
+      # HOST_UID / HOST_GID, not UID: bash's UID is read-only and not exported.
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    # Run as the host user, so that the files written into the repository are not owned by root.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - ./:/app
+      - perl-local-5.44:/app/local
+    environment:
+      # Inside the named volume, so that cpm's download cache and build.log (~/.perl-cpm) survive
+      # `docker compose run --rm`.
+      HOME: /app/local/.home
+      PERL5LIB: /app/local/lib/perl5
+    tty: true
+
+volumes:
+  # The modules installed by cpm. Named for the Perl version: XS modules built for another version
+  # cannot be loaded.
+  perl-local-5.44:
+    driver: local
