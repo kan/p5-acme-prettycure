@@ -4,7 +4,7 @@
       "Kan Fushihara <kan.fushihara at gmail.com>"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Minilla/v0.9.0, CPAN::Meta::Converter version 2.132140",
+   "generated_by" : "Minilla/v3.3.2",
    "license" : [
       "perl_5"
    ],
@@ -28,16 +28,18 @@
    "prereqs" : {
       "configure" : {
          "requires" : {
-            "CPAN::Meta" : "0",
-            "CPAN::Meta::Prereqs" : "0",
-            "Module::Build" : "0.38",
-            "Module::Build::Tiny" : "0"
+            "Module::Build::Tiny" : "0.035"
          }
       },
       "develop" : {
          "requires" : {
+            "Minilla" : "v3.2.0",
+            "Perl::Tidy" : "20260826",
+            "Pod::Markdown::Github" : "0",
             "Test::CPAN::Meta" : "0",
-            "Test::MinimumVersion" : "0.10108",
+            "Test::MinimumVersion::Fast" : "0.04",
+            "Test::PAUSE::Permissions" : "0.07",
+            "Test::Perl::Critic" : "0",
             "Test::Pod" : "1.41",
             "Test::Spellunker" : "v0.2.7"
          }
@@ -58,6 +60,7 @@
       },
       "test" : {
          "requires" : {
+            "Test2::V0" : "0",
             "Test::Exception" : "0",
             "Test::More" : "0.98",
             "Test::Requires" : "0"
@@ -72,15 +75,18 @@
       "homepage" : "https://github.com/kan/p5-acme-prettycure",
       "repository" : {
          "type" : "git",
-         "url" : "git://github.com/kan/p5-acme-prettycure.git",
+         "url" : "https://github.com/kan/p5-acme-prettycure.git",
          "web" : "https://github.com/kan/p5-acme-prettycure"
       }
    },
    "version" : "0.1.3",
    "x_contributors" : [
-      "Kazuhiro Osawa <yappo@shibuya.pl>",
+      "Claude <noreply@anthropic.com>",
+      "Kan Fushihara <kan.fushihara@gmail.com>",
       "Kan Fushihara <kan@mfac.jp>",
-      "makamaka <makamaka.donzoko@gmail.com>",
-      "Kan Fushihara <kan.fushihara@gmail.com>"
-   ]
+      "Kazuhiro Osawa <yappo@shibuya.pl>",
+      "makamaka <makamaka.donzoko@gmail.com>"
+   ],
+   "x_serialization_backend" : "JSON::PP version 4.16",
+   "x_static_install" : 1
 }
