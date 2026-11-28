@@ -26,8 +26,8 @@ jobs:
     # The PAUSE credentials are in the `cpan` environment of this repository (RELEASE.md)
     secrets: inherit
     with:
-      # `-I.`: the tests load t/Utils.pm as `t::Utils` (as in ci.yml)
-      test: prove -l -I. -r t
+      # The tests of t/, as ci.yml runs them
+      test: prove -l -r t
       # Build.PL is made for Module::Build::Tiny (module_maker of minil.toml)
       cpanm-modules: Module::Build::Tiny
       # The Perl of ci.yml

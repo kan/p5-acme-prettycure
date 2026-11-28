@@ -2,11 +2,13 @@ package Acme::PrettyCure::Girl::CureEgret;
 use utf8;
 use Moo;
 
+use Time::Piece;
+
 with qw/Acme::PrettyCure::Girl::Role Acme::PrettyCure::Girl::Role::Futari/;
 
 sub human_name   {'美翔舞'}
 sub precure_name {'キュアイーグレット'}
-sub birthday     { Time::Piece->( '1992/11/20', '%Y/%m/%d' ) }
+sub birthday     { Time::Piece->strptime( '1992/11/20', '%Y/%m/%d' ) }
 sub age          {14}
 sub blood_type   {'AB'}
 sub image_url    {'http://www.toei-anim.co.jp/tv/precure_SS/character/chara_mai01.gif'}

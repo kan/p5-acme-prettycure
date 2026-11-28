@@ -2,7 +2,8 @@ use strict;
 use warnings;
 use utf8;
 use Test::More;
-use t::Utils;
+use lib 't/lib';
+use Test::PrettyCure;
 
 use Acme::PrettyCure::Girl::CureEcho;
 

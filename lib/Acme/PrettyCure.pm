@@ -22,7 +22,7 @@ $SERIES{FiveGoGo} = [ @{ $SERIES{Five} },  'MilkyRose' ];
 $SERIES{AllStar} = [
     @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
     @{ $SERIES{Fresh} }, @{ $SERIES{HeartCatch} }, @{ $SERIES{Suite} },
-    @{ $SERIES{Smile} },
+    @{ $SERIES{Smile} }, @{ $SERIES{DokiDoki} },
 ];
 $SERIES{AllStarDX1} = [
     @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
@@ -92,9 +92,11 @@ sub allstar {
 }
 
 sub girls {
-    $_[0]->_get(@{ 
-        $SERIES{$_[1] || 'First'} or die q{can't find $team at pretty cure}
-    });
+    my ($class, $team) = @_;
+    $team ||= 'First';
+
+    my $names = $SERIES{$team} or die "can't find $team at pretty cure";
+    return $class->_get(@$names);
 }
 
 sub members { girls(@_) }
@@ -173,7 +175,7 @@ CI では、最新の安定版に加えて、開発版（今は 5.45.x）でも�
 
 =head1 METHODS
 
-=head2 members
+=head2 girls
 
   my @precures = Acme::PrettyCure->girls('AllStar');
 
@@ -200,8 +202,10 @@ tv series with all movies.
 =head1 AUTHOR
 
 Kan Fushihara E<lt>kan.fushihara at gmail.comE<gt>
-Kazuhiro Osawa E<lt>ko@yappo.ne.jp<gt>
-Makamaka Hannyaharamitu, <makamaka[at]cpan.org>
+
+Kazuhiro Osawa E<lt>ko@yappo.ne.jpE<gt>
+
+Makamaka Hannyaharamitu E<lt>makamaka[at]cpan.orgE<gt>
 
 =head1 SEE ALSO
 
