@@ -40,6 +40,10 @@ method check_needs ($leader, @buddies) {
     die "$needs->{message}\n" unless any { $_ isa $buddy } @buddies;
 }
 
+# The name of the user, to call out to: of the account, or else of USER or LOGNAME (a uid with no
+# entry in /etc/passwd, as in a container), or else someone.
+sub user_name ($account = scalar getpwuid $>) { $account // $ENV{USER} // $ENV{LOGNAME} // 'だれか' }
+
 method before ($leader, @buddies) { }
 method after  ($leader, @buddies) { }
 
@@ -96,7 +100,7 @@ method after ($leader, @buddies) {
 
         # Some of the messages call out to the user by name (%s).
         my $message = $leader->message;
-        $message = sprintf $message, scalar getpwuid $> if $message =~ /%s/;
+        $message = sprintf $message, Acme::PrettyCure::Team::user_name() if $message =~ /%s/;
         $leader->say($message);
     }
     elsif ($first) {

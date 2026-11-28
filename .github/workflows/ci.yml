@@ -109,3 +109,34 @@ jobs:
           node-version: 24
       - name: Check scripts/tagpr/ against the tagpr workflow pin
         run: node scripts/tagpr/verify-subtree.mjs
+
+  # The Perl of Dockerfile must be the one named everywhere else (scripts/check-perl-version.pl,
+  # AGENTS.md "テスト"). Dependabot updates only the Dockerfile.
+  perl-version-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the Perl versions against the Dockerfile
+        run: perl scripts/check-perl-version.pl
+
+  # The development container of docker-compose.yml runs the tests, as AGENTS.md ("テスト") says.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # The runner's user is not uid 1000.
+      - name: Run as the runner's user
+        run: printf 'HOST_UID=%s\nHOST_GID=%s\n' "$(id -u)" "$(id -g)" > .env
+      - name: Build the image
+        run: docker compose build
+      # -T: no tty on the runner (docker-compose.yml asks for one, for the terminal).
+      - name: Install the dependencies
+        run: docker compose run --rm -T perl cpm install --with-test --with-configure
+      - name: Test
+        run: docker compose run --rm -T perl prove -lr t

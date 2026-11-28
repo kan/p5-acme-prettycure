@@ -24,3 +24,4 @@ _build_params
 !LICENSE
 /local/
 /local544/
+/.env

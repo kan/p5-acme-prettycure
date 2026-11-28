@@ -8,5 +8,6 @@ markdown_maker = "Pod::Markdown::Github"
 manage_changes = false
 
 [FileGatherer]
-# scripts/tagpr/ is the git subtree of kan/tagpr-scripts; it is not part of the distribution.
-exclude_match = ["^scripts/"]
+# Not part of the distribution: scripts/ (the git subtree of kan/tagpr-scripts at scripts/tagpr/, and
+# scripts/check-perl-version.pl) and the development container.
+exclude_match = ["^scripts/", "^Dockerfile$", "^docker-compose\\.yml$"]

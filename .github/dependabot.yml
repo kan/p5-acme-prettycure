@@ -3,8 +3,8 @@ updates:
   # Updates the actions of .github/workflows. The PRs also rewrite the entries of
   # .github/workflows/actions.lock.
   #
-  # **The perl images of ci.yml are not updated**: Dependabot does not read `container:` images. When
-  # a new stable Perl is out, move them by hand (ci.yml, "test").
+  # **The perl images of ci.yml are not updated**: Dependabot does not read `container:` images. They
+  # move with the Dockerfile (the docker entry below).
   #
   # cooldown: only take a version 3 days after it is published. A broken or hijacked release is
   # usually pulled within a few days. Security updates are not delayed by it.
@@ -21,3 +21,23 @@ updates:
     ignore:
       # Moved together with scripts/tagpr/ by git subtree pull, never on its own
       - dependency-name: 'kan/tagpr-scripts*'
+
+  # Updates the base image of the development container (Dockerfile, `FROM perl:5.44`).
+  #
+  # **Only the Dockerfile is updated.** A pull request that moves the Perl version (5.44 to 5.46, say)
+  # must also move, by hand, the other places scripts/check-perl-version.pl lists; the perl-version-sync
+  # job of ci.yml fails until it does (AGENTS.md, "テスト").
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    ignore:
+      # Odd minor versions are development releases of Perl, which Docker Hub also publishes.
+      - dependency-name: perl
+        versions:
+          - '>= 5.45, < 5.46'
+          - '>= 5.47, < 5.48'
+          - '>= 5.49, < 5.50'
+          - '>= 5.51, < 5.52'
