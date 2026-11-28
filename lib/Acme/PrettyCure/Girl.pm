@@ -1,0 +1,186 @@
+use v5.44;
+use utf8;
+use experimental qw(class builtin);
+
+# A girl. Each girl is a class of her own, Acme::PrettyCure::Girl::<name>, with this class as its base;
+# what she is (her names, what she says, her color) is the data of Acme::PrettyCure::Data for that
+# name. How she transforms with her buddies is Acme::PrettyCure::Team.
+class Acme::PrettyCure::Girl;
+
+use mro;
+use Encode      qw(encode_utf8);
+use Time::Piece ();
+use Acme::PrettyCure::Data;
+use Acme::PrettyCure::Team;
+
+# The data of the girl of this class: the girl of the nearest class under Acme::PrettyCure::Girl:: that
+# is in the data. __CLASS__ is the class of the object being made, so this is also right for a subclass
+# of a girl: CureBright of CureBloom, or a class of a user's own outside this namespace.
+field $data = data_of(__CLASS__);
+
+field $is_precure :param = false;
+
+ADJUST {
+    $is_precure = to_boolean($is_precure);
+}
+
+sub data_of ($class) {
+    for my $c (mro::get_linear_isa($class)->@*) {
+        my $name = $c =~ s/\AAcme::PrettyCure::Girl:://r;
+        next if $name eq $c;
+        my $data = Acme::PrettyCure::Data->girl($name) or next;
+        return $data;
+    }
+    die "$class is not a girl of Acme::PrettyCure::Data\n";
+}
+
+# A boolean of `true`/`false`, or 0 or 1, as `true` or `false`; anything else dies.
+sub to_boolean ($v) {
+    die(($v // 'undef') . " is not a boolean\n")
+        unless builtin::is_bool($v) || (defined $v && $v =~ /\A[01]\z/);
+    return $v ? true : false;
+}
+
+method human_name   { $data->{human_name} }
+method precure_name { $data->{precure_name} }
+method age          { $data->{age} }
+method blood_type   { $data->{blood_type} }
+method color        { $data->{color} }
+method fairy_name   { $data->{fairy_name} }
+method message      { $data->{message} }
+method image_url    { $data->{image_url} // '' }
+
+method birthday {
+    my $day = $data->{birthday} // return;
+    return Time::Piece->strptime($day, '%Y-%m-%d');
+}
+
+# What she says when she transforms, a line each. In scalar context, the last line (as the subs that
+# returned a list of strings did).
+method challenge {
+    my @lines = $data->{challenge}->@*;
+    return wantarray ? @lines : $lines[-1];
+}
+
+# Who she transforms with, and how.
+method series_name     { $data->{series} }
+method transform_style { $data->{transform} }
+method needs           { $data->{needs} }
+method call            { $data->{call} }
+
+# Whether she is transformed. Given a value, sets it: a boolean, or 0 or 1.
+method is_precure (@value) {
+    $is_precure = to_boolean($value[0]) if @value;
+    return $is_precure;
+}
+
+method name { $is_precure ? $self->precure_name : $self->human_name }
+
+# Prints a line in her color.
+method say ($text) {
+    my $color = $self->color;
+    print "\e[38;5;${color}m" if defined $color;
+    print encode_utf8("$text\n");
+    print "\e[0m" if defined $color;
+}
+
+# Transforms with the buddies, as her series does (Acme::PrettyCure::Team).
+method transform (@buddies) {
+    return Acme::PrettyCure::Team->for_girl($self)->transform($self, @buddies);
+}
+
+# Transforms her alone, without her team: what each girl says when she transforms. Called by
+# Acme::PrettyCure::Team.
+method transform_alone {
+    die "already transformed\n" if $is_precure;
+    $is_precure = true;
+    $self->say($_) for $self->challenge;
+    return $self;
+}
+
+# Shows her image in the terminal, with aview.
+method image {
+    require Furl;
+    require Net::DNS::Lite;
+    require Cache::LRU;
+    require Imager;
+    $Net::DNS::Lite::CACHE //= Cache::LRU->new(size => 256);
+
+    my $furl = Furl::HTTP->new(
+        agent     => 'Acme-PrettyCure',
+        inet_aton => \&Net::DNS::Lite::inet_aton,
+        timeout   => 60,
+    );
+    my (undef, undef, undef, undef, $content) =
+        $furl->request(method => 'GET', url => $self->image_url);
+
+    my $type =
+          $self->image_url =~ /\.gif\z/   ? 'gif'
+        : $self->image_url =~ /\.png\z/   ? 'png'
+        : $self->image_url =~ /\.jpe?g\z/ ? 'jpeg'
+        :                                   undef;
+    my $img = Imager->new;
+    $img->read(data => $content, type => $type) or die $img->errstr;
+
+    open my $aview, '|-', qw(aview -reverse -driver curses) or die "aview: $!";
+    $img->write(fh => $aview, type => 'pnm') or die $img->errstr;
+    close $aview;
+}
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Girl - a girl of Pretty Cure
+
+=head1 SYNOPSIS
+
+  my ($tsubomi,) = Acme::PrettyCure->girls('HeartCatch');
+  say $tsubomi->name;
+
+  $tsubomi->transform;
+
+  say $tsubomi->name;
+
+=head1 DESCRIPTION
+
+The base class of every girl (C<Acme::PrettyCure::Girl::CureXxx>). Her data is in
+L<Acme::PrettyCure::Data>.
+
+=head1 METHODS
+
+=head2 name
+
+return her name. if she transformed, return precure name.
+
+=head2 transform
+
+  $girl->transform(@buddies);
+
+she transforms with her buddies, as her series does.
+
+=head2 attributes
+
+- human_name
+- precure_name
+- (fairy_name)
+- birthday
+- age
+- blood_type
+
+=head1 AUTHOR
+
+Kan Fushihara E<lt>kan.fushihara at gmail.comE<gt>
+
+=head1 SEE ALSO
+
+C<Acme::MorningMusume>, C<Acme::AKB48>
+
+=head1 LICENSE
+
+This library is free software; you can redistribute it and/or modify
+it under the same terms as Perl itself.
+
+=cut

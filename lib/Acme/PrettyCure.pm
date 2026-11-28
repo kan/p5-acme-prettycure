@@ -1,127 +1,47 @@
 package Acme::PrettyCure;
-use Moo;
-use 5.008005;
+use v5.44;
+use utf8;
+use experimental qw(builtin);
 our $VERSION = '1.0.0';
 
-use UNIVERSAL::require;
+use Acme::PrettyCure::Data;
 
-my %SERIES = (
-    First      => [qw/ CureBlack CureWhite /],
-    MaxHeart   => [qw/ CureBlackMH CureWhiteMH ShinyLuminous /],
-    SplashStar => [qw/ CureBloom CureEgret /],
-    Five       => [qw/ CureDream CureRouge CureLemonade CureMint CureAqua /],
-    Fresh      => [qw/ CurePeach CureBerry CurePine CurePassion /],
-    HeartCatch => [qw/ CureBlossom CureMarine CureSunshine CureMoonlight /],
-    Suite      => [qw/ CureMelody CureRhythm CureBeat CureMuse /],
-    Smile      => [qw/ CureHappy CureSunny CurePeace CureMarch CureBeauty /],
-    DokiDoki   => [qw/ CureHeart CureDiamond CureRosetta CureSword CureAce /],
-);
-
-$SERIES{FiveGoGo} = [ @{ $SERIES{Five} },  'MilkyRose' ];
-
-$SERIES{AllStar} = [
-    @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
-    @{ $SERIES{Fresh} }, @{ $SERIES{HeartCatch} }, @{ $SERIES{Suite} },
-    @{ $SERIES{Smile} }, @{ $SERIES{DokiDoki} },
-];
-$SERIES{AllStarDX1} = [
-    @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
-    qw/ CurePeach CureBerry CurePine /
-];
-$SERIES{AllStarDX2} = [
-    @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
-    @{ $SERIES{Fresh} },
-    qw/ CureBlossom CureMarine /
-];
-$SERIES{AllStarDX3} = [
-    @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
-    @{ $SERIES{Fresh} }, @{ $SERIES{HeartCatch} },
-    qw/ CureMelody CureRhythm /
-];
-$SERIES{AllStarNewStage} = [
-    @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
-    @{ $SERIES{Fresh} }, @{ $SERIES{HeartCatch} }, @{ $SERIES{Suite} },
-    @{ $SERIES{Smile} },
-    qw/ CureEcho /
-];
-$SERIES{AllStarNewStage2} = [
-    @{ $SERIES{MaxHeart} }, @{ $SERIES{SplashStar} }, @{ $SERIES{FiveGoGo} },
-    @{ $SERIES{Fresh} }, @{ $SERIES{HeartCatch} }, @{ $SERIES{Suite} },
-    @{ $SERIES{Smile} },
-    qw/ CureHeart CureDiamond CureRosetta CureSword /,
-];
-
-
-
-sub allstar {
-    my $class = shift;
-
-    my ($nagi, $hono) = $class->_get(qw(CureBlack CureWhite));
-    $nagi->transform($hono);
-    my ($hikari,) = $class->_get('ShinyLuminous');
-    $hikari->transform;
-
-    my ($saki, $mai) = $class->_get(qw(CureBloom CureEgret));
-    $saki->transform($mai);
-
-    my @five = $class->_get(@{$SERIES{FiveGoGo}});
-    my $nozomi = shift @five;
-    my $miruku = pop @five;
-    $nozomi->transform(@five);
-    $miruku->transform;
-
-    my @fresh = $class->_get(@{$SERIES{Fresh}});
-    my $love = shift @fresh;
-    $love->transform(@fresh);
-
-    my @hc = $class->_get(@{$SERIES{HeartCatch}});
-    my $tsubomi = shift @hc;
-    $tsubomi->transform(@hc);
-
-    my @suite = $class->_get(@{$SERIES{Suite}});
-    my $hibiki = shift @suite;
-    $hibiki->transform(@suite);
-
-    my @smile = $class->_get(@{$SERIES{Smile}});
-    my $miyuki = shift @smile;
-    $miyuki->transform(@smile);
-
-    my @dokidoki = $class->_get(@{$SERIES{DokiDoki}});
-    my $mana = shift @dokidoki;
-    $mana->transform(@dokidoki);
-}
-
-sub girls {
-    my ($class, $team) = @_;
+# The girls of a team: a series (First, Smile, ...) or a team of the movies (AllStar, ...).
+sub girls ($class, $team = undef) {
     $team ||= 'First';
-
-    my $names = $SERIES{$team} or die "can't find $team at pretty cure";
-    return $class->_get(@$names);
+    my @names = Acme::PrettyCure::Data->members($team) or die "can't find $team at pretty cure";
+    return $class->_get(@names);
 }
 
-sub members { girls(@_) }
+sub members ($class, @args) { $class->girls(@args) }
 
-sub all_series{ keys %SERIES }
-sub tv_series{ grep { !/^All/ } keys %SERIES }
+# The series and the teams of the movies.
+sub all_series ($class) { Acme::PrettyCure::Data->series_names, Acme::PrettyCure::Data->team_names }
 
-sub now { shift->girls('DokiDoki') }
+# The TV series.
+sub tv_series ($class) { Acme::PrettyCure::Data->series_names }
 
-sub _get {
-    my ($class, @names) = @_;
+# The girls of the latest series.
+sub now ($class) { $class->girls((Acme::PrettyCure::Data->series_names)[-1]) }
 
-    my @girls;
-    for my $name (@names) {
-        my $module = "Acme::PrettyCure::Girl::$name";
-        $module->require or die $@;
-
-        push @girls, $module->new;
+# Every girl of AllStar transforms, team by team.
+sub allstar ($class) {
+    for my $group (Acme::PrettyCure::Data->team('AllStar')->{allstar}->@*) {
+        my @names = ref $group ? @$group : Acme::PrettyCure::Data->members($group);
+        my ($leader, @buddies) = $class->_get(@names);
+        $leader->transform(@buddies);
     }
-
-    return @girls;
 }
 
+# A new girl of each name (Acme::PrettyCure::Girl::<name>).
+sub _get ($class, @names) {
+    return map {
+        my $module = "Acme::PrettyCure::Girl::$_";
+        builtin::load_module($module);
+        $module->new;
+    } @names;
+}
 
-1;
 __END__
 
 =encoding utf8
@@ -169,7 +89,7 @@ CI では、最新の安定版に加えて、開発版（今は 5.45.x）でも�
 
 =item *
 
-今の版は、まだ古い Perl でも動くコードのままです。これから順に、新しい機能を使う形へ書き換えていきます。
+Moo は使わず、Perl 本体の C<feature 'class'> で書いています。キャラクターの情報は L<Acme::PrettyCure::Data> にデータとして持っています。
 
 =back
 
