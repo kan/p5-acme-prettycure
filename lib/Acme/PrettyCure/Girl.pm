@@ -7,17 +7,39 @@ use experimental qw(class builtin);
 # name. How she transforms with her buddies is Acme::PrettyCure::Team.
 class Acme::PrettyCure::Girl;
 
+use mro;
 use Encode      qw(encode_utf8);
 use Time::Piece ();
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Team;
 
-# The data of the girl of this class: the last part of the class name (__CLASS__ is the class of the
-# object being made, also when it is a subclass of a girl, such as CureBright of CureBloom).
-field $data = Acme::PrettyCure::Data->girl(__CLASS__ =~ s/\AAcme::PrettyCure::Girl:://r)
-    // die __CLASS__ . " is not in Acme::PrettyCure::Data\n";
+# The data of the girl of this class: the girl of the nearest class under Acme::PrettyCure::Girl:: that
+# is in the data. __CLASS__ is the class of the object being made, so this is also right for a subclass
+# of a girl: CureBright of CureBloom, or a class of a user's own outside this namespace.
+field $data = data_of(__CLASS__);
 
 field $is_precure :param = false;
+
+ADJUST {
+    $is_precure = to_boolean($is_precure);
+}
+
+sub data_of ($class) {
+    for my $c (mro::get_linear_isa($class)->@*) {
+        my $name = $c =~ s/\AAcme::PrettyCure::Girl:://r;
+        next if $name eq $c;
+        my $data = Acme::PrettyCure::Data->girl($name) or next;
+        return $data;
+    }
+    die "$class is not a girl of Acme::PrettyCure::Data\n";
+}
+
+# A boolean of `true`/`false`, or 0 or 1, as `true` or `false`; anything else dies.
+sub to_boolean ($v) {
+    die(($v // 'undef') . " is not a boolean\n")
+        unless builtin::is_bool($v) || (defined $v && $v =~ /\A[01]\z/);
+    return $v ? true : false;
+}
 
 method human_name   { $data->{human_name} }
 method precure_name { $data->{precure_name} }
@@ -48,12 +70,7 @@ method call            { $data->{call} }
 
 # Whether she is transformed. Given a value, sets it: a boolean, or 0 or 1.
 method is_precure (@value) {
-    if (@value) {
-        my ($v) = @value;
-        die "$v is not a boolean\n"
-            unless builtin::is_bool($v) || (defined $v && $v =~ /\A[01]\z/);
-        $is_precure = $v ? true : false;
-    }
+    $is_precure = to_boolean($value[0]) if @value;
     return $is_precure;
 }
 

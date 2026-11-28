@@ -5,10 +5,14 @@ use experimental qw(class builtin);
 class Acme::PrettyCure::Girl::MilkyRose :isa(Acme::PrettyCure::Girl);
 
 # She is also the fairy Milk: she turns back into the fairy with powerdown.
-field $is_fairy = false;
+field $is_fairy :param = false;
+
+ADJUST {
+    $is_fairy = Acme::PrettyCure::Girl::to_boolean($is_fairy);
+}
 
 method is_fairy (@value) {
-    $is_fairy = $value[0] ? true : false if @value;
+    $is_fairy = Acme::PrettyCure::Girl::to_boolean($value[0]) if @value;
     return $is_fairy;
 }
 

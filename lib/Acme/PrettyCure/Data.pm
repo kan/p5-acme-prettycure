@@ -2,9 +2,9 @@ package Acme::PrettyCure::Data;
 use v5.44;
 use utf8;
 
-# All the data of Acme::PrettyCure: the TV series, the teams of the movies, and the girls. The classes
-# (Acme::PrettyCure::Girl, ::Series, ::Team) read it; this file has no code of its own besides the
-# functions at the end, so that adding a series is adding to the data here (and a test).
+# All the data of Acme::PrettyCure: the TV series, the teams of the movies, and the girls. Acme::PrettyCure,
+# Acme::PrettyCure::Girl and Acme::PrettyCure::Team read it; this file has no code of its own besides
+# the functions at the end, so that adding a series is adding to the data here (and a test).
 #
 # The strings of the transform calls and the finales take two placeholders:
 #

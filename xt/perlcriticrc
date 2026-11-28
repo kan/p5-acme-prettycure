@@ -3,12 +3,6 @@
 [TestingAndDebugging::ProhibitNoStrict]
 allow=refs
 
-[TestingAndDebugging::RequireUseStrict]
-equivalent_modules = Moo Moo::Role
-
-[TestingAndDebugging::RequireUseWarnings]
-equivalent_modules = Moo Moo::Role
-
 # PPI, which Perl::Critic parses with, does not know `use feature 'class'`: `class`, `field`,
 # `method` and `ADJUST` are plain words to it. These policies are off, as they are wrong on that
 # code at any severity:

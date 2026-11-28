@@ -6,7 +6,7 @@ use experimental qw(class);
 class Acme::PrettyCure::Girl::CurePeace :isa(Acme::PrettyCure::Girl);
 
 # The janken of the call of each episode ("0": none).
-field $janken_db :reader = [
+field $janken_db :param :reader = [
     qw(0 0 チョキ パー グー チョキ チョキ グー チョキ パー グー パー
         チョキ グー パー グー パー チョキ チョキ パー グー パー チョキ
         パー チョキ パー パー グー チョキ グー パー 0 グー パー チョキ

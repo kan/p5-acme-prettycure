@@ -103,7 +103,6 @@ sub collect {
     # Transforming twice.
     {
         my $g = girl('CureHappy');
-        $g->transform for 1 .. 0;
         run(sub { $g->transform });
         $golden{twice} = run(sub { $g->transform });
     }
