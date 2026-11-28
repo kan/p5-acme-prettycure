@@ -13,10 +13,15 @@
    `## [Unreleased]` をその版の節に変える
 3. 出したくなったら、リリース PR の中身（版と CHANGELOG の節）を確かめてマージする
    - **tagpr の run が赤いリリース PR はマージしない**（落ちた run はリリース PR を draft にする）
-   - リリース PR では CI（`ci.yml` など）が走らない。tagpr が `GITHUB_TOKEN` で作る PR は、
-     workflow を起動しないため。版と CHANGELOG の検査は、tagpr の run の中の
-     `release-prepare.mjs` が行う。ブランチ保護で CI を必須にしているので、リリース PR は
-     管理者の bypass でマージする（下の「ブランチ保護」）
+   - リリース PR の CI（`ci.yml`、`Verify Lockfile`）は、run は作られるが実行の承認待ち
+     （`action_required`）で止まる。tagpr が `GITHUB_TOKEN` で作る PR だから。そのままでは必須の
+     チェックが揃わず、ruleset の「作成者に紐付かない変更には approve が要る」設定もあって、
+     マージは BLOCKED になる。次の 2 つをしてから、CI が通るのを待ってマージする。管理者の
+     bypass（`gh pr merge --admin`）は使わない
+     - リリース PR を approve する（`gh pr review <番号> --approve`）
+     - リリース PR の head の `action_required` の run を承認する。PR の Checks の「Approve and run」か、
+       `gh api -X POST repos/{owner}/{repo}/actions/runs/<run ID>/approve` で行う
+   - 版と CHANGELOG の検査は、tagpr の run の中の `release-prepare.mjs` が行う
    - 版の上がり方はラベルで決まる。`enhancement` の PR が入っていれば minor、それ以外は patch。
      変えたいときはリリース PR に `tagpr:minor` / `tagpr:major` を付ける。`tagpr-label.yml` が
      リリース PR を draft にして作り直し、ready に戻す。ready に戻るのを待ってからマージする
@@ -63,8 +68,9 @@ Settings → Rules → Rulesets で、`master`（Default branch）に次の rule
   - `test (perl devel)` は必須にしない（開発版の Perl で落ちてもよいジョブ）
   - `test (macos-latest)`、`test (windows-latest)`、`coverage` も必須にしない。actions-setup-perl の
     Perl のダウンロードや Coveralls の都合で落ちることがあるため。落ちていたら、原因を見て判断する
-- Bypass list に Repository admin を「For pull requests only」で入れる。リリース PR では CI が
-  走らず、必須のチェックが揃わないため
+- Bypass list に Repository admin を「For pull requests only」で入れる。リリースでは使わない
+  （リリース PR は approve と CI の承認で通常どおりマージできる。上の「普段の流れ」の 3）。
+  CI の不調などで必須のチェックがどうしても揃わないときのための逃げ道
 
 ## 1.0.0 について
 
