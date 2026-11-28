@@ -8,7 +8,7 @@ with qw/Acme::PrettyCure::Girl::Role Acme::PrettyCure::Girl::Role::Futari/;
 
 sub human_name   {'雪城ほのか'}
 sub precure_name {'キュアホワイト'}
-sub birthday     { Time::Piece->new( '1990/04/04', '%Y/%m/%d' ) }
+sub birthday     { Time::Piece->strptime( '1990/04/04', '%Y/%m/%d' ) }
 sub age          { 14 }
 sub blood_type   {'B'}
 sub image_url    {'http://www.toei-anim.co.jp/tv/f_precure/i-images/cha_curewhite.gif'}

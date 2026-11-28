@@ -2,11 +2,13 @@ package Acme::PrettyCure::Girl::CureBloom;
 use utf8;
 use Moo;
 
+use Time::Piece;
+
 with qw/Acme::PrettyCure::Girl::Role Acme::PrettyCure::Girl::Role::Futari/;
 
 sub human_name   {'日向咲'}
 sub precure_name {'キュアブルーム'}
-sub birthday     { Time::Piece->( '1992/08/07', '%Y/%m/%d' ) }
+sub birthday     { Time::Piece->strptime( '1992/08/07', '%Y/%m/%d' ) }
 sub age          {14}
 sub blood_type   {'O'}
 sub image_url    {'http://www.toei-anim.co.jp/tv/precure_SS/character/chara_saki01.gif'}
