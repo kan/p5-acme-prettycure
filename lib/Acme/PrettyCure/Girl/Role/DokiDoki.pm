@@ -30,7 +30,10 @@ after 'transform' => sub {
     }
 
     if (scalar(@buddies) == 0) {
-        $self->say(sprintf $self->message, getpwuid $>);
+        # Only some of the messages call out to the user by name (%s).
+        my $message = $self->message;
+        $message = sprintf $message, scalar getpwuid $> if $message =~ /%s/;
+        $self->say($message);
     } elsif($first) {
         my $excla = _excla @buddies;
         $self->say(sprintf '響け、愛の鼓動%s ドキドキ!プリキュア%s', $excla, $excla);
