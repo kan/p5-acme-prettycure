@@ -44,6 +44,12 @@
   置く。「Deployment branches and tags」で、タグ `v*` だけに絞る
 - ブランチ保護を設定する（下の「ブランチ保護」）
 
+## Coveralls
+
+カバレッジは `ci.yml` の `coverage` ジョブが Coveralls に送る。最初に一度、coveralls.io に GitHub で
+ログインし、このリポジトリを有効にする（無いと送るところで落ちる）。トークンは `GITHUB_TOKEN` を使うので、
+secret を置く必要はない。
+
 ## ブランチ保護
 
 Settings → Rules → Rulesets で、`master`（Default branch）に次の ruleset を作る。
@@ -56,6 +62,8 @@ Settings → Rules → Rulesets で、`master`（Default branch）に次の rule
 - Require status checks to pass: `test (perl 5.44)`、`author`、`dist`、`tagpr-subtree`、
   `perl-version-sync`、`docker`、`Verify actions.lock`
   - `test (perl devel)` は必須にしない（開発版の Perl で落ちてもよいジョブ）
+  - `test (macos-latest)`、`test (windows-latest)`、`coverage` も必須にしない。actions-setup-perl の
+    Perl のダウンロードや Coveralls の都合で落ちることがあるため。落ちていたら、原因を見て判断する
 - Bypass list に Repository admin を「For pull requests only」で入れる。リリース PR では CI が
   走らず、必須のチェックが揃わないため
 
