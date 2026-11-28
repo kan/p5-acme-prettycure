@@ -1,0 +1,107 @@
+name: ci
+
+# Changes go in by pull request (master is protected), so a working branch is tested by `pull_request`.
+# The release pull requests of tagpr are made with GITHUB_TOKEN, which starts no workflow, so this does
+# not run on them; their version and CHANGELOG.md are checked in the tagpr run (scripts/tagpr/README.md).
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Only the newest stable Perl is supported (README.md, "REQUIREMENTS"), so the tests run on it alone.
+  # The development release (perl:devel, 5.45.x now) runs too, to catch early the changes to the
+  # experimental features this module uses; it may fail without failing the run.
+  #
+  # When a new stable Perl is out, move every 5.44 of this file, publish.yml and the README to it.
+  test:
+    name: test (perl ${{ matrix.perl }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      # Let each Perl report its own result instead of cancelling the other on one failure.
+      fail-fast: false
+      matrix:
+        include:
+          - perl: '5.44'
+            experimental: false
+          - perl: devel
+            experimental: true
+    container:
+      image: perl:${{ matrix.perl }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: perl -V
+        run: perl -V
+      - name: Install dependencies
+        run: cpanm --quiet --notest --installdeps --with-configure .
+      # `-I.`: the tests load t/Utils.pm as `t::Utils`, and `.` is not in @INC since Perl 5.26.
+      - name: Test
+        run: prove -l -I. -r t
+
+  # The author tests of xt/ (Perl::Critic, with xt/perlcriticrc).
+  author:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: perl:5.44
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: cpanm --quiet --notest --installdeps --with-configure --with-develop .
+      - name: Author tests
+        run: prove -l xt
+
+  # The tarball that publish.yml uploads, made the same way (`minil dist --no-test` in the build job of
+  # the shared publish-cpan.yml, scripts/tagpr/.github/workflows/), so that what goes into the
+  # distribution is checked before a release: scripts/ must stay out (minil.toml). publish-cpan.yml
+  # gets Perl from actions-setup-perl; this job uses the perl image, as the others here do.
+  dist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: perl:5.44
+    steps:
+      # The whole history, as in publish-cpan.yml: Minilla makes x_contributors from `git log`.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # The checkout belongs to another user than the container's root, and Minilla runs git.
+      - name: Configure git
+        run: git config --system --add safe.directory '*'
+      # Only what `minil dist` needs: Minilla, the markdown_maker of minil.toml, and
+      # Module::Build::Tiny for the Build.PL it runs.
+      - name: Install Minilla
+        run: cpanm --quiet --notest Minilla Pod::Markdown::Github Module::Build::Tiny
+      - name: Build the tarball
+        run: |
+          minil dist --no-test
+          files="$(tar tzf Acme-PrettyCure-*.tar.gz)"
+          printf '%s\n' "$files"
+          if printf '%s\n' "$files" | grep -q '^[^/]*/scripts/'; then
+            echo "the tarball contains scripts/" >&2
+            exit 1
+          fi
+
+  # scripts/tagpr/ must be the tagpr-scripts commit that tagpr.yml calls (scripts/tagpr/README.md).
+  tagpr-subtree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - name: Check scripts/tagpr/ against the tagpr workflow pin
+        run: node scripts/tagpr/verify-subtree.mjs
