@@ -92,9 +92,11 @@ sub allstar {
 }
 
 sub girls {
-    $_[0]->_get(@{ 
-        $SERIES{$_[1] || 'First'} or die q{can't find $team at pretty cure}
-    });
+    my ($class, $team) = @_;
+    $team ||= 'First';
+
+    my $names = $SERIES{$team} or die "can't find $team at pretty cure";
+    return $class->_get(@$names);
 }
 
 sub members { girls(@_) }
