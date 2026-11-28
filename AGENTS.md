@@ -111,7 +111,7 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 |---|---|---|
 | `test (perl 5.44)` | 最新の安定版の Perl（`perl:5.44` のコンテナ）で `t/` | ○ |
 | `test (perl devel)` | 開発版の Perl（`perl:devel`）で `t/`。落ちてもよい。`t/90_perl_features.t` の「TODO passed」に気を付ける | |
-| `test (macos-latest)` / `test (windows-latest)` | actions-setup-perl の 5.44 で `t/` | |
+| `test (macos-latest)` / `test (windows-latest)` | actions-setup-perl の 5.44 で `t/`。Windows では `ACME_PRETTYCURE_SKIP_IMAGER=1` で `t/61_image_terminal.t` を飛ばす（ランナーの gcc は UCRT で、msvcrt の Perl と合わず、ビルドした Imager が読み込みで落ちる） | |
 | `author` | `xt/`（Perl::Critic、POD、META.json） | ○ |
 | `dist` | `minil dist` の tarball に開発用のファイルが入っていないか、CPAN と同じ形でテストが通るか、PAUSE で MIKIHOSHI が各パッケージを索引できるか | ○ |
 | `coverage` | Devel::Cover で測って Coveralls に送る | |
