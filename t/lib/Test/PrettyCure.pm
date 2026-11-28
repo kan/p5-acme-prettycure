@@ -1,4 +1,4 @@
-package t::Utils;
+package Test::PrettyCure;
 use strict;
 use warnings;
 use utf8;

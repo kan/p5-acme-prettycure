@@ -4,7 +4,8 @@ use warnings;
 use utf8;
 use Test::More;
 use Test::Exception;
-use t::Utils;
+use lib 't/lib';
+use Test::PrettyCure;
 
 use Acme::PrettyCure;
 

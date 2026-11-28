@@ -42,9 +42,8 @@ jobs:
         run: perl -V
       - name: Install dependencies
         run: cpanm --quiet --notest --installdeps --with-configure .
-      # `-I.`: the tests load t/Utils.pm as `t::Utils`, and `.` is not in @INC since Perl 5.26.
       - name: Test
-        run: prove -l -I. -r t
+        run: prove -l -r t
 
   # The author tests of xt/ (Perl::Critic, with xt/perlcriticrc).
   author:
@@ -92,6 +91,10 @@ jobs:
             echo "the tarball contains scripts/" >&2
             exit 1
           fi
+      # Test the tarball as a CPAN client does when it installs it (`./Build test` of the unpacked
+      # tarball, without `.` in @INC), so that what CPAN users get is tested too (#7).
+      - name: Test the tarball as a CPAN install
+        run: cpanm --quiet --test-only ./Acme-PrettyCure-*.tar.gz
 
   # scripts/tagpr/ must be the tagpr-scripts commit that tagpr.yml calls (scripts/tagpr/README.md).
   tagpr-subtree:
