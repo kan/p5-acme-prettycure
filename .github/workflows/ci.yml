@@ -70,6 +70,15 @@ jobs:
         run: cpanm --quiet --notest --installdeps --with-configure .
       - name: Test
         run: prove -l -r t
+      # TEMPORARY (#21): why t/61_image_terminal.t ends with 5 and no output on Windows.
+      - name: Diagnose Imager
+        if: always()
+        shell: bash
+        run: |
+          perl -e 'print "perl ok\n"'; echo "exit $?"
+          perl -MImager -e 'print "Imager $Imager::VERSION: ", join(" ", Imager->read_types), "\n"'; echo "exit $?"
+          perl -MImager -e 'my $i = Imager->new(xsize => 2, ysize => 2, channels => 3); print "new ok\n"'; echo "exit $?"
+          perl -Ilib t/61_image_terminal.t; echo "exit $?"
 
   # The coverage of the tests, sent to Coveralls with Devel::Cover::Report::Coveralls (the module of the
   # author; #21). The repository is enabled on coveralls.io; GITHUB_TOKEN is the token there.
