@@ -14,6 +14,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `fairy` of a girl is her partner fairy (Acme::PrettyCure::Fairy), and `form` and `forms` give her other forms; `powerup` is her first other form (#8)
 - **Breaking:** `image` draws the image in the terminal itself, by the Kitty graphics protocol, the inline images of iTerm2, Sixel, or 24-bit colors and half blocks, as the terminal has (`protocol => ...` to choose), `width` cells wide; aview is no longer used. The image is fetched over HTTPS with HTTP::Tiny and kept in `~/.cache/acme-prettycure`; Furl, Net::DNS::Lite and Cache::LRU are no longer needed (#8)
 - The images of the girls of Smile and DokiDoki, which moved on the official site, are found again, and CureBerry shows her own image instead of CurePeach's (#8)
+- A girl of DokiDoki shows her alone: her image on the official site is a sprite of her poses, and `image` cuts out the first of them (`image_crop` of the data, `crop` of Acme::PrettyCure::Image)
 - The documentation is written in Japanese, with the list of the features of Perl the module uses, and `allstar` is documented (#8)
 - Work on Windows: a girl of DokiDoki who transforms alone calls the user by USERNAME, as getpwuid is not there, and the images are kept in `%LOCALAPPDATA%\acme-prettycure`. The tests run on Linux, macOS and Windows (#21)
 - **Breaking:** `is_precure` returns a boolean (`true` or `false`) instead of 1 or 0, and also takes one (#8)
