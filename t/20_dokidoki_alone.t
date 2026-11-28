@@ -37,6 +37,9 @@ for my $girl (Acme::PrettyCure->girls('DokiDoki')) {
     delete local $ENV{USER};
     is(Acme::PrettyCure::Team::user_name(undef), 'logname', 'no account nor USER: LOGNAME');
     delete local $ENV{LOGNAME};
+    local $ENV{USERNAME} = 'mana';
+    is(Acme::PrettyCure::Team::user_name(undef), 'mana', 'nor LOGNAME: USERNAME (Windows)');
+    delete local $ENV{USERNAME};
     is(Acme::PrettyCure::Team::user_name(undef), 'だれか', 'none of them: someone');
 }
 is(Acme::PrettyCure::Team::user_name('mana'), 'mana', 'the name of the account comes first');

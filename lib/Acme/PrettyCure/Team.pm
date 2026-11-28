@@ -40,12 +40,21 @@ method check_needs ($leader, @buddies) {
     die "$needs->{message}\n" unless any { $_ isa $buddy } @buddies;
 }
 
-# The name of the user, to call out to: of the account, or else of USER or LOGNAME (a uid with no
-# entry in /etc/passwd, as in a container), or else someone.
-sub user_name ($account = scalar getpwuid $>) { $account // $ENV{USER} // $ENV{LOGNAME} // 'だれか' }
+# The name of the user, to call out to: of the account, or else of USER, LOGNAME or USERNAME (a uid
+# with no entry in /etc/passwd, as in a container; Windows, which has no getpwuid), or else someone.
+sub user_name ($account = account_name()) {
+    $account // $ENV{USER} // $ENV{LOGNAME} // $ENV{USERNAME} // 'だれか';
+}
 
-method before ($leader, @buddies) { }
-method after  ($leader, @buddies) { }
+# The name of the account of the user, or undef. getpwuid dies on Windows ("unimplemented").
+sub account_name () {
+    eval { scalar getpwuid $> }
+}
+
+# Nothing, unless a subclass says. Not an empty block: B::Deparse of Perl 5.44.0 (and Devel::Cover,
+# which uses it) dies on a method with a signature and an empty body (t/90_perl_features.t).
+method before ($leader, @buddies) { return }
+method after  ($leader, @buddies) { return }
 
 # Whether the leader starts the transform of her team: the first buddy has not transformed yet.
 method is_first (@buddies) { !($buddies[0] && $buddies[0]->is_precure) }

@@ -45,6 +45,59 @@ jobs:
       - name: Test
         run: prove -l -r t
 
+  # The same tests on macOS and Windows, with the Perl of actions-setup-perl (the latest stable one, as
+  # everywhere else; scripts/check-perl-version.pl checks it). Only the newest Perl is supported, on any OS
+  # (#21). actions-setup-perl downloads Perl from GitHub Releases without a token, which fails with 504
+  # when GitHub throttles anonymous traffic; re-run the failed job then.
+  os:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shogo82148/actions-setup-perl@v1.44.5
+        with:
+          perl-version: '5.44'
+      - name: perl -V
+        run: perl -V
+      - name: Install dependencies
+        run: cpanm --quiet --notest --installdeps --with-configure .
+      - name: Test
+        run: prove -l -r t
+
+  # The coverage of the tests, sent to Coveralls with Devel::Cover::Report::Coveralls (the module of the
+  # author; #21). The repository is enabled on coveralls.io; GITHUB_TOKEN is the token there.
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: perl:5.44
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # The checkout belongs to another user than the container's root, and the report runs git.
+      - name: Configure git
+        run: git config --system --add safe.directory '*'
+      - name: Install dependencies
+        run: |
+          cpanm --quiet --notest --installdeps --with-configure .
+          cpanm --quiet --notest Devel::Cover Devel::Cover::Report::Coveralls
+      - name: Test with Devel::Cover
+        env:
+          HARNESS_PERL_SWITCHES: -MDevel::Cover=+ignore,^t/
+        run: prove -l -r t
+      - name: Send the coverage to Coveralls
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: cover -report coveralls
+
   # The author tests of xt/ (Perl::Critic, with xt/perlcriticrc).
   author:
     runs-on: ubuntu-latest
@@ -87,14 +140,24 @@ jobs:
           minil dist --no-test
           files="$(tar tzf Acme-PrettyCure-*.tar.gz)"
           printf '%s\n' "$files"
-          if printf '%s\n' "$files" | grep -q '^[^/]*/scripts/'; then
-            echo "the tarball contains scripts/" >&2
+          # Only what is for the users: not scripts/, the development container, nor the files for the
+          # development of this repository (minil.toml).
+          if printf '%s\n' "$files" | grep -qE '^[^/]*/(scripts/|Dockerfile$|docker-compose\.yml$|AGENTS\.md$|RELEASE\.md$|\.github/)'; then
+            echo "the tarball contains a file for the development" >&2
             exit 1
           fi
       # Test the tarball as a CPAN client does when it installs it (`./Build test` of the unpacked
       # tarball, without `.` in @INC), so that what CPAN users get is tested too (#7).
       - name: Test the tarball as a CPAN install
         run: cpanm --quiet --test-only ./Acme-PrettyCure-*.tar.gz
+      # Each package of the tarball can be indexed for the PAUSE ID that uploads it, so that no package
+      # is left out of the index on CPAN (#5, #21). It downloads 06perms.txt from CPAN.
+      - name: Check the permissions on PAUSE
+        run: |
+          cpanm --quiet --notest Test::PAUSE::Permissions
+          mkdir dist && tar xzf Acme-PrettyCure-*.tar.gz -C dist --strip-components=1
+          cd dist
+          RELEASE_TESTING=1 perl -MTest::More -MTest::PAUSE::Permissions -e 'all_permissions_ok("MIKIHOSHI")'
 
   # scripts/tagpr/ must be the tagpr-scripts commit that tagpr.yml calls (scripts/tagpr/README.md).
   tagpr-subtree:

@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
+        - 'shogo82148/actions-setup-perl@v1.44.5'
     '.github/workflows/publish.yml': []
     '.github/workflows/tagpr-label.yml': []
     '.github/workflows/tagpr.yml': []
@@ -22,3 +23,8 @@ dependencies:
         commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
+    'shogo82148/actions-setup-perl@v1.44.5':
+        ref: 'v1.44.5'
+        commit: 'sha1-eebc5c886de14ebbfcd2493d49a12007d2c30477'
+        owner_id: 1157344
+        repo_id: 205511355
