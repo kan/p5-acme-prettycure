@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-29
+
 - **Breaking:** Perl 5.44 or later is required. The classes are written with `feature 'class'` instead of Moo, and Moo, UNIVERSAL::require, List::MoreUtils and Math::Random::MT are no longer needed (#8)
 - The data of the series and the girls is in Acme::PrettyCure::Data, and how a team transforms is Acme::PrettyCure::Team; what the girls say and return is the same as in 1.0.0 (#8)
 - `now` is the series on air on a day, from the days each series was on air, and takes `on => $day`; after the last series in the data, it is the last one (#8)
@@ -83,6 +85,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 - Original version
 
+[2.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v2.0.0
 [1.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v1.0.0
 [0.1.3]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1.3
 [0.1]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1
