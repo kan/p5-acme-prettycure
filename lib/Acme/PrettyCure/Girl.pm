@@ -166,100 +166,88 @@ method image (
     return $self;
 }
 
+
 __END__
 
 =encoding utf8
 
 =head1 NAME
 
-Acme::PrettyCure::Girl - a girl of Pretty Cure
+Acme::PrettyCure::Girl - プリキュアのキャラクター
 
 =head1 SYNOPSIS
 
-  my ($tsubomi,) = Acme::PrettyCure->girls('HeartCatch');
-  say $tsubomi->name;
+  my ($tsubomi, @buddies) = Acme::PrettyCure->girls('HeartCatch');
+  say $tsubomi->name;                    # 花咲つぼみ
+  $tsubomi->transform(@buddies);
+  say $tsubomi->name;                    # キュアブロッサム
 
-  $tsubomi->transform;
-
-  say $tsubomi->name;
+  my ($saki, $mai) = Acme::PrettyCure->girls('SplashStar');
+  $saki->transform($mai);
+  say $saki->powerup->name;              # キュアブライト
+  say $saki->fairy->name;                # フラッピ
 
 =head1 DESCRIPTION
 
-The base class of every girl (C<Acme::PrettyCure::Girl::CureXxx>). Her data is in
-L<Acme::PrettyCure::Data>.
+全部のキャラクターの基底クラスです。キャラクターごとのクラス（C<Acme::PrettyCure::Girl::CureXxx>）は、これを C<:isa> で継いだ 1 行のクラスで、名前や台詞などのデータは L<Acme::PrettyCure::Data> にあります。どう変身するかは L<Acme::PrettyCure::Team> が決めます。
 
 =head1 METHODS
 
 =head2 name
 
-return her name. if she transformed, return precure name.
+変身していればプリキュアの名前（C<precure_name>）、していなければ人間の名前（C<human_name>）。
 
 =head2 transform
 
   $girl->transform(@buddies);
 
-she transforms with her buddies, as her series does.
+仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ。変身済みならやはり死ぬ。
+
+=head2 is_precure
+
+変身しているか（C<true> / C<false>）。値を渡すと設定する（真偽値、または 0 か 1）。
 
 =head2 fairy
 
   my $fairy = $saki->fairy;    # フラッピ
 
-her partner fairy, as an C<Acme::PrettyCure::Fairy> object (C<name>, C<partner>), or none.
+パートナーの妖精（L<Acme::PrettyCure::Fairy>。C<name>、C<partner>）。いなければ無し。
 
 =head2 forms, form, powerup
 
   my @forms  = $saki->forms;                # CureBloom CureBright
   my $bright = $saki->form('CureBright');
-  my $bright = $saki->powerup;              # her first other form
+  my $bright = $saki->powerup;              # 最初の別の姿
 
-her other forms, by the names of their classes. C<form> and C<powerup> return her in that form,
-transformed if she is.
+別の姿（クラスの名前）。C<form> と C<powerup> は、その姿の彼女を返す。変身していれば変身したまま。
 
 =head2 image
 
   $girl->image;
   $girl->image(protocol => 'halfblock', width => 20);
 
-shows her image in the terminal. The image is fetched from the official site the first time (over
-HTTPS, with HTTP::Tiny) and kept in C<$XDG_CACHE_HOME/acme-prettycure> (C<~/.cache/acme-prettycure>)
-after that. C<protocol> is the way it is drawn (C<auto> by default):
+彼女の画像を端末に出す。画像は初回に公式サイトから HTTPS で取り（HTTP::Tiny）、その後は C<$XDG_CACHE_HOME/acme-prettycure>（C<~/.cache/acme-prettycure>）から読む。C<protocol> は出し方（既定は C<auto>）:
 
 =over 4
 
-=item * C<kitty> - the Kitty graphics protocol (Kitty, WezTerm, Ghostty)
+=item * C<kitty> - Kitty graphics protocol（Kitty、WezTerm、Ghostty）
 
-=item * C<iterm2> - the inline images of iTerm2
+=item * C<iterm2> - iTerm2 の inline images
 
-=item * C<sixel> - Sixel (foot, mlterm, ...)
+=item * C<sixel> - Sixel（foot、mlterm など）
 
-=item * C<halfblock> - 24-bit colors and the upper half block, in any terminal
+=item * C<halfblock> - 24 ビットカラーと上半分のブロック。どの端末でも
 
 =back
 
-C<auto> tells it from the environment (C<ACME_PRETTYCURE_IMAGE_PROTOCOL>, C<TERM>, C<TERM_PROGRAM>, ...)
-and the answer of the terminal to DA1. C<width> is in cells (40 by default). Reading JPEG and GIF needs
-L<Imager::File::JPEG> and L<Imager::File::GIF>.
+C<auto> は、環境変数（C<ACME_PRETTYCURE_IMAGE_PROTOCOL>、C<TERM>、C<TERM_PROGRAM> など）と、端末の DA1 の答えから選ぶ。C<width> はセル数（既定は 40）。JPEG と GIF を読むには L<Imager::File::JPEG> と L<Imager::File::GIF> が要る。
 
-=head2 attributes
+=head2 その他
 
-- human_name
-- precure_name
-- (fairy_name)
-- birthday
-- age
-- blood_type
-
-=head1 AUTHOR
-
-Kan Fushihara E<lt>kan.fushihara at gmail.comE<gt>
+C<human_name>、C<precure_name>、C<challenge>（名乗り。リストで）、C<age>、C<birthday>（C<Time::Piece>）、C<blood_type>、C<color>（256 色の番号）、C<fairy_name>（彼女自身の妖精の姿の名前）、C<message>、C<image_url>。データに無ければ undef。
 
 =head1 SEE ALSO
 
-C<Acme::MorningMusume>, C<Acme::AKB48>
-
-=head1 LICENSE
-
-This library is free software; you can redistribute it and/or modify
-it under the same terms as Perl itself.
+L<Acme::PrettyCure>
 
 =cut

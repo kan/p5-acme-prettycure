@@ -12,3 +12,23 @@ field $name :param :reader;
 field $partner :param :reader = undef;
 
 1;
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Fairy - プリキュアの妖精
+
+=head1 SYNOPSIS
+
+  my $fairy = $saki->fairy;
+  say $fairy->name;       # フラッピ
+  say $fairy->partner;    # CureBloom
+
+=head1 DESCRIPTION
+
+キャラクターのパートナーの妖精（C<partner> はそのキャラクターの名前）、またはチーム全体の妖精（C<partner> は undef）。C<< Acme::PrettyCure::Girl->fairy >> と C<< Acme::PrettyCure::Work->fairies >> が返す。
+
+=cut

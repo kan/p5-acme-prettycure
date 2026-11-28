@@ -109,3 +109,29 @@ method after ($leader, @buddies) {
 }
 
 1;
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Team - プリキュアの変身の流れ
+
+=head1 DESCRIPTION
+
+キャラクターが仲間と変身するときの流れ。作品のデータ（L<Acme::PrettyCure::Data> の C<transform>）の型ごとに、このクラスを C<:isa> で継いだクラスがある。本体の C<class> にはまだロールが無いので、作品ごとのロールの代わり。
+
+=over 4
+
+=item * C<Acme::PrettyCure::Team::Futari> - ふたりで変身する（初代、Max Heart、Splash☆Star）
+
+=item * C<Acme::PrettyCure::Team::Each> - それぞれが変身し、全員そろうと決め台詞（Yes!5、5GoGo!、スマイル）
+
+=item * C<Acme::PrettyCure::Team::Chain> - リーダーの掛け声のあと、続けて変身し、リーダーが決め台詞（フレッシュ、ハートキャッチ、スイート、ドキドキ）
+
+=back
+
+C<< $girl->transform(@buddies) >> から使われる。
+
+=cut

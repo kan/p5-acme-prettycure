@@ -210,3 +210,21 @@ method picture ($width, $height, $rows) {
 }
 
 1;
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Image::Terminal - 端末に画像を出す
+
+=head1 SYNOPSIS
+
+  print Acme::PrettyCure::Image::Terminal->render($imager, protocol => 'auto', width => 40);
+
+=head1 DESCRIPTION
+
+Kitty graphics protocol（C<kitty>）、iTerm2 の inline images（C<iterm2>）、Sixel（C<sixel>）、24 ビットカラーと上半分のブロック（C<halfblock>）で、Imager の画像を C<width> セルの幅に描いた文字列を返す。C<auto> は C<detect> で選ぶ: C<ACME_PRETTYCURE_IMAGE_PROTOCOL>、C<KITTY_WINDOW_ID> / C<TERM> / C<TERM_PROGRAM> / C<LC_TERMINAL>、端末の DA1 の答え、の順で、どれでもなければ C<halfblock>。
+
+=cut

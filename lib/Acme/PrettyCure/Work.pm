@@ -67,3 +67,32 @@ sub on ($class, $day = undef) {
 }
 
 1;
+
+__END__
+
+=encoding utf8
+
+=head1 NAME
+
+Acme::PrettyCure::Work - プリキュアの作品（テレビシリーズ）
+
+=head1 SYNOPSIS
+
+  my $work = Acme::PrettyCure->work('HeartCatch');
+  say $work->title;               # ハートキャッチプリキュア!
+  say $work->number;              # 7
+  say $work->episodes;            # 49
+  say $work->first_aired->ymd;    # 2010-02-07
+  say $work->last_aired->ymd;     # 2011-01-30
+  my @girls   = $work->girls;
+  my @fairies = $work->fairies;   # シプレ, コフレ, ポプリ, コロン
+
+  my $then = Acme::PrettyCure::Work->on('2010-03-01');   # その日に放送中の作品
+
+=head1 DESCRIPTION
+
+作品のタイトル、シリーズでの通算の番号、話数、放送期間（テレビ朝日での初回と最終回）、キャラクター、妖精。データは L<Acme::PrettyCure::Data>。
+
+C<is_on_air($day)> はその日に放送中か、C<fairies> はキャラクターのパートナーの妖精と、チームの妖精（L<Acme::PrettyCure::Fairy>）。C<< Acme::PrettyCure::Work->all >> はすべての作品、C<on($day)> はその日に放送中の作品（作品の間の日は、その前の作品）。
+
+=cut
