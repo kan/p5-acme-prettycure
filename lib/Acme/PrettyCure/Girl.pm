@@ -1,6 +1,6 @@
 use v5.44;
 use utf8;
-use experimental qw(class builtin);
+use experimental qw(class builtin keyword_any);
 
 # A girl. Each girl is a class of her own, Acme::PrettyCure::Girl::<name>, with this class as its base;
 # what she is (her names, what she says, her color) is the data of Acme::PrettyCure::Data for that
@@ -12,6 +12,7 @@ use Encode      qw(encode_utf8);
 use Time::Piece ();
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Team;
+use Acme::PrettyCure::Fairy;
 
 # The data of the girl of this class: the girl of the nearest class under Acme::PrettyCure::Girl:: that
 # is in the data. __CLASS__ is the class of the object being made, so this is also right for a subclass
@@ -24,12 +25,15 @@ ADJUST {
     $is_precure = to_boolean($is_precure);
 }
 
-sub data_of ($class) {
+sub data_of ($class) { Acme::PrettyCure::Data->girl(data_name($class)) }
+
+# The name of the girl in the data for a class: the nearest class under Acme::PrettyCure::Girl:: that is
+# in the data.
+sub data_name ($class) {
     for my $c (mro::get_linear_isa($class)->@*) {
         my $name = $c =~ s/\AAcme::PrettyCure::Girl:://r;
-        next if $name eq $c;
-        my $data = Acme::PrettyCure::Data->girl($name) or next;
-        return $data;
+        next         if $name eq $c;
+        return $name if Acme::PrettyCure::Data->girl($name);
     }
     die "$class is not a girl of Acme::PrettyCure::Data\n";
 }
@@ -63,6 +67,39 @@ method challenge {
 }
 
 # Who she transforms with, and how.
+# The girl she is another form of, at the root of `isa` (or herself): CureBloom for CureBright.
+my method base_form {
+    my $name = data_name(ref $self);
+    while (my $isa = Acme::PrettyCure::Data->girl($name)->{isa}) { $name = $isa }
+    return $name;
+}
+
+# Her partner fairy (Acme::PrettyCure::Fairy), or none.
+method fairy {
+    my $name = $data->{fairy} // return;
+    return Acme::PrettyCure::Fairy->new(name => $name, partner => $self->&base_form);
+}
+
+# Her forms: herself as first made, then her other forms (`forms`), by the names of their classes
+# (Acme::PrettyCure::Girl::<name>).
+method forms { $self->&base_form, ($data->{forms} // [])->@* }
+
+# She in another of her forms (a name of `forms`), transformed if she is.
+method form ($name) {
+    die "$name is not a form of " . $self->human_name . "\n"
+        unless any { $_ eq $name } $self->forms;
+    my $class = "Acme::PrettyCure::Girl::$name";
+    builtin::load_module($class);
+    return $class->new(is_precure => $is_precure);
+}
+
+# Her stronger form: the first of her other forms.
+method powerup {
+    my (undef, $form) = $self->forms;
+    die $self->human_name . " has no other form\n" unless defined $form;
+    return $self->form($form);
+}
+
 method series_name     { $data->{series} }
 method transform_style { $data->{transform} }
 method needs           { $data->{needs} }
@@ -160,6 +197,21 @@ return her name. if she transformed, return precure name.
   $girl->transform(@buddies);
 
 she transforms with her buddies, as her series does.
+
+=head2 fairy
+
+  my $fairy = $saki->fairy;    # フラッピ
+
+her partner fairy, as an C<Acme::PrettyCure::Fairy> object (C<name>, C<partner>), or none.
+
+=head2 forms, form, powerup
+
+  my @forms  = $saki->forms;                # CureBloom CureBright
+  my $bright = $saki->form('CureBright');
+  my $bright = $saki->powerup;              # her first other form
+
+her other forms, by the names of their classes. C<form> and C<powerup> return her in that form,
+transformed if she is.
 
 =head2 attributes
 

@@ -1,10 +1,11 @@
 package Acme::PrettyCure;
 use v5.44;
 use utf8;
-use experimental qw(builtin);
+use experimental qw(builtin signature_named_parameters);
 our $VERSION = '1.0.0';
 
 use Acme::PrettyCure::Data;
+use Acme::PrettyCure::Work;
 
 # The girls of a team: a series (First, Smile, ...) or a team of the movies (AllStar, ...).
 sub girls ($class, $team = undef) {
@@ -21,8 +22,16 @@ sub all_series ($class) { Acme::PrettyCure::Data->series_names, Acme::PrettyCure
 # The TV series.
 sub tv_series ($class) { Acme::PrettyCure::Data->series_names }
 
-# The girls of the latest series.
-sub now ($class) { $class->girls((Acme::PrettyCure::Data->series_names)[-1]) }
+# The girls of the series on air on a day: today, or `on => $day` (a Time::Piece, or YYYY-MM-DD).
+# Between two series, or after the last one in the data, the one aired last before the day.
+sub now ($class, :$on = undef) {
+    my $work = Acme::PrettyCure::Work->on($on) or return;
+    return $work->girls;
+}
+
+# A TV series (Acme::PrettyCure::Work) by its name, and all of them in the order they were on air.
+sub work  ($class, $name) { Acme::PrettyCure::Work->new(name => $name) }
+sub works ($class)        { Acme::PrettyCure::Work->all }
 
 # Every girl of AllStar transforms, team by team.
 sub allstar ($class) {
@@ -99,7 +108,7 @@ Moo は使わず、Perl 本体の C<feature 'class'> で書いています。キ
 
   my @precures = Acme::PrettyCure->girls('AllStar');
 
-returns C<Acme::PrettyCure::Girl::Role> act objects.
+returns the girls of the team, as C<Acme::PrettyCure::Girl> objects.
 
 =head2 members
 
@@ -117,7 +126,27 @@ tv series with all movies.
 
 =head2 now
 
-  returns team girls when now on air.
+  my @girls = Acme::PrettyCure->now;
+  my @girls = Acme::PrettyCure->now(on => '2010-03-01');   # HeartCatch
+
+returns the girls of the series on air today, or on the day of C<on> (a C<Time::Piece>, or
+YYYY-MM-DD). Between two series, or after the last series in the data, the series aired last before
+the day; before the first one, none.
+
+=head2 work
+
+  my $work = Acme::PrettyCure->work('HeartCatch');
+  say $work->title;               # ハートキャッチプリキュア!
+  say $work->first_aired->ymd;    # 2010-02-07
+  my @fairies = $work->fairies;   # シプレ, コフレ, ポプリ, コロン
+
+returns the TV series, as an C<Acme::PrettyCure::Work> object.
+
+=head2 works
+
+  my @works = Acme::PrettyCure->works;
+
+returns all the TV series, in the order they were on air.
 
 =head1 AUTHOR
 

@@ -11,34 +11,52 @@ use utf8;
 #   {!}      as many "!" as the girls who transform together (one girl: "!", five girls: "!!!!!")
 #   {count}  the word for that number, from `count` of the series ("ふたり", "三人", "みんな")
 
-# The TV series, in the order they were on air. `number` is the place of the series in the whole of
-# Pretty Cure. `transform` is how its girls transform together (Acme::PrettyCure::Team):
+# The TV series, in the order they were on air (Acme::PrettyCure::Work).
 #
-#   futari  the leader says the call of the pair, and the buddy transforms with her
-#   each    the leader transforms, then each buddy on her own; with `finale_with` buddies, the finale
-#   chain   the leader transforms, and each buddy transforms after her; the leader says the finale
+#   number    the place of the series in the whole of Pretty Cure
+#   on_air    the days of the first and the last episodes (YYYY-MM-DD), on TV Asahi (from the table
+#             of the series in ja.wikipedia.org/wiki/プリキュアシリーズ, as of 2026-11-28);
+#             Acme::PrettyCure->now is the series on air on a day
+#   episodes  the number of episodes
+#   fairies   the fairies of the whole team, besides the partner of each girl (`fairy` of the girl)
+#   transform how its girls transform together (Acme::PrettyCure::Team):
+#
+#               futari  the leader says the call of the pair, and the buddy transforms with her
+#               each    the leader transforms, then each buddy on her own; with `finale_with`
+#                       buddies, the finale
+#               chain   the leader transforms, and each buddy transforms after her; the leader
+#                       says the finale
 my %SERIES = (
     First => {
         number    => 1,
         title     => 'ふたりはプリキュア',
+        on_air    => [ '2004-02-01', '2005-01-30' ],
+        episodes  => 49,
         members   => [qw(CureBlack CureWhite)],
         transform => { style => 'futari' },
     },
     MaxHeart => {
         number    => 2,
         title     => 'ふたりはプリキュア Max Heart',
+        on_air    => [ '2005-02-06', '2006-01-29' ],
+        episodes  => 47,
         members   => [qw(CureBlackMH CureWhiteMH ShinyLuminous)],
         transform => { style => 'futari' },
     },
     SplashStar => {
         number    => 3,
         title     => 'ふたりはプリキュア Splash☆Star',
+        on_air    => [ '2006-02-05', '2007-01-28' ],
+        episodes  => 49,
         members   => [qw(CureBloom CureEgret)],
         transform => { style => 'futari' },
     },
     Five => {
         number    => 4,
         title     => 'Yes!プリキュア5',
+        on_air    => [ '2007-02-04', '2008-01-27' ],
+        episodes  => 49,
+        fairies   => [qw(ココ ナッツ)],
         members   => [qw(CureDream CureRouge CureLemonade CureMint CureAqua)],
         transform => {
             style       => 'each',
@@ -49,6 +67,9 @@ my %SERIES = (
     FiveGoGo => {
         number    => 5,
         title     => 'Yes!プリキュア5GoGo!',
+        on_air    => [ '2008-02-03', '2009-01-25' ],
+        episodes  => 48,
+        fairies   => [qw(ココ ナッツ シロップ ミルク)],
         members   => [qw(CureDream CureRouge CureLemonade CureMint CureAqua MilkyRose)],
         transform => {
             style       => 'each',
@@ -59,6 +80,9 @@ my %SERIES = (
     Fresh => {
         number    => 6,
         title     => 'フレッシュプリキュア!',
+        on_air    => [ '2009-02-01', '2010-01-31' ],
+        episodes  => 50,
+        fairies   => [qw(タルト シフォン)],
         members   => [qw(CurePeach CureBerry CurePine CurePassion)],
         transform => {
             style  => 'chain',
@@ -69,6 +93,8 @@ my %SERIES = (
     HeartCatch => {
         number    => 7,
         title     => 'ハートキャッチプリキュア!',
+        on_air    => [ '2010-02-07', '2011-01-30' ],
+        episodes  => 49,
         members   => [qw(CureBlossom CureMarine CureSunshine CureMoonlight)],
         transform => {
             style  => 'chain',
@@ -79,6 +105,9 @@ my %SERIES = (
     Suite => {
         number    => 8,
         title     => 'スイートプリキュア♪',
+        on_air    => [ '2011-02-06', '2012-01-29' ],
+        episodes  => 48,
+        fairies   => [qw(ハミィ)],
         members   => [qw(CureMelody CureRhythm CureBeat CureMuse)],
         transform => {
             style  => 'chain',
@@ -89,6 +118,9 @@ my %SERIES = (
     Smile => {
         number    => 9,
         title     => 'スマイルプリキュア!',
+        on_air    => [ '2012-02-05', '2013-01-27' ],
+        episodes  => 48,
+        fairies   => [qw(キャンディ)],
         members   => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
         transform => {
             style       => 'each',
@@ -99,6 +131,8 @@ my %SERIES = (
     DokiDoki => {
         number    => 10,
         title     => 'ドキドキ!プリキュア',
+        on_air    => [ '2013-02-03', '2014-01-26' ],
+        episodes  => 49,
         members   => [qw(CureHeart CureDiamond CureRosetta CureSword CureAce)],
         transform => {
             style  => 'chain',
@@ -145,11 +179,14 @@ my %TEAMS = (
 #   needs      the buddy she cannot transform without (that girl or another form of her), and what
 #              she says without her
 #   call       what she says before her team transforms, in place of the call of the series
+#   fairy      her partner fairy, who she transforms with
+#   forms      the girls of her other forms (CureBright of CureBloom): `form` and `powerup`
 #   challenge  what she says when she transforms (a line each)
 #   color      the color of what she says, of the 256 colors of the terminal
 #   birthday   as YYYY-MM-DD
 my %GIRLS = (
     CureBlack => {
+        fairy => 'メップル',
         series       => 'First',
         needs        => { buddy => 'CureWhite', message => 'ほのかがいないと変身できないメポ!' },
         human_name   => '美墨なぎさ',
@@ -167,6 +204,7 @@ my %GIRLS = (
         image_url  => 'http://www.toei-anim.co.jp/tv/f_precure/i-images/cha_cureblack.gif',
     },
     CureWhite => {
+        fairy => 'ミップル',
         series       => 'First',
         needs        => { buddy => 'CureBlack', message => 'なぎさがいないと変身できないミポ!' },
         human_name   => '雪城ほのか',
@@ -197,6 +235,7 @@ my %GIRLS = (
         image_url => 'http://www.toei-anim.co.jp/tv/precure_MH/image/honoka/p01.gif',
     },
     ShinyLuminous => {
+        fairy => 'ポルン',
         series       => 'MaxHeart',
         transform    => 'alone',
         human_name   => '九条ひかり',
@@ -209,6 +248,8 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/precure_MH/image/hikari/p01.gif',
     },
     CureBloom => {
+        fairy => 'フラッピ',
+        forms => ['CureBright'],
         series       => 'SplashStar',
         needs        => { buddy => 'CureEgret', message => '舞がいないと変身できないラピ!' },
         human_name   => '日向咲',
@@ -224,6 +265,8 @@ my %GIRLS = (
         image_url  => 'http://www.toei-anim.co.jp/tv/precure_SS/character/chara_saki01.gif',
     },
     CureEgret => {
+        fairy => 'チョッピ',
+        forms => ['CureWindy'],
         series       => 'SplashStar',
         needs        => { buddy => 'CureBloom', message => '咲がいないと変身できないチョピ!' },
         human_name   => '美翔舞',
@@ -352,6 +395,7 @@ my %GIRLS = (
             'http://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepassion_l.jpg',
     },
     CureBlossom => {
+        fairy => 'シプレ',
         series       => 'HeartCatch',
         human_name   => '花咲つぼみ',
         precure_name => 'キュアブロッサム',
@@ -361,6 +405,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara01.jpg',
     },
     CureMarine => {
+        fairy => 'コフレ',
         series       => 'HeartCatch',
         human_name   => '来海えりか',
         precure_name => 'キュアマリン',
@@ -370,6 +415,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara02.jpg',
     },
     CureSunshine => {
+        fairy => 'ポプリ',
         series       => 'HeartCatch',
         human_name   => '明堂院いつき',
         precure_name => 'キュアサンシャイン',
@@ -379,6 +425,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara14.jpg',
     },
     CureMoonlight => {
+        fairy => 'コロン',
         series       => 'HeartCatch',
         human_name   => '月影ゆり',
         precure_name => 'キュアムーンライト',
@@ -486,6 +533,7 @@ my %GIRLS = (
         challenge    => ['想いよ届け! キュアエコー!'],
     },
     CureHeart => {
+        fairy => 'シャルル',
         series       => 'DokiDoki',
         human_name   => '相田マナ',
         precure_name => 'キュアハート',
@@ -496,6 +544,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure01.png',
     },
     CureDiamond => {
+        fairy => 'ラケル',
         series       => 'DokiDoki',
         human_name   => '菱川六花',
         precure_name => 'キュアダイヤモンド',
@@ -506,6 +555,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure02.png',
     },
     CureRosetta => {
+        fairy => 'ランス',
         series       => 'DokiDoki',
         human_name   => '四葉ありす',
         precure_name => 'キュアロゼッタ',
@@ -516,6 +566,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure03.png',
     },
     CureSword => {
+        fairy => 'ダビィ',
         series       => 'DokiDoki',
         human_name   => '剣崎真琴',
         precure_name => 'キュアソード',
@@ -525,6 +576,7 @@ my %GIRLS = (
         image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure04.png',
     },
     CureAce => {
+        fairy => 'アイちゃん',
         series       => 'DokiDoki',
         human_name   => '円亜久里',
         precure_name => 'キュアエース',
