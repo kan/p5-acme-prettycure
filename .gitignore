@@ -22,3 +22,4 @@ _build_params
 /.build
 /_build_params
 !LICENSE
+/local/

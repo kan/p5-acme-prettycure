@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Updates the actions of .github/workflows. The PRs also rewrite the entries of
+  # .github/workflows/actions.lock.
+  #
+  # **The perl images of ci.yml are not updated**: Dependabot does not read `container:` images. When
+  # a new stable Perl is out, move them by hand (ci.yml, "test").
+  #
+  # cooldown: only take a version 3 days after it is published. A broken or hijacked release is
+  # usually pulled within a few days. Security updates are not delayed by it.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    ignore:
+      # Moved together with scripts/tagpr/ by git subtree pull, never on its own
+      - dependency-name: 'kan/tagpr-scripts*'

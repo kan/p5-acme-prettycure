@@ -1,0 +1,11 @@
+# perltidy settings (#6). Perl::Tidy formats `use feature 'class'` (class, field, method, ADJUST).
+# The code is not tidied yet: phase 2 rewrites the tests and the modules, and tidies them with this
+# file then.
+--character-encoding=utf8
+--maximum-line-length=100
+--indent-columns=4
+--continuation-indentation=4
+# Tight parentheses, as the code is written now: `my ($x, $y) = @_;`, `method f ($x = 1) {`
+--paren-tightness=2
+# Attributes stay attached to their colon: `field $name :param;`, not `field $name : param;`
+--nowant-right-space=A
