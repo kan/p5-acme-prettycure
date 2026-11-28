@@ -54,7 +54,7 @@ Settings → Rules → Rulesets で、`master`（Default branch）に次の rule
   - Allowed merge methods に **Merge** を含める。`scripts/tagpr/` を `git subtree pull` で上げる PR は
     マージコミットでマージする（squash すると次の subtree pull が壊れる）
 - Require status checks to pass: `test (perl 5.44)`、`author`、`dist`、`tagpr-subtree`、
-  `Verify actions.lock`
+  `perl-version-sync`、`docker`、`Verify actions.lock`
   - `test (perl devel)` は必須にしない（開発版の Perl で落ちてもよいジョブ）
 - Bypass list に Repository admin を「For pull requests only」で入れる。リリース PR では CI が
   走らず、必須のチェックが揃わないため
