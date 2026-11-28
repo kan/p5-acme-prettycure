@@ -201,7 +201,7 @@ my %GIRLS = (
         age        => 14,
         birthday   => '1990-10-10',
         blood_type => 'O',
-        image_url  => 'http://www.toei-anim.co.jp/tv/f_precure/i-images/cha_cureblack.gif',
+        image_url  => 'https://www.toei-anim.co.jp/tv/f_precure/i-images/cha_cureblack.gif',
     },
     CureWhite => {
         fairy => 'ミップル',
@@ -220,19 +220,19 @@ my %GIRLS = (
         age        => 14,
         birthday   => '1990-04-04',
         blood_type => 'B',
-        image_url  => 'http://www.toei-anim.co.jp/tv/f_precure/i-images/cha_curewhite.gif',
+        image_url  => 'https://www.toei-anim.co.jp/tv/f_precure/i-images/cha_curewhite.gif',
     },
     CureBlackMH => {
         isa       => 'CureBlack',
         series    => 'MaxHeart',
         age       => 15,
-        image_url => 'http://www.toei-anim.co.jp/tv/precure_MH/image/nagisa/p01.gif',
+        image_url => 'https://www.toei-anim.co.jp/tv/precure_MH/image/nagisa/p01.gif',
     },
     CureWhiteMH => {
         isa       => 'CureWhite',
         series    => 'MaxHeart',
         age       => 15,
-        image_url => 'http://www.toei-anim.co.jp/tv/precure_MH/image/honoka/p01.gif',
+        image_url => 'https://www.toei-anim.co.jp/tv/precure_MH/image/honoka/p01.gif',
     },
     ShinyLuminous => {
         fairy => 'ポルン',
@@ -245,7 +245,7 @@ my %GIRLS = (
         age          => 13,
         birthday     => '1990-02-02',
         blood_type   => 'AB',
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure_MH/image/hikari/p01.gif',
+        image_url    => 'https://www.toei-anim.co.jp/tv/precure_MH/image/hikari/p01.gif',
     },
     CureBloom => {
         fairy => 'フラッピ',
@@ -262,7 +262,7 @@ my %GIRLS = (
         age        => 14,
         birthday   => '1992-08-07',
         blood_type => 'O',
-        image_url  => 'http://www.toei-anim.co.jp/tv/precure_SS/character/chara_saki01.gif',
+        image_url  => 'https://www.toei-anim.co.jp/tv/precure_SS/character/chara_saki01.gif',
     },
     CureEgret => {
         fairy => 'チョッピ',
@@ -279,7 +279,7 @@ my %GIRLS = (
         age        => 14,
         birthday   => '1992-11-20',
         blood_type => 'AB',
-        image_url  => 'http://www.toei-anim.co.jp/tv/precure_SS/character/chara_mai01.gif',
+        image_url  => 'https://www.toei-anim.co.jp/tv/precure_SS/character/chara_mai01.gif',
     },
     CureBright => {
         isa          => 'CureBloom',
@@ -306,7 +306,7 @@ my %GIRLS = (
         challenge    => ['大いなる希望の力、キュアドリーム!'],
         color        => 199,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_dream.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_dream.jpg',
     },
     CureRouge => {
         series       => 'Five',
@@ -315,7 +315,7 @@ my %GIRLS = (
         challenge    => ['情熱の赤い炎、キュアルージュ!'],
         color        => 160,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_rouge.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_rouge.jpg',
     },
     CureLemonade => {
         series       => 'Five',
@@ -324,7 +324,7 @@ my %GIRLS = (
         challenge    => ['はじけるレモンの香り、キュアレモネード!'],
         color        => 220,
         age          => 13,
-        image_url => 'http://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_lemonade.jpg',
+        image_url => 'https://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_lemonade.jpg',
     },
     CureMint => {
         series       => 'Five',
@@ -333,7 +333,7 @@ my %GIRLS = (
         challenge    => ['やすらぎの緑の大地、キュアミント!'],
         color        => 34,
         age          => 15,
-        image_url    => 'http://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_mint.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_mint.jpg',
     },
     CureAqua => {
         series       => 'Five',
@@ -342,7 +342,7 @@ my %GIRLS = (
         challenge    => ['知性の青き泉、キュアアクア!'],
         color        => 20,
         age          => 15,
-        image_url    => 'http://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_aqua.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/yes_precure5/character/img/body_aqua.jpg',
     },
     MilkyRose => {
         series       => 'FiveGoGo',
@@ -362,7 +362,7 @@ my %GIRLS = (
         color        => 198,
         age          => 14,
         image_url    =>
-            'http://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepeach_l.jpg',
+            'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepeach_l.jpg',
     },
     CureBerry => {
         series       => 'Fresh',
@@ -372,7 +372,7 @@ my %GIRLS = (
         color        => 63,
         age          => 14,
         image_url    =>
-            'http://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepeach_l.jpg',
+            'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/cureberry_l.jpg',
     },
     CurePine => {
         series       => 'Fresh',
@@ -382,7 +382,7 @@ my %GIRLS = (
         color        => 214,
         age          => 14,
         image_url    =>
-            'http://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepain_l.jpg',
+            'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepain_l.jpg',
     },
     CurePassion => {
         series       => 'Fresh',
@@ -392,7 +392,7 @@ my %GIRLS = (
         color        => 196,
         age          => 14,
         image_url    =>
-            'http://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepassion_l.jpg',
+            'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepassion_l.jpg',
     },
     CureBlossom => {
         fairy => 'シプレ',
@@ -402,7 +402,7 @@ my %GIRLS = (
         challenge    => ['大地に咲く一輪の花、キュアブロッサム!'],
         color        => 207,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara01.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara01.jpg',
     },
     CureMarine => {
         fairy => 'コフレ',
@@ -412,7 +412,7 @@ my %GIRLS = (
         challenge    => ['海風に揺れる一輪の花、キュアマリン!'],
         color        => 33,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara02.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara02.jpg',
     },
     CureSunshine => {
         fairy => 'ポプリ',
@@ -422,7 +422,7 @@ my %GIRLS = (
         challenge    => ['陽の光浴びる一輪の花、キュアサンシャイン!'],
         color        => 227,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara14.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara14.jpg',
     },
     CureMoonlight => {
         fairy => 'コロン',
@@ -432,7 +432,7 @@ my %GIRLS = (
         challenge    => ['月光に冴える一輪の花、キュアムーンライト!'],
         color        => 141,
         age          => 17,
-        image_url    => 'http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara05.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara05.jpg',
     },
     CureFlower => {
         series       => 'HeartCatch',
@@ -451,7 +451,7 @@ my %GIRLS = (
         challenge    => ['爪弾くは荒ぶる調べ! キュアメロディ!'],
         color        => 199,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/suite_precure/character/00_01/01.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/suite_precure/character/00_01/01.jpg',
     },
     CureRhythm => {
         series       => 'Suite',
@@ -461,7 +461,7 @@ my %GIRLS = (
         challenge    => ['爪弾くはたおやかな調べ! キュアリズム!'],
         color        => 225,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/suite_precure/character/00_02/01.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/suite_precure/character/00_02/01.jpg',
     },
     CureBeat => {
         series       => 'Suite',
@@ -470,7 +470,7 @@ my %GIRLS = (
         challenge    => ['爪弾くは魂の調べ! キュアビート!'],
         color        => 111,
         fairy_name   => 'セイレーン',
-        image_url    => 'http://www.toei-anim.co.jp/tv/suite_precure/character/18_01/01.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/suite_precure/character/18_01/01.jpg',
     },
     CureMuse => {
         series       => 'Suite',
@@ -479,7 +479,7 @@ my %GIRLS = (
         challenge    => ['爪弾くは女神の調べ! キュアミューズ!'],
         color        => 228,
         age          => 9,
-        image_url    => 'http://www.toei-anim.co.jp/tv/suite_precure/character/35_01/01.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/suite_precure/character/35_01/01.jpg',
     },
     CureHappy => {
         series       => 'Smile',
@@ -488,7 +488,7 @@ my %GIRLS = (
         challenge    => ['キラキラ輝く未来の光! キュアハッピー!'],
         color        => 200,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/images/character/c1_1.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c1_1.jpg',
     },
     CureSunny => {
         series       => 'Smile',
@@ -497,7 +497,7 @@ my %GIRLS = (
         challenge    => ['太陽サンサン熱血パワー! キュアサニー!'],
         color        => 202,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/images/character/c2_1.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c2_1.jpg',
     },
     CurePeace => {
         series       => 'Smile',
@@ -506,7 +506,7 @@ my %GIRLS = (
         challenge    => ['ピカピカぴかりんじゃんけんぽん♪ キュアピース!'],
         color        => 226,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/images/character/c3_1.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c3_1.jpg',
     },
     CureMarch => {
         series       => 'Smile',
@@ -515,7 +515,7 @@ my %GIRLS = (
         challenge    => ['勇気リンリン直球勝負! キュアマーチ!'],
         color        => 34,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/images/character/c4_1.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c4_1.jpg',
     },
     CureBeauty => {
         series       => 'Smile',
@@ -524,7 +524,7 @@ my %GIRLS = (
         challenge    => ['しんしんと降りつもる清き心! キュアビューティ!'],
         color        => 27,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/images/character/c5_1.jpg',
+        image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c5_1.jpg',
     },
     CureEcho => {
         transform    => 'alone',
@@ -541,7 +541,7 @@ my %GIRLS = (
         message      => '愛を失くした悲しい%sさん、このキュアハートがあなたのドキドキ取り戻してみせる!',
         color        => 219,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure01.png',
+        image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure01.png',
     },
     CureDiamond => {
         fairy => 'ラケル',
@@ -552,7 +552,7 @@ my %GIRLS = (
         message      => 'このキュアダイヤモンドがあなたの頭を冷やしてあげる!',
         color        => 69,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure02.png',
+        image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure02.png',
     },
     CureRosetta => {
         fairy => 'ランス',
@@ -563,7 +563,7 @@ my %GIRLS = (
         message      => '世界を制するのは愛だけです。さあ、あなたも私と愛を育んでくださいな',
         color        => 214,
         age          => 14,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure03.png',
+        image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure03.png',
     },
     CureSword => {
         fairy => 'ダビィ',
@@ -573,7 +573,7 @@ my %GIRLS = (
         challenge    => ['勇気の刃!キュアソード!'],
         message      => 'このキュアソードが、愛の剣であなたの野望を断ち切ってみせる!',
         color        => 183,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure04.png',
+        image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure04.png',
     },
     CureAce => {
         fairy => 'アイちゃん',
@@ -584,7 +584,7 @@ my %GIRLS = (
         message      => '美しさは正義の証、ウインク1つで、あなたのハートを射抜いてさしあげますわ!',
         color        => 196,
         age          => 10,
-        image_url    => 'http://www.toei-anim.co.jp/tv/precure/character/img/cure/image_cure05.png',
+        image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure05.png',
     },
 );
 

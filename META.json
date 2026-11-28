@@ -45,11 +45,13 @@
          }
       },
       "runtime" : {
+         "recommends" : {
+            "Imager::File::GIF" : "0",
+            "Imager::File::JPEG" : "0"
+         },
          "requires" : {
-            "Cache::LRU" : "0",
-            "Furl" : "0",
+            "IO::Socket::SSL" : "1.968",
             "Imager" : "0",
-            "Net::DNS::Lite" : "0",
             "Time::Piece" : "0",
             "perl" : "v5.44.0"
          }

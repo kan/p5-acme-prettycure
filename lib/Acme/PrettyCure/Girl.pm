@@ -1,6 +1,6 @@
 use v5.44;
 use utf8;
-use experimental qw(class builtin keyword_any);
+use experimental qw(class builtin keyword_any signature_named_parameters);
 
 # A girl. Each girl is a class of her own, Acme::PrettyCure::Girl::<name>, with this class as its base;
 # what she is (her names, what she says, her color) is the data of Acme::PrettyCure::Data for that
@@ -135,33 +135,35 @@ method transform_alone {
     return $self;
 }
 
-# Shows her image in the terminal, with aview.
-method image {
-    require Furl;
-    require Net::DNS::Lite;
-    require Cache::LRU;
-    require Imager;
-    $Net::DNS::Lite::CACHE //= Cache::LRU->new(size => 256);
-
-    my $furl = Furl::HTTP->new(
-        agent     => 'Acme-PrettyCure',
-        inet_aton => \&Net::DNS::Lite::inet_aton,
-        timeout   => 60,
+# Shows her image in the terminal (Acme::PrettyCure::Image::Terminal), fetched from the official site
+# the first time and kept in the cache after that (Acme::PrettyCure::Image).
+#
+#   $girl->image;                                    # the best way the terminal has, 40 cells wide
+#   $girl->image(protocol => 'halfblock', width => 20);
+method image (
+    :$protocol  = 'auto',
+    :$width     = 40,
+    :$fh        = \*STDOUT,
+    :$http      = undef,
+    :$cache_dir = undef
+    )
+{
+    my $url = $self->image_url or die $self->human_name . " has no image\n";
+    require Acme::PrettyCure::Image;
+    require Acme::PrettyCure::Image::Terminal;
+    my $image = Acme::PrettyCure::Image->new(
+        url  => $url,
+        http => $http,
+        defined $cache_dir ? (cache_dir => $cache_dir) : (),
     );
-    my (undef, undef, undef, undef, $content) =
-        $furl->request(method => 'GET', url => $self->image_url);
-
-    my $type =
-          $self->image_url =~ /\.gif\z/   ? 'gif'
-        : $self->image_url =~ /\.png\z/   ? 'png'
-        : $self->image_url =~ /\.jpe?g\z/ ? 'jpeg'
-        :                                   undef;
-    my $img = Imager->new;
-    $img->read(data => $content, type => $type) or die $img->errstr;
-
-    open my $aview, '|-', qw(aview -reverse -driver curses) or die "aview: $!";
-    $img->write(fh => $aview, type => 'pnm') or die $img->errstr;
-    close $aview;
+    print {$fh} encode_utf8(
+        Acme::PrettyCure::Image::Terminal->render(
+            $image->imager,
+            protocol => $protocol,
+            width    => $width
+        )
+    );
+    return $self;
 }
 
 __END__
@@ -212,6 +214,31 @@ her partner fairy, as an C<Acme::PrettyCure::Fairy> object (C<name>, C<partner>)
 
 her other forms, by the names of their classes. C<form> and C<powerup> return her in that form,
 transformed if she is.
+
+=head2 image
+
+  $girl->image;
+  $girl->image(protocol => 'halfblock', width => 20);
+
+shows her image in the terminal. The image is fetched from the official site the first time (over
+HTTPS, with HTTP::Tiny) and kept in C<$XDG_CACHE_HOME/acme-prettycure> (C<~/.cache/acme-prettycure>)
+after that. C<protocol> is the way it is drawn (C<auto> by default):
+
+=over 4
+
+=item * C<kitty> - the Kitty graphics protocol (Kitty, WezTerm, Ghostty)
+
+=item * C<iterm2> - the inline images of iTerm2
+
+=item * C<sixel> - Sixel (foot, mlterm, ...)
+
+=item * C<halfblock> - 24-bit colors and the upper half block, in any terminal
+
+=back
+
+C<auto> tells it from the environment (C<ACME_PRETTYCURE_IMAGE_PROTOCOL>, C<TERM>, C<TERM_PROGRAM>, ...)
+and the answer of the terminal to DA1. C<width> is in cells (40 by default). Reading JPEG and GIF needs
+L<Imager::File::JPEG> and L<Imager::File::GIF>.
 
 =head2 attributes
 
