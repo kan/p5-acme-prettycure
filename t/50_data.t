@@ -56,6 +56,17 @@ subtest 'girls' => sub {
             qr{\Ahttps://www\.toei-anim\.co\.jp/\S+\.(?:jpe?g|gif|png)\z},
             "$name: image_url is an image of the official site"
         ) if length $g->{image_url};
+        if (my $crop = $g->{image_crop}) {
+            ok(length $g->{image_url}, "$name: image_crop is of her image_url");
+            my %pattern = (left => qr/\A\d+\z/, top => qr/\A\d+\z/);
+            $pattern{$_} = qr/\A[1-9]\d*\z/ for qw(width height);    # never empty
+            ok(
+                ref $crop eq 'HASH'
+                    && %$crop
+                    && !(grep { !$pattern{$_} || $crop->{$_} !~ $pattern{$_} } keys %$crop),
+                "$name: image_crop is left, top, width and height, in pixels"
+            );
+        }
     }
 };
 

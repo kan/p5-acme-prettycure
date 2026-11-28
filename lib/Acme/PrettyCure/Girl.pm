@@ -154,6 +154,7 @@ method image (
     my $image = Acme::PrettyCure::Image->new(
         url  => $url,
         http => $http,
+        crop => $data->{image_crop},
         defined $cache_dir ? (cache_dir => $cache_dir) : (),
     );
     print {$fh} encode_utf8(
@@ -226,7 +227,7 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   $girl->image;
   $girl->image(protocol => 'halfblock', width => 20);
 
-彼女の画像を端末に出す。画像は初回に公式サイトから HTTPS で取り（HTTP::Tiny）、その後は C<$XDG_CACHE_HOME/acme-prettycure>（C<~/.cache/acme-prettycure>）から読む。C<protocol> は出し方（既定は C<auto>）:
+彼女の画像を端末に出す。画像は初回に公式サイトから HTTPS で取り（HTTP::Tiny）、その後は C<$XDG_CACHE_HOME/acme-prettycure>（C<~/.cache/acme-prettycure>）から読む。公式サイトの画像に複数のポーズが並んでいるとき（ドキドキ！プリキュア）は、公式サイトが最初に見せる 1 ポーズを切り出して出す。C<protocol> は出し方（既定は C<auto>）:
 
 =over 4
 

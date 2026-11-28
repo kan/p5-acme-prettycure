@@ -184,6 +184,11 @@ my %TEAMS = (
 #   challenge  what she says when she transforms (a line each)
 #   color      the color of what she says, of the 256 colors of the terminal
 #   birthday   as YYYY-MM-DD
+#   image_url  her image on the official site
+#   image_crop the part of the image that is her, for an image of more than her (left, top, width,
+#              height of Imager's `crop`; left and top are 0 when left out, width and height the
+#              rest of the image): the official site of
+#              DokiDoki shows its sprite of her poses 357 pixels at a time, the first one at the left
 my %GIRLS = (
     CureBlack => {
         fairy => 'メップル',
@@ -542,6 +547,7 @@ my %GIRLS = (
         color        => 219,
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure01.png',
+        image_crop   => { width => 357 },
     },
     CureDiamond => {
         fairy => 'ラケル',
@@ -553,6 +559,7 @@ my %GIRLS = (
         color        => 69,
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure02.png',
+        image_crop   => { width => 357 },
     },
     CureRosetta => {
         fairy => 'ランス',
@@ -564,6 +571,7 @@ my %GIRLS = (
         color        => 214,
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure03.png',
+        image_crop   => { width => 357 },
     },
     CureSword => {
         fairy => 'ダビィ',
@@ -574,6 +582,7 @@ my %GIRLS = (
         message      => 'このキュアソードが、愛の剣であなたの野望を断ち切ってみせる!',
         color        => 183,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure04.png',
+        image_crop   => { width => 357 },
     },
     CureAce => {
         fairy => 'アイちゃん',
@@ -585,6 +594,7 @@ my %GIRLS = (
         color        => 196,
         age          => 10,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure05.png',
+        image_crop   => { width => 357 },
     },
 );
 

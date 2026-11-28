@@ -194,6 +194,24 @@ subtest 'a girl draws her image' => sub {
     );
     close $fh;
     is(Encode::decode_utf8($out), draw('halfblock'), 'her image, fetched and drawn');
+
+    # The image of CureHeart is a sprite of her poses, 357 pixels each (image_crop): here, a red one
+    # and a blue one. Only the first is drawn.
+    my $row = (pack 'C*', (255, 0, 0) x 357) . (pack 'C*', (0, 0, 255) x 357);
+    $http->{png} = Acme::PrettyCure::Image::PNG->encode(714, 357, [ ($row) x 357 ]);
+    my ($mana) = Acme::PrettyCure->girls('DokiDoki');
+    open $fh, '>', \$out or die $!;
+    $mana->image(
+        protocol  => 'halfblock',
+        width     => 4,
+        fh        => $fh,
+        http      => $http,
+        cache_dir => tempdir(CLEANUP => 1)
+    );
+    close $fh;
+    my @colors = $out =~ /\e\[[34]8;2;(\d+;\d+;\d+)m/g;
+    is(scalar @colors, 16, 'her pose alone, as tall as it is wide: 4×4 pixels');
+    is([ grep { $_ ne '255;0;0' } @colors ], [], 'and all red: the first pose');
 };
 
 done_testing;
