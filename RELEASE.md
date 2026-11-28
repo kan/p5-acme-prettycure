@@ -46,9 +46,8 @@
 
 ## Coveralls
 
-カバレッジは `ci.yml` の `coverage` ジョブが Coveralls に送る。最初に一度、coveralls.io に GitHub で
-ログインし、このリポジトリを有効にする（無いと送るところで落ちる）。トークンは `GITHUB_TOKEN` を使うので、
-secret を置く必要はない。
+カバレッジは `ci.yml` の `coverage` ジョブが Coveralls に送る。このリポジトリは coveralls.io で有効に
+してある（無効になると送るところで落ちる）。トークンは `GITHUB_TOKEN` を使うので、secret を置く必要はない。
 
 ## ブランチ保護
 
