@@ -30,17 +30,25 @@ sub is_output(&$;$) {
     my $ctx = context();
 
     my $output = '';
-    {
+    my $ok     = eval {
         open my $out, '>', \$output or die "Cannot open a scalar: $!";
         local *STDOUT = $out;
         $func->();
         close $out;
+        1;
+    };
+    unless ($ok) {
+        # Release the context before the error goes on, or Test2 adds a warning about a context
+        # destroyed without release() that hides the real failure.
+        my $error = $@;
+        $ctx->release;
+        die $error;
     }
     $output =~ s/\e\[(?:[34]8;5;[0-9]+?|0)m//g;    # strip the colors
 
-    my $ok = Test2::Tools::Compare::is( decode_utf8($output), $expected, $name );
+    my $passed = Test2::Tools::Compare::is( decode_utf8($output), $expected, $name );
     $ctx->release;
-    return $ok;
+    return $passed;
 }
 
 1;

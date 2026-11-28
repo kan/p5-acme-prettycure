@@ -16,7 +16,8 @@ jobs:
   # The development release (perl:devel, 5.45.x now) runs too, to catch early the changes to the
   # experimental features this module uses; it may fail without failing the run.
   #
-  # When a new stable Perl is out, move every 5.44 of this file, publish.yml and the README to it.
+  # When a new stable Perl is out, move every 5.44 of this file and publish.yml to it, and the versions
+  # in REQUIREMENTS of the POD of lib/Acme/PrettyCure.pm (README.md is made from it by `minil build`).
   test:
     name: test (perl ${{ matrix.perl }})
     runs-on: ubuntu-latest
