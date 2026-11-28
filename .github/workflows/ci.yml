@@ -70,17 +70,23 @@ jobs:
         run: cpanm --quiet --notest --installdeps --with-configure .
       - name: Test
         run: prove -l -r t
-      # TEMPORARY (#21): why t/61_image_terminal.t ends with 5 and no output on Windows.
+      # TEMPORARY (#21): `use Imager` dies with 0xC0000005 on Windows.
       - name: Diagnose Imager
-        if: always()
+        if: always() && runner.os == 'Windows'
         run: |
-          perl -MImager -e 'print qq{Imager ok: }, join(q{ }, Imager->read_types), qq{\n}'
+          gcc --version
+          where.exe gcc
+          where.exe libpng16-16.dll libjpeg-8.dll zlib1.dll
+          Get-ChildItem -Recurse -Filter Imager.dll local | ForEach-Object { $_.FullName; objdump -p $_.FullName | Select-String 'DLL Name' }
+          Get-ChildItem -Recurse -Filter *.dll local\lib\perl5\MSWin32-x64-multi-thread\auto\Imager | ForEach-Object { $_.FullName }
+          perl -MImager -e 1
           echo "exit $LASTEXITCODE"
-          perl -MImager -e 'my $i = Imager->new(xsize => 2, ysize => 2, channels => 3); print qq{new ok\n}'
+          cpanm -v --reinstall --notest Imager 2>&1 | Select-String -Pattern 'enabl|disabl|found|not found|Library|probe' | Select-Object -First 60
+          perl -MImager -e 1
           echo "exit $LASTEXITCODE"
-          perl -MTest2::V0 -e 'ok 1; done_testing'
-          echo "exit $LASTEXITCODE"
-          perl -Ilib t/61_image_terminal.t
+          $env:IM_ENABLE = 'none'
+          cpanm --reinstall --notest Imager
+          perl -MImager -e 'print qq{core ok\n}'
           echo "exit $LASTEXITCODE"
 
   # The coverage of the tests, sent to Coveralls with Devel::Cover::Report::Coveralls (the module of the
