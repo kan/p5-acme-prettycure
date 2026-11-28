@@ -41,8 +41,10 @@ sub collect {
                 or $error .= 'die: ' . ($@ =~ s/ at \S+ line \d+\.?\n\z//r =~ s/\n\z//r);
         }
         close $out;
+
         # CureHeart calls out to the user by name: the name is the user's, not a part of the record.
-        my $user = scalar(getpwuid $>) // $ENV{USER} // $ENV{LOGNAME} // 'だれか';
+        my $user = eval { scalar getpwuid $> } // $ENV{USER} // $ENV{LOGNAME} // $ENV{USERNAME}
+            // 'だれか';
         my %r = (output => decode_utf8($output) =~ s/悲しい\Q$user\Eさん/悲しい{user}さん/gr);
         $r{error} = $error if defined $error;
         return \%r;
@@ -109,9 +111,10 @@ sub collect {
         $golden{twice} = run(sub { $g->transform });
     }
 
-    $golden{allstar}       = run(sub { Acme::PrettyCure->allstar });
+    $golden{allstar} = run(sub { Acme::PrettyCure->allstar });
+
     # On the last day of DokiDoki, the latest series of 1.0.0, which takes no day and ignores it.
-    $golden{now} = [ map { ref } Acme::PrettyCure->now(on => '2014-01-26') ];
+    $golden{now}           = [ map { ref } Acme::PrettyCure->now(on => '2014-01-26') ];
     $golden{tv_series}     = [ sort Acme::PrettyCure->tv_series ];
     $golden{all_series}    = [ sort Acme::PrettyCure->all_series ];
     $golden{members}       = [ map { ref } Acme::PrettyCure->members('Five') ];

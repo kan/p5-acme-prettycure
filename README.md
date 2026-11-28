@@ -1,4 +1,4 @@
-[![Actions Status](https://github.com/kan/p5-acme-prettycure/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kan/p5-acme-prettycure/actions?workflow=ci)
+[![Actions Status](https://github.com/kan/p5-acme-prettycure/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kan/p5-acme-prettycure/actions?workflow=ci) [![Coverage Status](https://img.shields.io/coveralls/kan/p5-acme-prettycure/master.svg?style=flat)](https://coveralls.io/r/kan/p5-acme-prettycure?branch=master)
 # NAME
 
 Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"

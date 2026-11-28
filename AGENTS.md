@@ -1,13 +1,49 @@
 # AGENTS.md
 
 Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエージェント（Claude）にも向けて書いている。
+メンテナがリリースで行う操作の手順は `RELEASE.md`。
 
 ## このモジュールについて
 
-- コンセプトは「最新の Perl の機能を、無駄に惜しげもなく使う」。対応するのは**最新の安定版の Perl だけ**（今は 5.44）
+- コンセプトは「最新の Perl の機能を、無駄に惜しげもなく使う」。対応するのは**最新の安定版の Perl だけ**（今は 5.44）。
+  OS は限らない（Linux、macOS、Windows で CI を回す）
 - クラスは Perl 本体の `feature 'class'` で書く。Moo などのオブジェクト指向のモジュールは使わない
 - キャラクターとシリーズの情報は `lib/Acme/PrettyCure/Data.pm` にデータとして持つ。キャラクターごとの
   クラス（`lib/Acme/PrettyCure/Girl/*.pm`）は、そのデータを読む 1 行のクラス
+- 年 3 回（1 月：新作の追加、2 月：前作の確定の補正、8 月：年の途中で出た追加戦士・フォーム、と Perl の版の更新）、
+  Claude がデータを更新する PR を出し、作者がレビューしてマージする
+
+## ファイル構成
+
+| パス | 中身 |
+|---|---|
+| `lib/Acme/PrettyCure.pm` | 入口（`girls`、`now`、`work` など）と、日本語の POD（README の元） |
+| `lib/Acme/PrettyCure/Data.pm` | 作品、チーム、キャラクターのデータ。新しい作品はここに足す |
+| `lib/Acme/PrettyCure/Girl.pm` | キャラクターの基底クラス |
+| `lib/Acme/PrettyCure/Girl/*.pm` | キャラクターごとの 1 行のクラス（`author/generate-girls.pl` が作る）。個別のネタはここに書き足す |
+| `lib/Acme/PrettyCure/Team.pm` | 変身の流れ（futari / each / chain） |
+| `lib/Acme/PrettyCure/Work.pm`、`Fairy.pm` | 作品と妖精 |
+| `lib/Acme/PrettyCure/Image.pm`、`Image/*.pm` | 画像の取得とキャッシュ、端末への出力（Kitty / iTerm2 / Sixel / 半ブロック） |
+| `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
+| `xt/` | author tests（Perl::Critic、POD、META.json） |
+| `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録） |
+| `scripts/tagpr/` | kan/tagpr-scripts の subtree。手で編集しない |
+| `scripts/check-perl-version.pl` | Perl の版が揃っているかの確認 |
+
+## 書き方の制約
+
+- **各ファイルの先頭は `use v5.44;`**（strict、warnings、say、シグネチャ、`module_true`）。試験的な機能は
+  `use experimental qw(...)` で警告を止めて使う。新しい Perl の機能は、使えるところでは使う（コンセプト）
+- クラスは `class` / `field` / `method`。サブルーチンにはシグネチャを付ける
+- **シグネチャを持つ `method` の本体を空にしない**（`{ return }` と書く）。Perl 5.44.0 の B::Deparse が死に、
+  Devel::Cover がそのファイルのカバレッジを失う（`t/90_perl_features.t`）
+- 依存はコアのモジュールか、`cpanfile` に書いたものだけ。増やすときは `cpanfile` に足す
+- **公開している振る舞いを変えない。** 台詞の出力、メソッドの戻り値、`die` するかどうかは、利用者のコードや
+  テスト（`t/40_golden.t` は 1.0.0 との比較）が頼っている。変えるときは `CHANGELOG.md` に書く
+- 整形は `.perltidyrc` の perltidy。Perl::Critic は `xt/perlcriticrc`（`class` の構文を読めない PPI に合わせて、
+  いくつかのポリシーを外している）
+- テストはネットワークに出ない（HTTP はモック）。Windows でも動くように、パスは `File::Spec` で作り、
+  `getpwuid` のような Unix だけの関数は `eval` で包む
 
 ## テスト
 
@@ -17,7 +53,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 ```sh
 docker compose run --rm perl cpm install --with-test --with-configure --with-develop  # 依存を入れる（下のボリューム）
 docker compose run --rm perl prove -lr t      # 全テスト
-docker compose run --rm perl prove -l xt      # author tests（Perl::Critic）
+docker compose run --rm perl prove -l xt      # author tests（Perl::Critic、POD、META.json）
 docker compose run --rm perl minil build      # 生成物の作り直し（下の「生成物」）
 ```
 
@@ -29,7 +65,7 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 - 依存は名前付きボリューム `perl-local-5.44` に入る（repo の `local/` ではない）
 - コンテナの `HOME` は同じボリュームの中の `/app/local/.home`。`cpm install` が失敗したら、
   `docker compose run --rm perl cat /app/local/.home/.perl-cpm/build.log` でログを読む
-- CI（`.github/workflows/ci.yml`）の `docker` ジョブが、このコンテナでテストが通ることを確かめている
+- カバレッジは `HARNESS_PERL_SWITCHES=-MDevel::Cover=+ignore,^t/ prove -lr t` の後に `cover`
 
 ### Perl の版を上げる
 
@@ -38,10 +74,13 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 
 - `Dockerfile` の `FROM perl:<版>`（Dependabot が PR を出すのはここだけ）
 - `docker-compose.yml` のボリューム名 `perl-local-<版>`（別の版でビルドした XS モジュールは読み込めない）
-- `.github/workflows/ci.yml` の `perl: '<版>'` と `image: perl:<版>`
+- `.github/workflows/ci.yml` の `perl: '<版>'`、`image: perl:<版>`、`perl-version: '<版>'`（macOS / Windows）
 - `.github/workflows/publish.yml` の `perl-version`
 - `cpanfile` の `requires 'perl' => '5.0<版>'`
 - `lib/Acme/PrettyCure.pm` の POD の REQUIREMENTS（「今は Perl <版>」）。`README.md` は `minil build` で作り直す
+
+あわせて、`t/90_perl_features.t` の TODO が新しい Perl で通る（直った）ようになっていれば、TODO を外して
+その機能を `lib/` で使い始める。POD の「使いたかったが、まだ使えていないもの」からも外す。
 
 前のボリュームは `docker volume rm p5-acme-prettycure_perl-local-<前の版>` で消す。
 
@@ -63,10 +102,52 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
   `/tv/smile_precure/` と `/tv/dokidoki_precure/` へ移った）。**データを更新する PR では、
   `perl -Ilib author/check-image-urls.pl` で、すべての画像がまだあるかを確かめる**（ネットワークが要る）。
   消えていたら、公式サイトで新しい場所を探して直す
-- テストはネットワークに出ない（HTTP はモック）
 
-## 変更とリリース
+## CI（GitHub Actions）
 
-- `master` へ直接 push しない。ブランチを切って PR で入れる
-- 利用者に見える変更の PR は、`CHANGELOG.md` の `## [Unreleased]` の下に 1 行を足す
-- リリースは tagpr で行う。手順は `RELEASE.md`
+`.github/workflows/ci.yml` が、`master` への push と PR で走る。作業ブランチを push しただけでは走らない。
+
+| ジョブ | すること | 必須 |
+|---|---|---|
+| `test (perl 5.44)` | 最新の安定版の Perl（`perl:5.44` のコンテナ）で `t/` | ○ |
+| `test (perl devel)` | 開発版の Perl（`perl:devel`）で `t/`。落ちてもよい。`t/90_perl_features.t` の「TODO passed」に気を付ける | |
+| `test (macos-latest)` / `test (windows-latest)` | actions-setup-perl の 5.44 で `t/`。Windows では `ACME_PRETTYCURE_SKIP_IMAGER=1` で `t/61_image_terminal.t` を飛ばす（ランナーの gcc は UCRT で、msvcrt の Perl と合わず、ビルドした Imager が読み込みで落ちる） | |
+| `author` | `xt/`（Perl::Critic、POD、META.json） | ○ |
+| `dist` | `minil dist` の tarball に開発用のファイルが入っていないか、CPAN と同じ形でテストが通るか、PAUSE で MIKIHOSHI が各パッケージを索引できるか | ○ |
+| `coverage` | Devel::Cover で測って Coveralls に送る | |
+| `perl-version-sync` | Perl の版が揃っているか | ○ |
+| `docker` | 開発用のコンテナでテストが通るか | ○ |
+| `tagpr-subtree` | `scripts/tagpr/` が呼んでいる tagpr-scripts と一致するか | ○ |
+
+`verify-lockfile.yml` の `Verify actions.lock` も必須。必須のチェックはブランチ保護（`RELEASE.md`）で設定する。
+ジョブを足したり名前を変えたりしたら、ブランチ保護と、この表と、`RELEASE.md` を合わせて直す。
+
+## バージョンとリリース
+
+リリースは tagpr で行う。メンテナの手順と、最初に一度だけ要った設定は `RELEASE.md`。
+
+- **版を手で変えない。** 版は `lib/Acme/PrettyCure.pm` の `our $VERSION` と `META.json` にあり、
+  どちらもリリース PR で tagpr が上げる（`.tagpr` の `versionFile`）。`minil release` は使わない
+- **版は 3 つ組（`1.0.1`、`2.0.0`）にする。** 0.x の 3 つ組は数値にすると前の版より小さくなり、索引されない（#5）
+- **利用者に見える変更の PR は、`CHANGELOG.md` の `## [Unreleased]` の下に 1 行を足す。** その節がそのまま
+  リリースノートになる。互換性の無い変更は `**Breaking:**` で始める。外部の貢献者の変更には
+  `(thanks <名前>)` を付ける。リンクは行の中に書く。見出しや末尾のリンクの形は
+  `scripts/tagpr/README.md` の「What the CHANGELOG has to look like」
+- 版の上がり方はラベルで決まる。`enhancement` の PR が入っていれば minor、それ以外は patch。
+  互換性の無い変更を出すときは、リリース PR に `tagpr:major` を付ける
+- **PAUSE へのアップロードは取り消せない。** PAUSE ID は `MIKIHOSHI`。認証情報は GitHub の `cpan` environment
+  の secret にある。`.pause` があってもコミットしない（`.gitignore` 済み）
+- **`scripts/tagpr/` を手で編集しない。** 変えるときは kan/tagpr-scripts を直し、
+  `git subtree pull -S --prefix=scripts/tagpr https://github.com/kan/tagpr-scripts.git main --squash` で
+  取り込む。同じ PR で `tagpr.yml`、`tagpr-label.yml`、`publish.yml` の `uses: kan/tagpr-scripts/...@<SHA>` を
+  上げる。**この PR はマージコミットでマージする**（squash すると次の subtree pull が壊れる）
+
+## 運用
+
+- **`master` へ直接 push しない。** ブランチを切って PR で入れる。tagpr はマージされた PR から
+  リリース PR を組み立てるため、直接 push した変更はリリースの流れから漏れる
+- tagpr のリリース PR では CI が走らない（`GITHUB_TOKEN` で作られた PR は workflow を起動しない）。
+  リリース PR の版と CHANGELOG は、tagpr の run の中で確かめる。ブランチ保護の bypass でマージする
+- **tagpr の run が赤いリリース PR はマージしない**
+- コミットメッセージと PR、issue は日本語で書く（コードのコメントは英語）
+- 脆弱性の報告は `SECURITY.md`

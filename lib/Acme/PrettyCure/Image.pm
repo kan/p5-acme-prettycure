@@ -19,10 +19,13 @@ field $http :param = undef;
 
 field $cache_dir :param :reader = default_cache_dir();
 
-# $XDG_CACHE_HOME/acme-prettycure, or ~/.cache/acme-prettycure.
+# $XDG_CACHE_HOME/acme-prettycure, or on Windows %LOCALAPPDATA%\acme-prettycure, or else
+# ~/.cache/acme-prettycure.
 sub default_cache_dir () {
     my $base =
-        $ENV{XDG_CACHE_HOME} || File::Spec->catdir($ENV{HOME} // File::Spec->tmpdir, '.cache');
+           $ENV{XDG_CACHE_HOME}
+        || ($^O eq 'MSWin32' && $ENV{LOCALAPPDATA})
+        || File::Spec->catdir($ENV{HOME} // File::Spec->tmpdir, '.cache');
     return File::Spec->catdir($base, 'acme-prettycure');
 }
 

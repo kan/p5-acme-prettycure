@@ -4,6 +4,7 @@ use Test2::V0;
 use lib 't/lib';
 use Test::PrettyCure;
 use File::Temp qw(tempdir);
+use File::Spec;
 
 # The image of a girl is fetched once and kept in the cache (Acme::PrettyCure::Image) (#8). HTTP is a
 # mock here: nothing goes out.
@@ -47,14 +48,20 @@ ok(!-e $missing->cache_file, 'and leaves nothing in the cache');
 
 {
     local $ENV{XDG_CACHE_HOME} = '/xdg/cache';
-    is(Acme::PrettyCure::Image::default_cache_dir(), '/xdg/cache/acme-prettycure',
-        'XDG_CACHE_HOME');
-    local $ENV{XDG_CACHE_HOME} = '';
-    local $ENV{HOME}           = '/home/mana';
     is(
         Acme::PrettyCure::Image::default_cache_dir(),
-        '/home/mana/.cache/acme-prettycure',
-        'else ~/.cache'
+        File::Spec->catdir('/xdg/cache', 'acme-prettycure'),
+        'XDG_CACHE_HOME'
+    );
+    local $ENV{XDG_CACHE_HOME} = '';
+    local $ENV{HOME}           = '/home/mana';
+    local $ENV{LOCALAPPDATA}   = 'C:/Users/mana/AppData/Local';
+    is(
+        Acme::PrettyCure::Image::default_cache_dir(),
+        $^O eq 'MSWin32'
+        ? File::Spec->catdir('C:/Users/mana/AppData/Local', 'acme-prettycure')
+        : File::Spec->catdir('/home/mana', '.cache', 'acme-prettycure'),
+        'else %LOCALAPPDATA% on Windows, ~/.cache elsewhere'
     );
 }
 

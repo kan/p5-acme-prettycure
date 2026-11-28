@@ -24,6 +24,9 @@ on 'develop' => sub {
     requires 'Minilla', 'v3.2.0';
     requires 'Pod::Markdown::Github';
     requires 'Test::Perl::Critic';
+    requires 'Test::Pod', '1.41';
+    # Run on the tarball by the dist job of ci.yml: each package can be indexed for MIKIHOSHI (#21)
+    requires 'Test::PAUSE::Permissions';
     # The version checked to format `use feature 'class'` (class, field, method, ADJUST) (#6)
     requires 'Perl::Tidy', '20260826';
 };

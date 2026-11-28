@@ -5,6 +5,12 @@ use lib 't/lib';
 use Test::PrettyCure;
 use File::Temp   qw(tempdir);
 use MIME::Base64 qw(decode_base64);
+
+# Imager is not loaded where it can't be: on the Windows runners of CI, it is built by a gcc with another
+# C runtime (UCRT) than the one of the perl (msvcrt), and dies when it is loaded (#21).
+BEGIN {
+    skip_all 'Imager is not loaded here (ACME_PRETTYCURE_SKIP_IMAGER)' if $ENV{ACME_PRETTYCURE_SKIP_IMAGER};
+}
 use Imager;
 use Encode ();
 
