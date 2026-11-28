@@ -264,7 +264,6 @@
             "\u001b[38;5;255m\u001b[48;5;232mとっととおうちに帰りなさい!\u001b[0m"
          ],
          "class" : "Acme::PrettyCure::Girl::CureBlack",
-         "color" : null,
          "human_name" : "美墨なぎさ",
          "image_url" : "http://www.toei-anim.co.jp/tv/f_precure/i-images/cha_cureblack.gif",
          "is_precure" : 0,
@@ -283,7 +282,6 @@
             "\u001b[38;5;255m\u001b[48;5;232mとっととおうちに帰りなさい!\u001b[0m"
          ],
          "class" : "Acme::PrettyCure::Girl::CureBlackMH",
-         "color" : null,
          "human_name" : "美墨なぎさ",
          "image_url" : "http://www.toei-anim.co.jp/tv/precure_MH/image/nagisa/p01.gif",
          "is_precure" : 0,
@@ -302,7 +300,6 @@
             "\u001b[38;5;198mアコギな真似はおやめなさい!\u001b[0m"
          ],
          "class" : "Acme::PrettyCure::Girl::CureBloom",
-         "color" : null,
          "human_name" : "日向咲",
          "image_url" : "http://www.toei-anim.co.jp/tv/precure_SS/character/chara_saki01.gif",
          "is_precure" : 0,
@@ -334,7 +331,6 @@
             "\u001b[38;5;227mアコギな真似はおやめなさい!\u001b[0m"
          ],
          "class" : "Acme::PrettyCure::Girl::CureBright",
-         "color" : null,
          "human_name" : "日向咲",
          "image_url" : "http://www.toei-anim.co.jp/tv/precure_SS/character/chara_saki01.gif",
          "is_precure" : 0,
@@ -373,7 +369,6 @@
             "想いよ届け! キュアエコー!"
          ],
          "class" : "Acme::PrettyCure::Girl::CureEcho",
-         "color" : null,
          "human_name" : "坂上あゆみ",
          "image_url" : "",
          "is_precure" : 0,
@@ -392,7 +387,6 @@
             "\u001b[38;5;198mアコギな真似はおやめなさい!\u001b[0m"
          ],
          "class" : "Acme::PrettyCure::Girl::CureEgret",
-         "color" : null,
          "human_name" : "美翔舞",
          "image_url" : "http://www.toei-anim.co.jp/tv/precure_SS/character/chara_mai01.gif",
          "is_precure" : 0,
@@ -405,7 +399,6 @@
             "聖なる光に輝く一輪の花、キュアフラワー！"
          ],
          "class" : "Acme::PrettyCure::Girl::CureFlower",
-         "color" : null,
          "human_name" : "花咲薫子",
          "image_url" : "",
          "is_precure" : 0,
@@ -714,7 +707,6 @@
             "\u001b[38;5;229mアコギな真似はおやめなさい!\u001b[0m"
          ],
          "class" : "Acme::PrettyCure::Girl::CureWindy",
-         "color" : null,
          "human_name" : "美翔舞",
          "image_url" : "http://www.toei-anim.co.jp/tv/precure_SS/character/chara_mai01.gif",
          "is_precure" : 0,
