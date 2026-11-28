@@ -110,7 +110,8 @@ sub collect {
     }
 
     $golden{allstar}       = run(sub { Acme::PrettyCure->allstar });
-    $golden{now}           = [ map { ref } Acme::PrettyCure->now ];
+    # On the last day of DokiDoki, the latest series of 1.0.0, which takes no day and ignores it.
+    $golden{now} = [ map { ref } Acme::PrettyCure->now(on => '2014-01-26') ];
     $golden{tv_series}     = [ sort Acme::PrettyCure->tv_series ];
     $golden{all_series}    = [ sort Acme::PrettyCure->all_series ];
     $golden{members}       = [ map { ref } Acme::PrettyCure->members('Five') ];

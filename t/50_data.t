@@ -12,6 +12,12 @@ use Acme::PrettyCure::Data;
 my $data = 'Acme::PrettyCure::Data';
 my %girl = map { $_ => 1 } $data->girl_names;
 
+# The girl at the root of `isa`: the one a form is of.
+sub root ($name) {
+    while (my $isa = $data->girl($name)->{isa}) { $name = $isa }
+    return $name;
+}
+
 subtest 'girls' => sub {
     for my $name (sort keys %girl) {
         my $g = $data->girl($name);
@@ -33,6 +39,15 @@ subtest 'girls' => sub {
             if defined $g->{color};
         ok(!defined $g->{transform} || $g->{transform} eq 'alone',
             "$name: transform is 'alone' or none");
+
+        # Her forms are girls who are other forms of the girl she is from (`isa`, to its root).
+        for my $form (($g->{forms} // [])->@*) {
+            ok(
+                $girl{$form} && root($form) eq root($name) && $form ne root($name),
+                "$name: her form $form is another form of " . root($name)
+            );
+        }
+        ok(length $g->{fairy}, "$name: her fairy has a name") if exists $g->{fairy};
     }
 };
 
@@ -44,6 +59,14 @@ subtest 'series' => sub {
         ok(!$number{ $s->{number} }++, "$name: number $s->{number} is its own");
         ok($girl{$_},                  "$name: $_ is a girl") for $s->{members}->@*;
         like($s->{transform}{style}, qr/\A(?:futari|each|chain)\z/, "$name: transform style");
+        like($s->{on_air}[$_], qr/\A\d{4}-\d\d-\d\d\z/, "$name: on_air is YYYY-MM-DD") for 0, 1;
+        ok($s->{on_air}[0] lt $s->{on_air}[1], "$name: on air from the first day to the last");
+        ok($s->{episodes} > 0,                 "$name has episodes");
+    }
+    my @on_air = map { $data->series($_)->{on_air} } $data->series_names;
+    for my $i (1 .. $#on_air) {
+        ok($on_air[ $i - 1 ][1] lt $on_air[$i][0],
+            "the series $i starts after the series before it ended");
     }
     my @names = $data->series_names;
     is(
