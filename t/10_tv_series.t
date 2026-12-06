@@ -11,8 +11,8 @@ is(
     \@all_series,
     [
         qw/
-            DokiDoki First Five FiveGoGo Fresh GoPrincess HappinessCharge HeartCatch MahoGirls
-            MaxHeart Smile SplashStar Suite
+            ALaMode DokiDoki First Five FiveGoGo Fresh GoPrincess HappinessCharge HeartCatch
+            MahoGirls MaxHeart Smile SplashStar Suite
             /
     ]
 );

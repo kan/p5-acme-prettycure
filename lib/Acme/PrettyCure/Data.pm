@@ -174,6 +174,18 @@ my %SERIES = (
         members   => [qw(CureMiracle CureMagical CureFelice)],
         transform => { style => 'futari' },
     },
+    ALaMode => {
+        number    => 14,
+        title     => 'キラキラ☆プリキュアアラモード',
+        on_air    => [ '2017-02-05', '2018-01-28' ],
+        episodes  => 49,
+        fairies   => [qw(ペコリン)],
+        members   => [qw(CureWhip CureCustard CureGelato CureMacaron CureChocolat CureParfait)],
+        transform => {
+            style  => 'chain',
+            finale => ['キラキラ☆プリキュアアラモード!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -757,6 +769,88 @@ my %GIRLS = (
         fairy_name => 'はーちゃん',
         image_url  =>
             'https://www.asahi.co.jp/precure/maho/img/character/felice_sqie/img_cahra-emerald.png',
+    },
+    # ALaMode: the images are of ABC TV (#30), whose card of each girl has her name and her animal
+    # sweets beside her; image_crop cuts out her figure. Ages and birthdays: see the pull request of #9.
+    CureWhip => {
+        series       => 'ALaMode',
+        human_name   => '宇佐美いちか',
+        precure_name => 'キュアホイップ',
+        challenge    => [
+            'キュアラモード・デコレーション! ショートケーキ!',
+            '元気と笑顔を! レッツ・ラ・まぜまぜ!',
+            'キュアホイップ! できあがり!',
+        ],
+        color      => 218,
+        image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/whip/img_precure.png',
+        image_crop => { left => 290, width => 375 },
+    },
+    CureCustard => {
+        series       => 'ALaMode',
+        human_name   => '有栖川ひまり',
+        precure_name => 'キュアカスタード',
+        challenge    => [
+            'キュアラモード・デコレーション! プリン!',
+            '知性と勇気を! レッツ・ラ・まぜまぜ!',
+            'キュアカスタード! できあがり!',
+        ],
+        color      => 220,
+        image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/custard/img_precure.png',
+        image_crop => { left => 328, width => 252 },
+    },
+    CureGelato => {
+        series       => 'ALaMode',
+        human_name   => '立神あおい',
+        precure_name => 'キュアジェラート',
+        challenge    => [
+            'キュアラモード・デコレーション! アイス!',
+            '自由と情熱を! レッツ・ラ・まぜまぜ!',
+            'キュアジェラート! できあがり!',
+        ],
+        color      => 33,
+        image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/gelato/img_precure.png',
+        image_crop => { left => 306, width => 274 },
+    },
+    CureMacaron => {
+        series       => 'ALaMode',
+        human_name   => '琴爪ゆかり',
+        precure_name => 'キュアマカロン',
+        challenge    => [
+            'キュアラモード・デコレーション! マカロン!',
+            '美しさとトキメキを! レッツ・ラ・まぜまぜ!',
+            'キュアマカロン! できあがり!',
+        ],
+        color      => 141,
+        image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/macaron/img_precure.png',
+        image_crop => { left => 345, width => 305 },
+    },
+    CureChocolat => {
+        series       => 'ALaMode',
+        human_name   => '剣城あきら',
+        precure_name => 'キュアショコラ',
+        challenge    => [
+            'キュアラモード・デコレーション! チョコレート!',
+            '強さと愛を! レッツ・ラ・まぜまぜ!',
+            'キュアショコラ! できあがり!',
+        ],
+        color      => 124,
+        image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/chocolat/img_precure.png',
+        image_crop => { left => 322, width => 290 },
+    },
+    CureParfait => {
+        series       => 'ALaMode',
+        human_name   => 'キラ星シエル',
+        precure_name => 'キュアパルフェ',
+        challenge    => [
+            'キュアラモード・デコレーション! パフェ!',
+            '夢と希望を! レッツ・ラ・まぜまぜ!',
+            'キュアパルフェ! できあがり!',
+        ],
+        color      => 159,
+        age        => 13,
+        fairy_name => 'キラリン',
+        image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/parfait/img_precure.png',
+        image_crop => { left => 350, width => 285 },
     },
 );
 
