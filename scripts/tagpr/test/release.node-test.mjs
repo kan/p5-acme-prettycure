@@ -526,6 +526,17 @@ test('prepare: skips the untagged check when there are no tags yet', () => {
   assert.match(read(dir, 'CHANGELOG.md'), /^## \[1\.2\.4\] - /m);
 });
 
+test('prepare: fails when the proposed version already has a section, with no tags yet', () => {
+  // タグの無い repo で、tagpr の提案が古い節の版と重なった。通すと同じ版の節が 2 つになる
+  const changelog = `${HEADER}## [Unreleased]\n\n- A.\n\n## [1.2.4] - 2020-01-01\n\n- Old.\n`;
+  const dir = makeRepo({ changelog });
+  const r = run(prepare, dir, [], { current: 'v0.0.0' });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /already has "## \[1\.2\.4\]", the version tagpr proposes/);
+  assert.equal(read(dir, 'CHANGELOG.md'), changelog);
+  assert.deepEqual(lockVersions(dir), ['1.2.3', '1.2.3']);
+});
+
 test('prepare: says where to run it when a file is missing', () => {
   const r = run(prepare, makeRepo({ lock: false }));
   assert.equal(r.status, 1);
