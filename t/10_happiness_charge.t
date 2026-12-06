@@ -14,7 +14,6 @@ isa_ok $yuko,   'Acme::PrettyCure::Girl::CureHoney';
 isa_ok $iona,   'Acme::PrettyCure::Girl::CureFortune';
 
 is_output sub { $megumi->transform($hime, $yuko, $iona); }, <<EOS, '変身時の台詞';
-プリキュアくるりんミラーチェンジ!
 世界に広がるビッグな愛! キュアラブリー!
 天空に舞う蒼き風! キュアプリンセス!
 大地に実る命の光! キュアハニー!
@@ -23,10 +22,9 @@ is_output sub { $megumi->transform($hime, $yuko, $iona); }, <<EOS, '変身時の
 ハピネスチャージプリキュア!
 EOS
 
-# CureFortune calls her own transform, not the one of the series.
+# CureFortune joined the team later (episode 24), and transforms on her own too.
 my ($lovely, $princess, $honey, $fortune) = Acme::PrettyCure->girls('HappinessCharge');
 is_output sub { $fortune->transform }, <<EOS, 'キュアフォーチュンの変身';
-プリキュアきらりんスターシンフォニー!
 夜空にきらめく希望の星! キュアフォーチュン!
 ハピネス注入! 幸せチャージ!
 ハピネスチャージプリキュア!

@@ -150,7 +150,6 @@ my %SERIES = (
         members   => [qw(CureLovely CurePrincess CureHoney CureFortune)],
         transform => {
             style  => 'chain',
-            call   => 'プリキュアくるりんミラーチェンジ!',
             finale => [ 'ハピネス注入! 幸せチャージ!', 'ハピネスチャージプリキュア!' ],
         },
     },
@@ -607,8 +606,8 @@ my %GIRLS = (
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure05.png',
         image_crop   => { width => 357 },
     },
-    # HappinessCharge: no image_url, age or birthday yet, but for the age of CureFortune; the official
-    # site could not be read when they were added (the pull request of #9).
+    # HappinessCharge: no image_url (the site of Toei could not be read when they were added, #9) and
+    # no birthday (set after the series, at the 10th anniversary fan meeting, without a year).
     CureLovely => {
         fairy => 'リボン',
         series       => 'HappinessCharge',
@@ -616,6 +615,7 @@ my %GIRLS = (
         precure_name => 'キュアラブリー',
         challenge    => ['世界に広がるビッグな愛! キュアラブリー!'],
         color        => 205,
+        age          => 14,
     },
     CurePrincess => {
         fairy => 'リボン',
@@ -624,6 +624,7 @@ my %GIRLS = (
         precure_name => 'キュアプリンセス',
         challenge    => ['天空に舞う蒼き風! キュアプリンセス!'],
         color        => 39,
+        age          => 14,
     },
     CureHoney => {
         series       => 'HappinessCharge',
@@ -631,11 +632,11 @@ my %GIRLS = (
         precure_name => 'キュアハニー',
         challenge    => ['大地に実る命の光! キュアハニー!'],
         color        => 220,
+        age          => 14,
     },
     CureFortune => {
         fairy => 'ぐらさん',
         series       => 'HappinessCharge',
-        call         => 'プリキュアきらりんスターシンフォニー!',
         human_name   => '氷川いおな',
         precure_name => 'キュアフォーチュン',
         challenge    => ['夜空にきらめく希望の星! キュアフォーチュン!'],
