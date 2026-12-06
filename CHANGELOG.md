@@ -31,6 +31,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `cat_team` of CureNyammy is the name of the cats, for ユキ would not say "wan" (#9)
 - YouAndIdol (キミとアイドルプリキュア♪, 2025) is a TV series, with CureIdol, CureWink, CureKyunKyun, CureZukyoon and CureKiss (#9)
 - `kyun` of CureKyunKyun is what 紫雨こころ always says (#9)
+- StarDetective (名探偵プリキュア!, 2026), on air, is a TV series, with CureAnswer, CureMystic, CureEclair and CureArcana; `now` is its girls (#9)
+- A series on air has no last day nor episodes yet: `last_aired` and `episodes` of Acme::PrettyCure::Work are undef for it, and `is_on_air` is true from its first day on (#9)
 
 ## [2.0.0] - 2026-11-29
 
