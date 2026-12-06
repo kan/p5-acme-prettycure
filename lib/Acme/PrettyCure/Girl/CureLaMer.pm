@@ -2,3 +2,6 @@
 use v5.44;
 use experimental qw(class);
 class Acme::PrettyCure::Girl::CureLaMer :isa(Acme::PrettyCure::Girl);
+
+# As a human, Laura leaves out her middle names.
+method full_name { 'ローラ・アポロドーロス・ヒュギーヌス・ラメール' }
