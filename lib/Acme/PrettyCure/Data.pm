@@ -184,7 +184,7 @@ my %TEAMS = (
 #   challenge  what she says when she transforms (a line each)
 #   color      the color of what she says, of the 256 colors of the terminal
 #   birthday   as YYYY-MM-DD
-#   image_url  her image on the official site
+#   image_url  her image on the official site, of Toei Animation or of ABC TV (t/50_data.t)
 #   image_crop the part of the image that is her, for an image of more than her (left, top, width,
 #              height of Imager's `crop`; left and top are 0 when left out, width and height the
 #              rest of the image): the official site of

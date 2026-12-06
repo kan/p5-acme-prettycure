@@ -101,6 +101,8 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 
 - 画像は配布物に含めず、`image_url`（公式サイトのキャラクター紹介の画像）から実行時に取得し、
   `~/.cache/acme-prettycure/` に保存する
+- 公式サイトは東映アニメーション（`www.toei-anim.co.jp`）か朝日放送テレビ（`www.asahi.co.jp`）。
+  東映を優先し、東映に無い（見つからない）ときは朝日放送の画像を使う。`t/50_data.t` がほかのサイトを落とす
 - 公式サイトは過去の作品の画像を移すことがある（スマイルとドキドキは `/tv/precure/` から
   `/tv/smile_precure/` と `/tv/dokidoki_precure/` へ移った）。**データを更新する PR では、
   `perl -Ilib author/check-image-urls.pl` で、すべての画像がまだあるかを確かめる**（ネットワークが要る）。

@@ -10,7 +10,11 @@ use Test::PrettyCure;
 use Acme::PrettyCure::Data;
 
 my $data = 'Acme::PrettyCure::Data';
-my %girl = map { $_ => 1 } $data->girl_names;
+
+# The images are on an official site, over HTTPS: of Toei Animation, or of ABC TV, which has the
+# characters of the series too (#30).
+my $official_image = qr{\Ahttps://www\.(?:toei-anim|asahi)\.co\.jp/\S+\.(?:jpe?g|gif|png)\z};
+my %girl           = map { $_ => 1 } $data->girl_names;
 
 # The girl at the root of `isa`: the one a form is of.
 sub root ($name) {
@@ -49,13 +53,10 @@ subtest 'girls' => sub {
         }
         ok(length $g->{fairy}, "$name: her fairy has a name") if exists $g->{fairy};
 
-        # The images are on the official site, over HTTPS. Whether they are still there is checked
-        # by hand in the pull requests that update the data (AGENTS.md).
-        like(
-            $g->{image_url},
-            qr{\Ahttps://www\.toei-anim\.co\.jp/\S+\.(?:jpe?g|gif|png)\z},
-            "$name: image_url is an image of the official site"
-        ) if length $g->{image_url};
+        # Whether the images are still there is checked by hand in the pull requests that update
+        # the data (AGENTS.md).
+        like($g->{image_url}, $official_image, "$name: image_url is an image of the official site")
+            if length $g->{image_url};
         if (my $crop = $g->{image_crop}) {
             ok(length $g->{image_url}, "$name: image_crop is of her image_url");
             my %pattern = (left => qr/\A\d+\z/, top => qr/\A\d+\z/);
@@ -68,6 +69,19 @@ subtest 'girls' => sub {
             );
         }
     }
+};
+
+subtest 'the official sites of the images' => sub {
+    like($_, $official_image, "$_ is of an official site") for qw(
+        https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara01.jpg
+        https://www.asahi.co.jp/precure/happiness/img/character/img_lovely.png
+    );
+    unlike($_, $official_image, "$_ is not") for qw(
+        http://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara01.jpg
+        https://upload.wikimedia.org/wikipedia/ja/a/ab/precure.png
+        https://www.asahi.co.jp.example.com/precure/a.png
+        https://www.asahi.co.jp/precure/happiness/
+    );
 };
 
 subtest 'series' => sub {
