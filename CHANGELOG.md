@@ -21,6 +21,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `id_number` of CureMilky is the ID number of 羽衣ララ on the planet Samaan (#9)
 - Healingood (ヒーリングっど♥プリキュア, 2020) is a TV series, with CureGrace, CureFontaine, CureSparkle and CureEarth, each with her partner (#9)
 - `apparent_age` of CureEarth is how old 風鈴アスミ looks, born of the earth just now (#9)
+- Tropical (トロピカル～ジュ!プリキュア, 2021) is a TV series, with CureSummer, CureCoral, CurePapaya, CureFlamingo and CureLaMer (#9)
 
 ## [2.0.0] - 2026-11-29
 
