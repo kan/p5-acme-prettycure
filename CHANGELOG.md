@@ -11,6 +11,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `full_name` of CurePrincess is the full name of 白雪ひめ, the princess of the Blue Sky Kingdom (#9)
 - GoPrincess (Go!プリンセスプリキュア, 2015) is a TV series, with CureFlora, CureMermaid, CureTwinkle and CureScarlet (#9)
 - `full_name` of CureScarlet is the royal name of 紅城トワ, the princess of the Hope Kingdom (#9)
+- MahoGirls (魔法つかいプリキュア!, 2016) is a TV series: CureMiracle and CureMagical transform as a pair, with their fairy モフルン, and CureFelice on her own (#9)
 
 ## [2.0.0] - 2026-11-29
 

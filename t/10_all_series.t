@@ -12,8 +12,8 @@ is(
     [
         qw/
             AllStar AllStarDX1 AllStarDX2 AllStarDX3 AllStarNewStage AllStarNewStage2 DokiDoki First
-            Five FiveGoGo Fresh GoPrincess HappinessCharge HeartCatch MaxHeart Smile SplashStar
-            Suite
+            Five FiveGoGo Fresh GoPrincess HappinessCharge HeartCatch MahoGirls MaxHeart Smile
+            SplashStar Suite
             /
     ]
 );
