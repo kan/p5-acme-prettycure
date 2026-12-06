@@ -35,5 +35,7 @@ EOS
 
 is $purin->fairy_name, 'プリルン', 'ぷりん is the fairy プリルン';
 is $meron->fairy_name, 'メロロン', 'and めろん is メロロン';
+is [ map { $_->name } Acme::PrettyCure->work('YouAndIdol')->fairies ], [qw(プリルン メロロン タナカーン)],
+    'the fairies of the series';
 
 done_testing;
