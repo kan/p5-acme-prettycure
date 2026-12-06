@@ -37,7 +37,7 @@ is(
         qw(
             First MaxHeart SplashStar Five FiveGoGo Fresh HeartCatch Suite Smile DokiDoki
             HappinessCharge GoPrincess MahoGirls ALaMode Hugtto StarTwinkle Healingood Tropical
-            Delicious
+            Delicious HirogaruSky
         )
     ],
     'works in the order they were on air'
