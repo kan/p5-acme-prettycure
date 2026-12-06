@@ -270,6 +270,18 @@ my %SERIES = (
             finale => ['わんだふるぷりきゅあ!'],
         },
     },
+    YouAndIdol => {
+        number    => 22,
+        title     => 'キミとアイドルプリキュア♪',
+        on_air    => [ '2025-02-02', '2026-01-25' ],
+        episodes  => 49,
+        fairies   => [qw(プリルン メロロン タナカーン)],
+        members   => [qw(CureIdol CureWink CureKyunKyun CureZukyoon CureKiss)],
+        transform => {
+            style  => 'chain',
+            finale => ['ウィアー! キミとアイドルプリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -1302,6 +1314,73 @@ my %GIRLS = (
         color        => 121,
         image_url    => 'https://www.asahi.co.jp/precure/wonderful/img/common/chara.png',
         image_crop   => { left => 630 },
+    },
+    # YouAndIdol: the image is of the top page of ABC TV (#30), of the first three side by side;
+    # image_crop cuts out each. キュアズキューン and キュアキッス are the fairies プリルン and メロロン,
+    # and have no image. No age: the official site gives the grades. No birthday: the month and the
+    # day only.
+    CureIdol => {
+        series       => 'YouAndIdol',
+        human_name   => '咲良うた',
+        precure_name => 'キュアアイドル',
+        challenge    => [
+            'プリキュア! ライトアップ!',
+            'キラキラ、ドレスチェンジ! YEAH!',
+            'キミと歌う、ハートのキラキラ! 笑顔ニッコリ、キュアアイドル!',
+        ],
+        color        => 211,
+        image_url    => 'https://www.asahi.co.jp/precure/you-and-idol/img/common/chara.png',
+        image_crop   => { left => 490, width => 520 },
+    },
+    CureWink => {
+        series       => 'YouAndIdol',
+        human_name   => '蒼風なな',
+        precure_name => 'キュアウインク',
+        challenge    => [
+            'プリキュア! ライトアップ!',
+            'キラキラ、ドレスチェンジ! YEAH!',
+            'キミと瞬く、ハートの勇気! お目目パッチン、キュアウインク!',
+        ],
+        color        => 33,
+        image_url    => 'https://www.asahi.co.jp/precure/you-and-idol/img/common/chara.png',
+        image_crop   => { left => 1000 },
+    },
+    CureKyunKyun => {
+        series       => 'YouAndIdol',
+        human_name   => '紫雨こころ',
+        precure_name => 'キュアキュンキュン',
+        challenge    => [
+            'プリキュア! ライトアップ!',
+            'キラキラ、ドレスチェンジ! YEAH!',
+            'キミと踊る、ハートのリズム! 心キュンキュン、キュアキュンキュン!',
+        ],
+        color        => 135,
+        image_url    => 'https://www.asahi.co.jp/precure/you-and-idol/img/common/chara.png',
+        image_crop   => { width => 500 },
+    },
+    CureZukyoon => {
+        series       => 'YouAndIdol',
+        human_name   => '田中ぷりん',
+        precure_name => 'キュアズキューン',
+        challenge    => [
+            'プリキュア! ライトアップ!',
+            'キラキラ、ショータイム! YEAH!',
+            'ハートをプリっとロックオン! キミとズッキュン、キュアズキューン!',
+        ],
+        color        => 213,
+        fairy_name   => 'プリルン',
+    },
+    CureKiss => {
+        series       => 'YouAndIdol',
+        human_name   => '田中めろん',
+        precure_name => 'キュアキッス',
+        challenge    => [
+            'プリキュア! ライトアップ!',
+            'キラキラ、ショータイム! YEAH!',
+            'ハートをメロっとひとりじめ! キミと口づけ、キュアキッス!',
+        ],
+        color        => 99,
+        fairy_name   => 'メロロン',
     },
 );
 
