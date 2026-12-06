@@ -606,8 +606,9 @@ my %GIRLS = (
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure05.png',
         image_crop   => { width => 357 },
     },
-    # HappinessCharge: no image_url (the site of Toei could not be read when they were added, #9) and
-    # no birthday (set after the series, at the 10th anniversary fan meeting, without a year).
+    # HappinessCharge: the images are of ABC TV (#30), whose card of each girl has her profile beside
+    # her; image_crop cuts out her transformed figure. No birthday: set after the series, at the 10th
+    # anniversary fan meeting, without a year.
     CureLovely => {
         fairy => 'リボン',
         series       => 'HappinessCharge',
@@ -616,6 +617,8 @@ my %GIRLS = (
         challenge    => ['世界に広がるビッグな愛! キュアラブリー!'],
         color        => 205,
         age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_lovely.jpg',
+        image_crop   => { width => 238 },
     },
     CurePrincess => {
         fairy => 'リボン',
@@ -625,6 +628,8 @@ my %GIRLS = (
         challenge    => ['天空に舞う蒼き風! キュアプリンセス!'],
         color        => 39,
         age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_princess.jpg',
+        image_crop   => { left => 600 },
     },
     CureHoney => {
         series       => 'HappinessCharge',
@@ -633,6 +638,8 @@ my %GIRLS = (
         challenge    => ['大地に実る命の光! キュアハニー!'],
         color        => 220,
         age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_honey_aft.jpg',
+        image_crop   => { width => 226 },
     },
     CureFortune => {
         fairy => 'ぐらさん',
@@ -642,6 +649,8 @@ my %GIRLS = (
         challenge    => ['夜空にきらめく希望の星! キュアフォーチュン!'],
         color        => 135,
         age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_fortune_aft_hjgd.jpg',
+        image_crop   => { left => 598 },
     },
 );
 
