@@ -187,6 +187,19 @@ my %SERIES = (
             finale => ['キラキラ☆プリキュアアラモード!'],
         },
     },
+    Hugtto => {
+        number    => 15,
+        title     => 'HUGっと!プリキュア',
+        on_air    => [ '2018-02-04', '2019-01-27' ],
+        episodes  => 49,
+        fairies   => [qw(ハリー はぐたん)],
+        members   => [qw(CureYell CureAnge CureEtoile CureMacherie CureAmour)],
+        transform => {
+            style  => 'chain',
+            call   => 'ミライクリスタル! ハート、キラっと!',
+            finale => ['HUGっと!プリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -852,6 +865,66 @@ my %GIRLS = (
         fairy_name => 'キラリン',
         image_url  => 'https://www.asahi.co.jp/precure/kirakira/img/character/parfait/img_precure.png',
         image_crop => { left => 350, width => 285 },
+    },
+    # Hugtto: the images are of ABC TV (#30), her transformed figure with the item she transforms
+    # with at the lower left; image_crop leaves the item out, but that of CureYell, under her arm.
+    CureYell => {
+        series       => 'Hugtto',
+        human_name   => '野乃はな',
+        precure_name => 'キュアエール',
+        challenge    => [
+            '輝く未来を抱きしめて!! みんなを応援! 元気のプリキュア! キュアエール!',
+        ],
+        color      => 218,
+        age        => 13,
+        image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/cureyell/pict_precure.png',
+        image_crop => { left => 228, width => 524 },
+    },
+    CureAnge => {
+        series       => 'Hugtto',
+        human_name   => '薬師寺さあや',
+        precure_name => 'キュアアンジュ',
+        challenge    => [
+            '輝く未来を抱きしめて!! みんなを癒す! 知恵のプリキュア! キュアアンジュ!',
+        ],
+        color      => 117,
+        image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/cureange/pict_precure.png',
+        image_crop => { left => 345, width => 518 },
+    },
+    CureEtoile => {
+        series       => 'Hugtto',
+        human_name   => '輝木ほまれ',
+        precure_name => 'キュアエトワール',
+        challenge    => [
+            '輝く未来を抱きしめて!! みんな輝け! 力のプリキュア! キュアエトワール!',
+        ],
+        color      => 221,
+        image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/cureetoile/pict_precure.png',
+        image_crop => { left => 420, width => 404 },
+    },
+    CureMacherie => {
+        series       => 'Hugtto',
+        human_name   => '愛崎えみる',
+        precure_name => 'キュアマシェリ',
+        challenge    => [
+            '輝く未来を抱きしめて!! みんな大好き! 愛のプリキュア!',
+            'キュアマシェリ!',
+        ],
+        color      => 197,
+        image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/curemacherie/pict_precure.png',
+        image_crop => { left => 208, width => 456 },
+    },
+    CureAmour => {
+        series       => 'Hugtto',
+        human_name   => 'ルールー・アムール',
+        precure_name => 'キュアアムール',
+        challenge    => [
+            '輝く未来を抱きしめて!! みんな大好き! 愛のプリキュア!',
+            'キュアアムール!',
+        ],
+        color      => 183,
+        image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/cureamour/pict_precure.png',
+        image_crop => { left => 251, width => 413 },
     },
 );
 
