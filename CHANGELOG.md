@@ -8,6 +8,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 ## [Unreleased]
 
 - HappinessCharge (ハピネスチャージプリキュア!, 2014) is a TV series, with CureLovely, CurePrincess, CureHoney and CureFortune; `now` gives its girls after the last day of DokiDoki (#9)
+- `full_name` of CurePrincess is the full name of 白雪ひめ, the princess of the Blue Sky Kingdom (#9)
 
 ## [2.0.0] - 2026-11-29
 
