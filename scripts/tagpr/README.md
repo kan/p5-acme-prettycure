@@ -126,6 +126,9 @@ it fails. It fails when:
   `1.2.4` never gets a tag). That is why the message lists every untagged section, oldest
   first: tag them in that order. With no tags at all (tagpr passes `v0.0.0`) the check is
   skipped, so a repository that released without tags can adopt tagpr.
+- `CHANGELOG.md` already has a section for the version tagpr proposes. With tags this is
+  caught by the check above; without any, it happens when tagpr proposes the version of an
+  old section. Tag the commit that released it, so that tagpr proposes the next version.
 - A file in `versionFile` is not at the version tagpr proposes, or is not a `*.json`, a
   `Cargo.toml`, a `VERSION` or a `*.pm`. A `*.pm` also fails when it sets `$VERSION` on no
   line or on more than one, or in any other form (`$VERSION = eval $VERSION;`,
@@ -206,7 +209,7 @@ jobs:
   ```yaml
   name: tagpr-label
   on:
-    pull_request_target:
+    pull_request:
       types: [labeled, unlabeled]
   permissions: {}
   jobs:
@@ -222,11 +225,16 @@ jobs:
   with `workflow_dispatch` on the release branch, so the release pull request is rebuilt
   at the version its labels ask for and marked ready again. Without it, a release pull
   request merged before a rebuild releases the version it had before the label. It checks
-  nothing out, so `pull_request_target` runs no code from the pull request. It needs no
-  GitHub App: a label added by a member with write access starts the run without the
-  approval that `pull_request` asks for on a pull request made by `GITHUB_TOKEN` (labels
-  from outside collaborators may still wait for approval, depending on the repository's
-  Actions settings).
+  nothing out and runs no code from the pull request. It needs no GitHub App: the approval
+  that `pull_request` asks for on a pull request made by `GITHUB_TOKEN` is for `opened`,
+  `synchronize` and `reopened`; a label added by a member with write access starts the run
+  without it (labels from outside collaborators may still wait for approval, depending on
+  the repository's Actions settings).
+  - **Use `pull_request`, not `pull_request_target`.** Since 2026-12-02 GitHub blocks
+    `pull_request_target` in public repositories by default, and every run ends in
+    `startup_failure` before any job starts, on every pull request that gets a label. A
+    repository that still calls it on `pull_request_target` changes `on:` to
+    `pull_request` when it pulls this version: the workflow fails on any other event.
   - It starts `.github/workflows/tagpr.yml`, so keep that name and its
     `workflow_dispatch:` trigger. A run started by `workflow_dispatch` always runs tagpr,
     even with nothing to release.
@@ -468,7 +476,8 @@ jobs:
 - A version that `npm view` cannot look up for a reason other than E404 (a registry error,
   say) fails the run instead of being staged: whether it is already out is not known.
 - The files of `release-files` are attached by their names, so two of them with the same
-  name fail `build`, before anything is published.
+  name fail `build`, before anything is published. So does a file that the build did not
+  make: each line is one file (not a glob or a directory).
 - A version already public on npm is not staged again, so "Re-run all jobs" after the
   approval goes on to the release. A release that is already there gets the notes, the
   title and the files again.

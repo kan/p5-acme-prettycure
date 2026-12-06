@@ -104,10 +104,15 @@ jobs:
           echo "CHANGELOG.md has versions newer than the latest tag v$base: ${versions//$'\n'/, }"
 
           # 最新のタグからこの run の commit までの commit（古い順）から、その版のリリース PR のマージを探す
+          # gh の出力は先に変数へ取る。`for` の単語の並びに `$(...)` を直に書くと、取得が落ちても
+          # `set -e` が効かず、commit が無いのと同じに進む。`gh ... | head -n 1` も、head が抜けた後の
+          # gh の書き込みが SIGPIPE になり、`pipefail` で代入ごと落ちうる（#19 と同じ）
           merge=
-          for sha in $(gh api --paginate "repos/$GH_REPO/compare/v$base...$GITHUB_SHA" --jq '.commits[].sha'); do
-            pr=$(gh api "repos/$GH_REPO/commits/$sha/pulls" \
-              --jq '.[] | select(.merged_at != null and .merge_commit_sha == "'"$sha"'" and any(.labels[]; .name == "tagpr") and (.head.ref | startswith("tagpr-from-v"))) | .number' | head -n 1)
+          commits=$(gh api --paginate "repos/$GH_REPO/compare/v$base...$GITHUB_SHA" --jq '.commits[].sha')
+          for sha in $commits; do
+            prs=$(gh api "repos/$GH_REPO/commits/$sha/pulls" \
+              --jq '.[] | select(.merged_at != null and .merge_commit_sha == "'"$sha"'" and any(.labels[]; .name == "tagpr") and (.head.ref | startswith("tagpr-from-v"))) | .number')
+            pr=$(head -n 1 <<<"$prs")
             [ -n "$pr" ] || continue
             v=$(gh api "repos/$GH_REPO/contents/CHANGELOG.md?ref=$sha" -H 'Accept: application/vnd.github.raw' \
               | node scripts/tagpr/missed-tags.mjs newest)
@@ -140,8 +145,9 @@ jobs:
           if [ "$status" = completed ]; then
             # tagpr のジョブ（呼ぶ側のジョブ名 / このジョブ名）の結果。最新の attempt のもの。
             # run がその前に取り消されると、ジョブが無いか、呼ぶ側のジョブが skipped になる
-            job=$(gh api --paginate "repos/$GH_REPO/actions/runs/$id/jobs" \
-              --jq '.jobs[] | select(.name | endswith("Prepare the release pull request")) | .conclusion' | head -n 1)
+            jobs=$(gh api --paginate "repos/$GH_REPO/actions/runs/$id/jobs" \
+              --jq '.jobs[] | select(.name | endswith("Prepare the release pull request")) | .conclusion')
+            job=$(head -n 1 <<<"$jobs")
             if { [ -z "$job" ] || [ "$job" = skipped ]; } && [ "$conclusion" = cancelled ]; then
               job=cancelled
             fi
@@ -166,11 +172,23 @@ jobs:
           fi
           echo "rerun=true" >>"$GITHUB_OUTPUT"
 
-          # 再実行が終わるのを待ってから、呼ぶ側の workflow を起動し直す（残りの版とリリース PR のため）
-          until now=$(gh api "repos/$GH_REPO/actions/runs/$id" --jq '"\(.run_attempt) \(.status)"') \
-            && read -r a s <<<"$now" && [ "$a" -gt "$attempt" ] && [ "$s" = completed ]; do
+          # 再実行が終わるのを待ってから、呼ぶ側の workflow を起動し直す（残りの版とリリース PR のため）。
+          # `gh run watch` は使わない: 頼んだ直後は API がまだ前の attempt の completed を返すことがあり、
+          # すぐ戻る。attempt の番号で見分ける。待つのはジョブの timeout-minutes（30 分）より短い 25 分まで。
+          # API が落ち続けても、その間は待ち続けて上限で落とす
+          done_waiting=
+          for _ in $(seq 1 75); do
+            if now=$(gh api "repos/$GH_REPO/actions/runs/$id" --jq '"\(.run_attempt) \(.status)"') \
+              && read -r a s <<<"$now" && [ "$a" -gt "$attempt" ] && [ "$s" = completed ]; then
+              done_waiting=1
+              break
+            fi
             sleep 20
           done
+          if [ -z "$done_waiting" ]; then
+            echo "::error::the re-run of the merge of $oldest did not finish in 25 minutes ($url). When it finishes, start ${path##*/} on $GITHUB_REF_NAME by hand to rebuild the release pull request"
+            exit 1
+          fi
           gh workflow run "${path##*/}" --ref "$GITHUB_REF_NAME"
           echo "::notice::the run of the merge of $oldest finished; started ${path##*/} on $GITHUB_REF_NAME again to rebuild the release pull request. tagpr is not run here"
 

@@ -186,8 +186,12 @@ jobs:
             exit 1
           fi
           # Minilla は Git が追うファイルをすべて入れる。scripts/tagpr/ は minil.toml の
-          # FileGatherer の exclude_match で外しておく
-          if tar -tzf "$tarball" | grep -q '^[^/]*/scripts/tagpr/'; then
+          # FileGatherer の exclude_match で外しておく。
+          # **一覧は先に変数へ取る（#19）。** `tar | grep -q` を `pipefail` の下で `if` に置くと、grep が
+          # 最初の一致で抜けた後の tar の SIGPIPE（141）で条件が偽になり、含むほど素通りする。tar 自体が
+          # 落ちたとき（壊れた tarball）も同じく素通りする。変数への代入なら tar の失敗は `set -e` で落ちる
+          files=$(tar -tzf "$tarball")
+          if grep -q '^[^/]*/scripts/tagpr/' <<<"$files"; then
             echo "::error::$tarball contains scripts/tagpr/; add \"^scripts/\" to exclude_match of [FileGatherer] in minil.toml"
             exit 1
           fi
