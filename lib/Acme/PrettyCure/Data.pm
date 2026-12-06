@@ -142,7 +142,8 @@ my %SERIES = (
             # One girl who transforms alone says her message (`message` of the girl) instead.
             alone => 'message',
         },
-    },    HappinessCharge => {
+    },
+    HappinessCharge => {
         number    => 11,
         title     => 'ハピネスチャージプリキュア!',
         on_air    => [ '2014-02-02', '2015-01-25' ],
