@@ -184,13 +184,25 @@ jobs:
 
       # Release に添付するファイル。tgz の中のものと同じビルドの出力。Release にはファイル名
       # （basename）で載るので、同じ名前が 2 つあれば npm へ出す前に落とす（後で落ちると、npm には
-      # あるのに Release が無い版ができる）
-      - name: Check the names of the release files
+      # あるのに Release が無い版ができる）。
+      # **1 つずつ、あるかも確かめる。** upload-artifact の `if-no-files-found: error` は全体で 0 件の
+      # ときしか落ちないので、一部が作られていなくても、添付が欠けたまま npm と Release へ出る
+      - name: Check the release files
         if: inputs.release-files != ''
         env:
           RELEASE_FILES: ${{ inputs.release-files }}
         run: |
           set -euo pipefail
+          missing=
+          while IFS= read -r f; do
+            if [ ! -f "$f" ]; then
+              missing+="${missing:+, }$f"
+            fi
+          done < <(grep -v '^[[:space:]]*$' <<<"$RELEASE_FILES" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+          if [ -n "$missing" ]; then
+            echo "::error::release-files has files the build did not make: $missing"
+            exit 1
+          fi
           dups=$(grep -v '^[[:space:]]*$' <<<"$RELEASE_FILES" | awk -F/ '{ print $NF }' | sort | uniq -d)
           if [ -n "$dups" ]; then
             echo "::error::release-files has more than one file named: ${dups//$'\n'/, }"
