@@ -12,7 +12,7 @@ is(
     [
         qw/
             ALaMode DokiDoki First Five FiveGoGo Fresh GoPrincess HappinessCharge HeartCatch Hugtto
-            MahoGirls MaxHeart Smile SplashStar Suite
+            MahoGirls MaxHeart Smile SplashStar StarTwinkle Suite
             /
     ]
 );

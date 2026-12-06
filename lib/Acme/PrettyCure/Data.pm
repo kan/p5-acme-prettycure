@@ -200,6 +200,19 @@ my %SERIES = (
             finale => ['HUGっと!プリキュア!'],
         },
     },
+    StarTwinkle => {
+        number    => 16,
+        title     => 'スター☆トゥインクルプリキュア',
+        on_air    => [ '2019-02-03', '2020-01-26' ],
+        episodes  => 49,
+        fairies   => [qw(フワ プルンス)],
+        members   => [qw(CureStar CureMilky CureSoleil CureSelene CureCosmo)],
+        transform => {
+            style  => 'chain',
+            call   => 'スターカラーペンダント! カラーチャージ!',
+            finale => ['スター☆トゥインクルプリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -925,6 +938,58 @@ my %GIRLS = (
         color      => 183,
         image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/cureamour/pict_precure.png',
         image_crop => { left => 251, width => 413 },
+    },
+    # StarTwinkle: the images are of ABC TV (#30), of her transformed figure with her items at the lower
+    # left; image_crop cuts out her figure, and a part of the items is left beside her feet. No
+    # birthday: the official site gives the month and the day, not the year. ユニ has no age.
+    CureStar => {
+        series       => 'StarTwinkle',
+        human_name   => '星奈ひかる',
+        precure_name => 'キュアスター',
+        challenge    => ['宇宙に輝くキラキラ星! キュアスター!'],
+        color        => 211,
+        age          => 13,
+        image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curestar/pict_precure.png',
+        image_crop   => { left => 240, width => 472 },
+    },
+    CureMilky => {
+        series       => 'StarTwinkle',
+        human_name   => '羽衣ララ',
+        precure_name => 'キュアミルキー',
+        challenge    => ['天にあまねくミルキーウェイ! キュアミルキー!'],
+        color        => 79,
+        age          => 13,
+        image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curemilky/pict_precure.png',
+        image_crop   => { left => 266, width => 497 },
+    },
+    CureSoleil => {
+        series       => 'StarTwinkle',
+        human_name   => '天宮えれな',
+        precure_name => 'キュアソレイユ',
+        challenge    => ['宇宙を照らす! 灼熱のきらめき! キュアソレイユ!'],
+        color        => 214,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curesoleil/pict_precure.png',
+        image_crop   => { left => 292, width => 352 },
+    },
+    CureSelene => {
+        series       => 'StarTwinkle',
+        human_name   => '香久矢まどか',
+        precure_name => 'キュアセレーネ',
+        challenge    => ['夜空に輝く! 神秘の月あかり! キュアセレーネ!'],
+        color        => 141,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/cureselene/pict_precure.png',
+        image_crop   => { left => 233, width => 443 },
+    },
+    CureCosmo => {
+        series       => 'StarTwinkle',
+        human_name   => 'ユニ',
+        precure_name => 'キュアコスモ',
+        challenge    => ['銀河に光る! 虹色のスペクトル! キュアコスモ!'],
+        color        => 81,
+        image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curecosmo/pict_precure.png',
+        image_crop   => { left => 270, width => 562 },
     },
 );
 
