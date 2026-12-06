@@ -236,6 +236,17 @@ my %SERIES = (
             finale => ['トロピカル～ジュ!プリキュア!'],
         },
     },
+    Delicious => {
+        number    => 19,
+        title     => 'デリシャスパーティ♡プリキュア',
+        on_air    => [ '2022-02-06', '2023-01-29' ],
+        episodes  => 45,
+        members   => [qw(CurePrecious CureSpicy CureYumYum CureFinale)],
+        transform => {
+            style  => 'chain',
+            finale => ['デリシャスパーティ♡プリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -1091,6 +1102,62 @@ my %GIRLS = (
         precure_name => 'キュアラメール',
         challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'ゆらめく大海原! キュアラメール!' ],
         color        => 45,
+    },
+    # Delicious: the images are of the top page of ABC TV (#30), of キュアプレシャス on the left and of
+    # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. キュアフィナーレ has
+    # none. No age: the official site gives the grades. No birthday: the month and the day only.
+    CurePrecious => {
+        fairy        => 'コメコメ',
+        series       => 'Delicious',
+        human_name   => '和実ゆい',
+        precure_name => 'キュアプレシャス',
+        challenge    => [
+            'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'あつあつごはんで、みなぎるパワー! キュアプレシャス!',
+            'おいしい笑顔で満たしてあげる!',
+        ],
+        color        => 205,
+        image_url    => 'https://www.asahi.co.jp/precure/delicious/img/pc/person_l.png',
+        image_crop   => { height => 340 },
+    },
+    CureSpicy => {
+        fairy        => 'パムパム',
+        series       => 'Delicious',
+        human_name   => '芙羽ここね',
+        precure_name => 'キュアスパイシー',
+        challenge    => [
+            'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'ふわふわサンドde心にスパイス! キュアスパイシー!',
+            '分け合うおいしさ、焼きつけるわ!',
+        ],
+        color        => 45,
+        image_url    => 'https://www.asahi.co.jp/precure/delicious/img/pc/person_r.png',
+        image_crop   => { height => 362 },
+    },
+    CureYumYum => {
+        fairy        => 'メンメン',
+        series       => 'Delicious',
+        human_name   => '華満らん',
+        precure_name => 'キュアヤムヤム',
+        challenge    => [
+            'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'きらめくヌードル・エモーション! キュアヤムヤム!',
+            'おいしいの独り占め、ゆるさないよ!',
+        ],
+        color        => 220,
+        image_url    => 'https://www.asahi.co.jp/precure/delicious/img/pc/person_r.png',
+        image_crop   => { top => 380, width => 225, height => 412 },
+    },
+    CureFinale => {
+        series       => 'Delicious',
+        human_name   => '菓彩あまね',
+        precure_name => 'キュアフィナーレ',
+        challenge    => [
+            'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'ジェントルにゴージャスに、咲き誇るスウィートネス! キュアフィナーレ!',
+            '食卓の最後を、このわたしが飾ろう',
+        ],
+        color        => 178,
     },
 );
 

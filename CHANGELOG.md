@@ -23,6 +23,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `apparent_age` of CureEarth is how old 風鈴アスミ looks, born of the earth just now (#9)
 - Tropical (トロピカル～ジュ!プリキュア, 2021) is a TV series, with CureSummer, CureCoral, CurePapaya, CureFlamingo and CureLaMer (#9)
 - `full_name` of CureLaMer is the full name of ローラ, the mermaid (#9)
+- Delicious (デリシャスパーティ♡プリキュア, 2022) is a TV series, with CurePrecious, CureSpicy, CureYumYum and CureFinale (#9)
 
 ## [2.0.0] - 2026-11-29
 
