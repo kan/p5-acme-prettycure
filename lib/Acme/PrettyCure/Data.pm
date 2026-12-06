@@ -213,6 +213,17 @@ my %SERIES = (
             finale => ['スター☆トゥインクルプリキュア!'],
         },
     },
+    Healingood => {
+        number    => 17,
+        title     => 'ヒーリングっど♥プリキュア',
+        on_air    => [ '2020-02-02', '2021-02-21' ],
+        episodes  => 45,
+        members   => [qw(CureGrace CureFontaine CureSparkle CureEarth)],
+        transform => {
+            style  => 'chain',
+            finale => ['地球をお手当て! ヒーリングっど♥プリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -990,6 +1001,45 @@ my %GIRLS = (
         color        => 81,
         image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curecosmo/pict_precure.png',
         image_crop   => { left => 270, width => 562 },
+    },
+    # Healingood: the images are of ABC TV (#30). Each transforms with her partner, who says the end of
+    # her name. No age: the official site says 中学2年生 of the three, and of アスミ that she looks 20
+    # years old, born just now. No birthday: the official site gives the month and the day.
+    CureGrace => {
+        fairy        => 'ラビリン',
+        series       => 'Healingood',
+        human_name   => '花寺のどか',
+        precure_name => 'キュアグレース',
+        challenge    => [ 'プリキュア・オペレーション!', '重なる二つの花! キュアグレース! ラビ!' ],
+        color        => 218,
+        image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curegrace/pict_precure.png',
+    },
+    CureFontaine => {
+        fairy        => 'ペギタン',
+        series       => 'Healingood',
+        human_name   => '沢泉ちゆ',
+        precure_name => 'キュアフォンテーヌ',
+        challenge    => [ 'プリキュア・オペレーション!', '交わる二つの流れ! キュアフォンテーヌ! ペエ!' ],
+        color        => 45,
+        image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curefontaine/pict_precure.png',
+    },
+    CureSparkle => {
+        fairy        => 'ニャトラン',
+        series       => 'Healingood',
+        human_name   => '平光ひなた',
+        precure_name => 'キュアスパークル',
+        challenge    => [ 'プリキュア・オペレーション!', '溶け合う二つの光! キュアスパークル! ニャ!' ],
+        color        => 220,
+        image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curesparkle/pict_precure.png',
+    },
+    CureEarth => {
+        fairy        => 'ラテ',
+        series       => 'Healingood',
+        human_name   => '風鈴アスミ',
+        precure_name => 'キュアアース',
+        challenge    => [ 'プリキュア・オペレーション!', '時を経て繋がる二つの風! キュアアース! ワン!' ],
+        color        => 140,
+        image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/cureearth/pict_precure.png',
     },
 );
 
