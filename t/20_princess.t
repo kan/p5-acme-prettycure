@@ -10,6 +10,7 @@ use Acme::PrettyCure;
 my (undef, $hime) = Acme::PrettyCure->girls('HappinessCharge');
 is $hime->human_name, '白雪ひめ',                           'her name';
 is $hime->full_name,  'ヒメルダ・ウインドウ・キュアクイーン・オブ・ザ・ブルースカイ', 'her full name';
-ok !Acme::PrettyCure->girls('HappinessCharge')->can('full_name'), 'only she has one';
+my ($megumi, undef, $yuko, $iona) = Acme::PrettyCure->girls('HappinessCharge');
+ok !$_->can('full_name'), $_->human_name . ' has none' for $megumi, $yuko, $iona;
 
 done_testing;
