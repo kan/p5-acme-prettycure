@@ -21,6 +21,13 @@ is_output sub { $mirai->transform($riko); }, <<EOS, 'ふたりで変身';
 EOS
 ok $riko->is_precure, 'リコも変身している';
 
+# Whoever starts the transformation says both names, each in the color of the girl named.
+for my $girl ($mirai, $riko) {
+    my @lines = $girl->challenge;
+    like $lines[2], qr/\A\e\[38;5;213m/, 'キュアミラクル is said in her color';
+    like $lines[3], qr/\A\e\[38;5;98m/,  'キュアマジカル in hers';
+}
+
 ($mirai, $riko) = Acme::PrettyCure->girls('MahoGirls');
 like dies { $mirai->transform }, qr/\Aリコがいないと変身できないモフ!/,  'みらいだけでは変身できない';
 like dies { $riko->transform },  qr/\Aみらいがいないと変身できないモフ!/, 'リコだけでも';
