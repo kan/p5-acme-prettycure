@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- HappinessCharge (ハピネスチャージプリキュア!, 2014) is a TV series, with CureLovely, CurePrincess, CureHoney and CureFortune; `now` gives its girls after the last day of DokiDoki (#9)
+
 ## [2.0.0] - 2026-11-29
 
 - **Breaking:** Perl 5.44 or later is required. The classes are written with `feature 'class'` instead of Moo, and Moo, UNIVERSAL::require, List::MoreUtils and Math::Random::MT are no longer needed (#8)

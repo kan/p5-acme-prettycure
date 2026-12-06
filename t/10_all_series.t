@@ -15,7 +15,7 @@ is(
             AllStarNewStage AllStarNewStage2
             DokiDoki
             First Five FiveGoGo Fresh
-            HeartCatch MaxHeart Smile
+            HappinessCharge HeartCatch MaxHeart Smile
             SplashStar Suite
             /
     ]

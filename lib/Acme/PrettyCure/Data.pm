@@ -142,6 +142,17 @@ my %SERIES = (
             # One girl who transforms alone says her message (`message` of the girl) instead.
             alone => 'message',
         },
+    },    HappinessCharge => {
+        number    => 11,
+        title     => 'ハピネスチャージプリキュア!',
+        on_air    => [ '2014-02-02', '2015-01-25' ],
+        episodes  => 49,
+        members   => [qw(CureLovely CurePrincess CureHoney CureFortune)],
+        transform => {
+            style  => 'chain',
+            call   => 'プリキュアくるりんミラーチェンジ!',
+            finale => [ 'ハピネス注入! 幸せチャージ!', 'ハピネスチャージプリキュア!' ],
+        },
     },
 );
 
@@ -595,6 +606,41 @@ my %GIRLS = (
         age          => 10,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure05.png',
         image_crop   => { width => 357 },
+    },
+    # HappinessCharge: no image_url, age or birthday yet, but for the age of CureFortune; the official
+    # site could not be read when they were added (the pull request of #9).
+    CureLovely => {
+        fairy => 'リボン',
+        series       => 'HappinessCharge',
+        human_name   => '愛乃めぐみ',
+        precure_name => 'キュアラブリー',
+        challenge    => ['世界に広がるビッグな愛! キュアラブリー!'],
+        color        => 205,
+    },
+    CurePrincess => {
+        fairy => 'リボン',
+        series       => 'HappinessCharge',
+        human_name   => '白雪ひめ',
+        precure_name => 'キュアプリンセス',
+        challenge    => ['天空に舞う蒼き風! キュアプリンセス!'],
+        color        => 39,
+    },
+    CureHoney => {
+        series       => 'HappinessCharge',
+        human_name   => '大森ゆうこ',
+        precure_name => 'キュアハニー',
+        challenge    => ['大地に実る命の光! キュアハニー!'],
+        color        => 220,
+    },
+    CureFortune => {
+        fairy => 'ぐらさん',
+        series       => 'HappinessCharge',
+        call         => 'プリキュアきらりんスターシンフォニー!',
+        human_name   => '氷川いおな',
+        precure_name => 'キュアフォーチュン',
+        challenge    => ['夜空にきらめく希望の星! キュアフォーチュン!'],
+        color        => 135,
+        age          => 14,
     },
 );
 
