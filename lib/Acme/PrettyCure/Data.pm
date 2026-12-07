@@ -1394,7 +1394,8 @@ my %GIRLS = (
         fairy_name   => 'メロロン',
     },
     # StarDetective: on air. The images are of the top page of ABC TV (#30), of the four side by side;
-    # image_crop cuts out each, and キュアアルカナ there is キュアアルカナ・シャドウ, so she has none.
+    # image_crop cuts out each, and キュアアルカナ there is キュアアルカナ・シャドウ, so she has none (the
+    # images of Toei Animation are of WebP, which t/50_data.t does not take).
     # The birthdays have the years: あんな lives in 2027, and went back to 1999.
     CureAnswer => {
         fairy        => 'ポチタン',
@@ -1448,7 +1449,11 @@ my %GIRLS = (
         series       => 'StarDetective',
         human_name   => '森亜るるか',
         precure_name => 'キュアアルカナ',
-        challenge    => ['真実を照らす白き光 名探偵 キュアアルカナ!'],
+        challenge    => [
+            'オープン! シャインアルカナロッド!',
+            'プリキュア! ウェイクアップタイム!',
+            '真実を照らす白き光 名探偵 キュアアルカナ!',
+        ],
         color        => 255,
         age          => 16,
         birthday     => '1983-11-01',
