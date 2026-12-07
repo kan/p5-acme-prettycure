@@ -15,6 +15,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `cure_up_rapapa` of CureMiracle casts the spell of the magic users, with a wish (#9)
 - ALaMode (キラキラ☆プリキュアアラモード, 2017) is a TV series, with CureWhip, CureCustard, CureGelato, CureMacaron, CureChocolat and CureParfait (#9)
 - `explain` of CureCustard is what 有栖川ひまり always says about sweets (#9)
+- Hugtto (HUGっと!プリキュア, 2018) is a TV series, with CureYell, CureAnge, CureEtoile, CureMacherie and CureAmour (#9)
+- `model_number` of CureAmour is the model of ルールー・アムール, an android (#9)
 
 ## [2.0.0] - 2026-11-29
 
