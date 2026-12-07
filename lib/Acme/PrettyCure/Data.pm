@@ -1171,8 +1171,11 @@ my %GIRLS = (
         color        => 178,
     },
     # HirogaruSky: the image is of the top page of ABC TV (#30), of the four side by side, and
-    # image_crop cuts out each (her neighbors' hair comes in). キュアマジェスティ has none. Ages: only
-    # those of ツバサ (a boy) and あげは are given. No birthday: the month and the day only.
+    # image_crop cuts out each (her neighbors' hair comes in). That of キュアマジェスティ is of Toei
+    # Animation, of her from the side, the front and the back; image_crop cuts out the front (the hair
+    # of the others comes in). Of her call, Wikipedia gives ひろがるチェンジ only, not スカイミラージュ
+    # nor HOP, STEP and JUMP. Ages: only those of ツバサ (a boy) and あげは are given. No birthday: the
+    # month and the day only.
     CureSky => {
         series       => 'HirogaruSky',
         human_name   => 'ソラ・ハレワタール',
@@ -1231,8 +1234,10 @@ my %GIRLS = (
         series       => 'HirogaruSky',
         human_name   => 'エル',
         precure_name => 'キュアマジェスティ',
-        challenge    => ['降り立つ気高き神秘! キュアマジェスティ!'],
+        challenge    => [ 'ひろがるチェンジ・マジェスティ!', '降り立つ気高き神秘! キュアマジェスティ!' ],
         color        => 135,
+        image_url    => 'https://www.toei-anim.co.jp/tv/hirogaru-sky_precure/assets/img/character/p_05_style2-1_pc.png',
+        image_crop   => { left => 318, width => 392 },
     },
 );
 
