@@ -16,8 +16,9 @@ use utf8;
 #   number    the place of the series in the whole of Pretty Cure
 #   on_air    the days of the first and the last episodes (YYYY-MM-DD), on TV Asahi (from the table
 #             of the series in ja.wikipedia.org/wiki/プリキュアシリーズ, as of 2026-11-28);
-#             Acme::PrettyCure->now is the series on air on a day
-#   episodes  the number of episodes
+#             Acme::PrettyCure->now is the series on air on a day. The last series may be on air
+#             still: then only the first day is given
+#   episodes  the number of episodes (none for the series on air)
 #   fairies   the fairies of the whole team, besides the partner of each girl (`fairy` of the girl)
 #   transform how its girls transform together (Acme::PrettyCure::Team):
 #
@@ -280,6 +281,16 @@ my %SERIES = (
         transform => {
             style  => 'chain',
             finale => ['ウィアー! キミとアイドルプリキュア!'],
+        },
+    },
+    StarDetective => {
+        number    => 23,
+        title     => '名探偵プリキュア!',
+        on_air    => ['2026-02-01'],
+        members   => [qw(CureAnswer CureMystic CureEclair CureArcana)],
+        transform => {
+            style  => 'chain',
+            finale => ['名探偵プリキュア!'],
         },
     },
 );
@@ -1401,6 +1412,71 @@ my %GIRLS = (
         fairy_name   => 'メロロン',
         image_url    => 'https://www.toei-anim.co.jp/tv/you-and-idol_precure/assets/images/character/curekiss/p_style01-01.png',
         image_crop   => { left => 715, width => 635 },
+    },
+    # StarDetective: on air. The images are of the top page of ABC TV (#30), of the four side by side;
+    # image_crop cuts out each, and キュアアルカナ there is キュアアルカナ・シャドウ, so she has none (the
+    # images of Toei Animation are of WebP, which t/50_data.t does not take).
+    # The birthdays have the years: あんな lives in 2027, and went back to 1999.
+    CureAnswer => {
+        fairy        => 'ポチタン',
+        series       => 'StarDetective',
+        human_name   => '明智あんな',
+        precure_name => 'キュアアンサー',
+        challenge    => [
+            'オープン! ジュエルキュアウォッチ!',
+            'プリキュア! ウェイクアップタイム!',
+            'どんな謎でもはなまる解決! 名探偵キュアアンサー',
+        ],
+        color        => 135,
+        age          => 14,
+        birthday     => '2013-01-24',
+        image_url    => 'https://www.asahi.co.jp/precure/star-detective/img/common/chara.png',
+        image_crop   => { left => 400, width => 400 },
+    },
+    CureMystic => {
+        fairy        => 'ポチタン',
+        series       => 'StarDetective',
+        human_name   => '小林みくる',
+        precure_name => 'キュアミスティック',
+        challenge    => [
+            'オープン! ジュエルキュアウォッチ!',
+            'プリキュア! ウェイクアップタイム!',
+            '重ねた推理で笑顔でジャンプ! 名探偵キュアミスティック',
+        ],
+        color        => 211,
+        age          => 14,
+        birthday     => '1985-04-22',
+        image_url    => 'https://www.asahi.co.jp/precure/star-detective/img/common/chara.png',
+        image_crop   => { left => 780, width => 380 },
+    },
+    CureEclair => {
+        fairy        => 'シュシュタン',
+        series       => 'StarDetective',
+        human_name   => '帆羽くれあ',
+        precure_name => 'キュアエクレール',
+        challenge    => [
+            'オープン! トップオブリリーフレグランス!',
+            'プリキュア! ウェイクアップタイム!',
+            '解き放て! 内なる真実の香り 名探偵キュアエクレール!',
+        ],
+        color        => 123,
+        age          => 16,
+        image_url    => 'https://www.asahi.co.jp/precure/star-detective/img/common/chara.png',
+        image_crop   => { width => 410 },
+    },
+    CureArcana => {
+        fairy        => 'マシュタン',
+        series       => 'StarDetective',
+        human_name   => '森亜るるか',
+        precure_name => 'キュアアルカナ',
+        challenge    => [
+            'オープン! シャインアルカナロッド!',
+            'プリキュア! ウェイクアップタイム!',
+            '真実を照らす白き光 名探偵 キュアアルカナ!',
+        ],
+        color        => 255,
+        age          => 16,
+        birthday     => '1983-11-01',
     },
 );
 

@@ -86,13 +86,21 @@ subtest 'the official sites of the images' => sub {
 
 subtest 'series' => sub {
     my %number;
+    my ($last) = reverse $data->series_names;
     for my $name ($data->series_names) {
         my $s = $data->series($name);
         ok(length $s->{title},         "$name has a title");
         ok(!$number{ $s->{number} }++, "$name: number $s->{number} is its own");
         ok($girl{$_},                  "$name: $_ is a girl") for $s->{members}->@*;
         like($s->{transform}{style}, qr/\A(?:futari|each|chain)\z/, "$name: transform style");
-        like($s->{on_air}[$_], qr/\A\d{4}-\d\d-\d\d\z/, "$name: on_air is YYYY-MM-DD") for 0, 1;
+        like($s->{on_air}[0],        qr/\A\d{4}-\d\d-\d\d\z/,       "$name: on_air is YYYY-MM-DD");
+
+        # The last series may be on air still, with neither the last day nor the episodes yet.
+        if ($name eq $last && $s->{on_air}->@* == 1) {
+            ok(!defined $s->{episodes}, "$name is on air: no episodes yet");
+            next;
+        }
+        like($s->{on_air}[1], qr/\A\d{4}-\d\d-\d\d\z/, "$name: the last day is YYYY-MM-DD");
         ok($s->{on_air}[0] lt $s->{on_air}[1], "$name: on air from the first day to the last");
         ok($s->{episodes} > 0,                 "$name has episodes");
     }
