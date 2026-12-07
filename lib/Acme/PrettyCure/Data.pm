@@ -224,6 +224,18 @@ my %SERIES = (
             finale => ['地球をお手当て! ヒーリングっど♥プリキュア!'],
         },
     },
+    Tropical => {
+        number    => 18,
+        title     => 'トロピカル～ジュ!プリキュア',
+        on_air    => [ '2021-02-28', '2022-01-30' ],
+        episodes  => 46,
+        fairies   => [qw(くるるん)],
+        members   => [qw(CureSummer CureCoral CurePapaya CureFlamingo CureLaMer)],
+        transform => {
+            style  => 'chain',
+            finale => ['トロピカル～ジュ!プリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -1040,6 +1052,54 @@ my %GIRLS = (
         challenge    => [ 'プリキュア・オペレーション!', '時を経て繋がる二つの風! キュアアース! ワン!' ],
         color        => 140,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/cureearth/pict_precure.png',
+    },
+    # Tropical: the image of キュアサマー is of the top page of ABC TV (#30), and those of the others
+    # are of Toei Animation, with her line on the left; image_crop cuts it off (a hand of キュアパパイア
+    # goes with it). No age: the official site gives the grades. No birthday: the month and the day
+    # only.
+    CureSummer => {
+        series       => 'Tropical',
+        human_name   => '夏海まなつ',
+        precure_name => 'キュアサマー',
+        challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'ときめく常夏! キュアサマー!' ],
+        color        => 231,
+        image_url    => 'https://www.asahi.co.jp/precure/tropical/img/common/curesummer.png',
+    },
+    CureCoral => {
+        series       => 'Tropical',
+        human_name   => '涼村さんご',
+        precure_name => 'キュアコーラル',
+        challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'きらめく宝石! キュアコーラル!' ],
+        color        => 213,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_02_style1_pc.png',
+        image_crop   => { left => 290, width => 341 },
+    },
+    CurePapaya => {
+        series       => 'Tropical',
+        human_name   => '一之瀬みのり',
+        precure_name => 'キュアパパイア',
+        challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'ひらめく果実! キュアパパイア!' ],
+        color        => 220,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_03_style1_pc.png',
+        image_crop   => { left => 280, width => 302 },
+    },
+    CureFlamingo => {
+        series       => 'Tropical',
+        human_name   => '滝沢あすか',
+        precure_name => 'キュアフラミンゴ',
+        challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'はためく翼! キュアフラミンゴ!' ],
+        color        => 196,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_04_style1_pc.png',
+        image_crop   => { left => 280, width => 426 },
+    },
+    CureLaMer => {
+        series       => 'Tropical',
+        human_name   => 'ローラ',
+        precure_name => 'キュアラメール',
+        challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'ゆらめく大海原! キュアラメール!' ],
+        color        => 45,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_05_style3_pc.png',
+        image_crop   => { left => 280, width => 483 },
     },
 );
 
