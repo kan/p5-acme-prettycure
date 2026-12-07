@@ -167,6 +167,14 @@ my %SERIES = (
             finale => [ '強く! 優しく! 美しく!', 'Go! プリンセスプリキュア!' ],
         },
     },
+    MahoGirls => {
+        number    => 13,
+        title     => '魔法つかいプリキュア!',
+        on_air    => [ '2016-02-07', '2017-01-29' ],
+        episodes  => 50,
+        members   => [qw(CureMiracle CureMagical CureFelice)],
+        transform => { style => 'futari' },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -704,6 +712,52 @@ my %GIRLS = (
         age          => 13,
         image_url =>
             'https://www.asahi.co.jp/precure/princess/img/character/scarlet_ydem/img_default.png',
+    },
+    # MahoGirls: the images are of ABC TV (#30); those of the pair are of the diamond style, with its
+    # name at the lower left. No birthday: the official site gives the month and the day, not the year.
+    CureMiracle => {
+        fairy => 'モフルン',
+        series       => 'MahoGirls',
+        needs        => { buddy => 'CureMagical', message => 'リコがいないと変身できないモフ!' },
+        human_name   => '朝日奈みらい',
+        precure_name => 'キュアミラクル',
+        challenge    => [
+            'キュアップ・ラパパ! ダイヤ!', 'ミラクル・マジカル・ジュエリーレ!',
+            "\e[38;5;213mふたりの奇跡! キュアミラクル!\e[0m", "\e[38;5;98mふたりの魔法! キュアマジカル!\e[0m",
+            '魔法つかいプリキュア!',
+        ],
+        color     => 213,
+        age       => 13,
+        image_url => 'https://www.asahi.co.jp/precure/maho/img/character/miracle/img_cahra-diamond.png',
+    },
+    CureMagical => {
+        fairy => 'モフルン',
+        series       => 'MahoGirls',
+        needs        => { buddy => 'CureMiracle', message => 'みらいがいないと変身できないモフ!' },
+        human_name   => '十六夜リコ',
+        precure_name => 'キュアマジカル',
+        challenge    => [
+            'キュアップ・ラパパ! ダイヤ!', 'ミラクル・マジカル・ジュエリーレ!',
+            "\e[38;5;213mふたりの奇跡! キュアミラクル!\e[0m", "\e[38;5;98mふたりの魔法! キュアマジカル!\e[0m",
+            '魔法つかいプリキュア!',
+        ],
+        color     => 98,
+        age       => 13,
+        image_url => 'https://www.asahi.co.jp/precure/maho/img/character/magical/img_cahra-diamond.png',
+    },
+    CureFelice => {
+        series       => 'MahoGirls',
+        transform    => 'alone',
+        human_name   => '花海ことは',
+        precure_name => 'キュアフェリーチェ',
+        challenge    => [
+            'キュアップ・ラパパ! エメラルド!', 'フェリーチェ・ファンファン・フラワーレ!',
+            'あまねく生命に祝福を! キュアフェリーチェ!',
+        ],
+        color      => 121,
+        fairy_name => 'はーちゃん',
+        image_url  =>
+            'https://www.asahi.co.jp/precure/maho/img/character/felice_sqie/img_cahra-emerald.png',
     },
 );
 
