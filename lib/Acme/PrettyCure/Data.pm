@@ -1104,8 +1104,9 @@ my %GIRLS = (
         color        => 45,
     },
     # Delicious: the images are of the top page of ABC TV (#30), of キュアプレシャス on the left and of
-    # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. キュアフィナーレ has
-    # none. No age: the official site gives the grades. No birthday: the month and the day only.
+    # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. That of キュアフィナーレ
+    # is of Toei Animation, of her alone. No age: the official site gives the grades. No birthday: the
+    # month and the day only.
     CurePrecious => {
         fairy        => 'コメコメ',
         series       => 'Delicious',
@@ -1158,6 +1159,7 @@ my %GIRLS = (
             '食卓の最後を、このわたしが飾ろう',
         ],
         color        => 178,
+        image_url    => 'https://www.toei-anim.co.jp/tv/delicious-party_precure/assets/img/character/p_04_style1_pc.png',
     },
 );
 
