@@ -1316,9 +1316,9 @@ my %GIRLS = (
         image_crop   => { left => 630 },
     },
     # YouAndIdol: the image is of the top page of ABC TV (#30), of the first three side by side;
-    # image_crop cuts out each. キュアズキューン and キュアキッス are the fairies プリルン and メロロン,
-    # and have no image. No age: the official site gives the grades. No birthday: the month and the
-    # day only.
+    # image_crop cuts out each. Those of キュアズキューン and キュアキッス (the fairies プリルン and
+    # メロロン) are of Toei Animation, with her lines on both sides; image_crop cuts them off. No age:
+    # the official site gives the grades. No birthday: the month and the day only.
     CureIdol => {
         series       => 'YouAndIdol',
         human_name   => '咲良うた',
@@ -1369,6 +1369,8 @@ my %GIRLS = (
         ],
         color        => 213,
         fairy_name   => 'プリルン',
+        image_url    => 'https://www.toei-anim.co.jp/tv/you-and-idol_precure/assets/images/character/curezukyoon/p_style01-01.png',
+        image_crop   => { left => 720, width => 630 },
     },
     CureKiss => {
         series       => 'YouAndIdol',
@@ -1381,6 +1383,8 @@ my %GIRLS = (
         ],
         color        => 99,
         fairy_name   => 'メロロン',
+        image_url    => 'https://www.toei-anim.co.jp/tv/you-and-idol_precure/assets/images/character/curekiss/p_style01-01.png',
+        image_crop   => { left => 715, width => 635 },
     },
 );
 
