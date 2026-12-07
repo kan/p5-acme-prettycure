@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-08
+
 - HappinessCharge (ハピネスチャージプリキュア!, 2014) is a TV series, with CureLovely, CurePrincess, CureHoney and CureFortune; `now` gives its girls after the last day of DokiDoki (#9)
 - `full_name` of CurePrincess is the full name of 白雪ひめ, the princess of the Blue Sky Kingdom (#9)
 - GoPrincess (Go!プリンセスプリキュア, 2015) is a TV series, with CureFlora, CureMermaid, CureTwinkle and CureScarlet (#9)
@@ -113,6 +115,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 - Original version
 
+[2.1.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v2.1.0
 [2.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v2.0.0
 [1.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v1.0.0
 [0.1.3]: https://metacpan.org/release/MIKIHOSHI/Acme-PrettyCure-0.1.3
