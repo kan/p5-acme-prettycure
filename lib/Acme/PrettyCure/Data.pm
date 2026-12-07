@@ -1075,9 +1075,10 @@ my %GIRLS = (
         color        => 140,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/cureearth/pict_precure.png',
     },
-    # Tropical: the official site of ABC TV has an image of キュアサマー only (#30), and that of Toei
-    # Animation could not be checked, so the others have none. No age: the official site gives the
-    # grades. No birthday: the month and the day only.
+    # Tropical: the image of キュアサマー is of the top page of ABC TV (#30), and those of the others
+    # are of Toei Animation, with her line on the left; image_crop cuts it off (a hand of キュアパパイア
+    # goes with it). No age: the official site gives the grades. No birthday: the month and the day
+    # only.
     CureSummer => {
         series       => 'Tropical',
         human_name   => '夏海まなつ',
@@ -1092,6 +1093,8 @@ my %GIRLS = (
         precure_name => 'キュアコーラル',
         challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'きらめく宝石! キュアコーラル!' ],
         color        => 213,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_02_style1_pc.png',
+        image_crop   => { left => 290, width => 341 },
     },
     CurePapaya => {
         series       => 'Tropical',
@@ -1099,6 +1102,8 @@ my %GIRLS = (
         precure_name => 'キュアパパイア',
         challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'ひらめく果実! キュアパパイア!' ],
         color        => 220,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_03_style1_pc.png',
+        image_crop   => { left => 280, width => 302 },
     },
     CureFlamingo => {
         series       => 'Tropical',
@@ -1106,6 +1111,8 @@ my %GIRLS = (
         precure_name => 'キュアフラミンゴ',
         challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'はためく翼! キュアフラミンゴ!' ],
         color        => 196,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_04_style1_pc.png',
+        image_crop   => { left => 280, width => 426 },
     },
     CureLaMer => {
         series       => 'Tropical',
@@ -1113,10 +1120,13 @@ my %GIRLS = (
         precure_name => 'キュアラメール',
         challenge    => [ 'プリキュア! トロピカルチェンジ!', 'レッツメイク! キャッチ!', 'ゆらめく大海原! キュアラメール!' ],
         color        => 45,
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_05_style3_pc.png',
+        image_crop   => { left => 280, width => 483 },
     },
     # Delicious: the images are of the top page of ABC TV (#30), of キュアプレシャス on the left and of
-    # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. キュアフィナーレ has
-    # none. No age: the official site gives the grades. No birthday: the month and the day only.
+    # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. That of キュアフィナーレ
+    # is of Toei Animation, of her alone. No age: the official site gives the grades. No birthday: the
+    # month and the day only.
     CurePrecious => {
         fairy        => 'コメコメ',
         series       => 'Delicious',
@@ -1169,6 +1179,7 @@ my %GIRLS = (
             '食卓の最後を、このわたしが飾ろう',
         ],
         color        => 178,
+        image_url    => 'https://www.toei-anim.co.jp/tv/delicious-party_precure/assets/img/character/p_04_style1_pc.png',
     },
     # HirogaruSky: the image is of the top page of ABC TV (#30), of the four side by side, and
     # image_crop cuts out each (her neighbors' hair comes in). That of キュアマジェスティ is of Toei
