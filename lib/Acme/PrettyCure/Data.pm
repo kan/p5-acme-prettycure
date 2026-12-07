@@ -258,6 +258,18 @@ my %SERIES = (
             finale => ['ひろがるスカイ!プリキュア!'],
         },
     },
+    Wonderful => {
+        number    => 21,
+        title     => 'わんだふるぷりきゅあ!',
+        on_air    => [ '2024-02-04', '2025-01-26' ],
+        episodes  => 50,
+        fairies   => [qw(ニコ メエメエ)],
+        members   => [qw(CureWonderful CureFriendy CureNyammy CureLillian)],
+        transform => {
+            style  => 'chain',
+            finale => ['わんだふるぷりきゅあ!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -1249,6 +1261,63 @@ my %GIRLS = (
         color        => 135,
         image_url    => 'https://www.toei-anim.co.jp/tv/hirogaru-sky_precure/assets/img/character/p_05_style2-1_pc.png',
         image_crop   => { left => 318, width => 392 },
+    },
+    # Wonderful: the image is of the top page of ABC TV (#30), of the four side by side; image_crop
+    # cuts out each. こむぎ is a dog and ユキ a cat, so they have no age; いろは and まゆ have grades
+    # only. No birthday: the month and the day only.
+    CureWonderful => {
+        series       => 'Wonderful',
+        human_name   => '犬飼こむぎ',
+        precure_name => 'キュアワンダフル',
+        challenge    => [
+            'プリキュア・マイ・エボリューション!',
+            'スリー! ツー! ワン!',
+            'みんな大好き素敵な世界! キュアワンダフル!',
+            '一緒に遊ぼ♪',
+        ],
+        color        => 211,
+        image_url    => 'https://www.asahi.co.jp/precure/wonderful/img/common/chara.png',
+        image_crop   => { left => 225, width => 245 },
+    },
+    CureFriendy => {
+        series       => 'Wonderful',
+        human_name   => '犬飼いろは',
+        precure_name => 'キュアフレンディ',
+        challenge    => [
+            'プリキュア・マイ・エボリューション!',
+            'スリー! ツー! ワン!',
+            'みんなの笑顔で彩る世界! キュアフレンディ!',
+            'あなたの声をきかせて',
+        ],
+        color        => 141,
+        image_url    => 'https://www.asahi.co.jp/precure/wonderful/img/common/chara.png',
+        image_crop   => { left => 465, width => 175 },
+    },
+    CureNyammy => {
+        series       => 'Wonderful',
+        human_name   => '猫屋敷ユキ',
+        precure_name => 'キュアニャミー',
+        challenge    => [
+            'プリキュア・マイ・エボリューション!',
+            '気高くかわいくきらめく世界! キュアニャミー!',
+            '仕方ない、構ってあげる',
+        ],
+        color        => 75,
+        image_url    => 'https://www.asahi.co.jp/precure/wonderful/img/common/chara.png',
+        image_crop   => { width => 240 },
+    },
+    CureLillian => {
+        series       => 'Wonderful',
+        human_name   => '猫屋敷まゆ',
+        precure_name => 'キュアリリアン',
+        challenge    => [
+            'プリキュア・マイ・エボリューション!',
+            '結んで紡いでつながる世界! キュアリリアン!',
+            'こわくない、こわくない',
+        ],
+        color        => 121,
+        image_url    => 'https://www.asahi.co.jp/precure/wonderful/img/common/chara.png',
+        image_crop   => { left => 630 },
     },
 );
 

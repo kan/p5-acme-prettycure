@@ -27,6 +27,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `kcal_punch` of CurePrecious is the punch of 和実ゆい, of 500 kcal or of as much as you give (#9)
 - HirogaruSky (ひろがるスカイ!プリキュア, 2023) is a TV series, with CureSky, CurePrism, CureWing, CureButterfly and CureMajesty (#9)
 - `hero_time` of CureSky is what ソラ・ハレワタール always says (#9)
+- Wonderful (わんだふるぷりきゅあ!, 2024) is a TV series, with CureWonderful, CureFriendy, CureNyammy and CureLillian (#9)
+- `cat_team` of CureNyammy is the name of the cats, for ユキ would not say "wan" (#9)
 
 ## [2.0.0] - 2026-11-29
 
