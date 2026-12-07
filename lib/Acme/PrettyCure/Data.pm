@@ -154,6 +154,19 @@ my %SERIES = (
             finale => [ 'ハピネス注入! 幸せチャージ!', 'ハピネスチャージプリキュア!' ],
         },
     },
+    GoPrincess => {
+        number    => 12,
+        title     => 'Go!プリンセスプリキュア',
+        on_air    => [ '2015-02-01', '2016-01-31' ],
+        episodes  => 50,
+        fairies   => [qw(パフ アロマ)],
+        members   => [qw(CureFlora CureMermaid CureTwinkle CureScarlet)],
+        transform => {
+            style  => 'chain',
+            call   => 'プリキュア! プリンセスエンゲージ!',
+            finale => [ '強く! 優しく! 美しく!', 'Go! プリンセスプリキュア!' ],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -652,6 +665,45 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_fortune_aft_hjgd.jpg',
         image_crop   => { left => 598 },
+    },
+    # GoPrincess: the images are of ABC TV (#30), each her transformed figure alone. No birthday: the
+    # official site gives the month and the day, not the year.
+    CureFlora => {
+        series       => 'GoPrincess',
+        human_name   => '春野はるか',
+        precure_name => 'キュアフローラ',
+        challenge    => ['咲きほこる花のプリンセス! キュアフローラ!'],
+        color        => 211,
+        age          => 13,
+        image_url    => 'https://www.asahi.co.jp/precure/princess/img/character/flora/img_default.png',
+    },
+    CureMermaid => {
+        series       => 'GoPrincess',
+        human_name   => '海藤みなみ',
+        precure_name => 'キュアマーメイド',
+        challenge    => ['澄みわたる海のプリンセス! キュアマーメイド!'],
+        color        => 45,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/princess/img/character/mermaid/img_default.png',
+    },
+    CureTwinkle => {
+        series       => 'GoPrincess',
+        human_name   => '天ノ川きらら',
+        precure_name => 'キュアトゥインクル',
+        challenge    => ['きらめく星のプリンセス! キュアトゥインクル!'],
+        color        => 214,
+        age          => 13,
+        image_url    => 'https://www.asahi.co.jp/precure/princess/img/character/twinkle/img_default.png',
+    },
+    CureScarlet => {
+        series       => 'GoPrincess',
+        human_name   => '紅城トワ',
+        precure_name => 'キュアスカーレット',
+        challenge    => ['深紅の炎のプリンセス! キュアスカーレット!'],
+        color        => 160,
+        age          => 13,
+        image_url =>
+            'https://www.asahi.co.jp/precure/princess/img/character/scarlet_ydem/img_default.png',
     },
 );
 

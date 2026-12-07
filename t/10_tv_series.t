@@ -11,8 +11,7 @@ is(
     \@all_series,
     [
         qw/
-            DokiDoki First Five FiveGoGo Fresh
-            HappinessCharge HeartCatch MaxHeart Smile
+            DokiDoki First Five FiveGoGo Fresh GoPrincess HappinessCharge HeartCatch MaxHeart Smile
             SplashStar Suite
             /
     ]

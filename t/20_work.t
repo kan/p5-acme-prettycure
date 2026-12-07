@@ -34,7 +34,10 @@ like(
 is(
     [ map { $_->name } Acme::PrettyCure->works ],
     [
-        qw(First MaxHeart SplashStar Five FiveGoGo Fresh HeartCatch Suite Smile DokiDoki HappinessCharge)
+        qw(
+            First MaxHeart SplashStar Five FiveGoGo Fresh HeartCatch Suite Smile DokiDoki
+            HappinessCharge GoPrincess
+        )
     ],
     'works in the order they were on air'
 );
