@@ -13,6 +13,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `full_name` of CureScarlet is the royal name of 紅城トワ, the princess of the Hope Kingdom (#9)
 - MahoGirls (魔法つかいプリキュア!, 2016) is a TV series: CureMiracle and CureMagical transform as a pair, with their fairy モフルン, and CureFelice on her own (#9)
 - `cure_up_rapapa` of CureMiracle casts the spell of the magic users, with a wish (#9)
+- ALaMode (キラキラ☆プリキュアアラモード, 2017) is a TV series, with CureWhip, CureCustard, CureGelato, CureMacaron, CureChocolat and CureParfait (#9)
+- `explain` of CureCustard is what 有栖川ひまり always says about sweets (#9)
 
 ## [2.0.0] - 2026-11-29
 
