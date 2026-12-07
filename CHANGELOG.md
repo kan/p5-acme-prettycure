@@ -17,6 +17,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `explain` of CureCustard is what 有栖川ひまり always says about sweets (#9)
 - Hugtto (HUGっと!プリキュア, 2018) is a TV series, with CureYell, CureAnge, CureEtoile, CureMacherie and CureAmour (#9)
 - `model_number` of CureAmour is the model of ルールー・アムール, an android (#9)
+- StarTwinkle (スター☆トゥインクルプリキュア, 2019) is a TV series, with CureStar, CureMilky, CureSoleil, CureSelene and CureCosmo (#9)
+- `id_number` of CureMilky is the ID number of 羽衣ララ on the planet Samaan (#9)
 
 ## [2.0.0] - 2026-11-29
 
