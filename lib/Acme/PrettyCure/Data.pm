@@ -247,6 +247,17 @@ my %SERIES = (
             finale => ['デリシャスパーティ♡プリキュア!'],
         },
     },
+    HirogaruSky => {
+        number    => 20,
+        title     => 'ひろがるスカイ!プリキュア',
+        on_air    => [ '2023-02-05', '2024-01-28' ],
+        episodes  => 50,
+        members   => [qw(CureSky CurePrism CureWing CureButterfly CureMajesty)],
+        transform => {
+            style  => 'chain',
+            finale => ['ひろがるスカイ!プリキュア!'],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -1169,6 +1180,75 @@ my %GIRLS = (
         ],
         color        => 178,
         image_url    => 'https://www.toei-anim.co.jp/tv/delicious-party_precure/assets/img/character/p_04_style1_pc.png',
+    },
+    # HirogaruSky: the image is of the top page of ABC TV (#30), of the four side by side, and
+    # image_crop cuts out each (her neighbors' hair comes in). That of キュアマジェスティ is of Toei
+    # Animation, of her from the side, the front and the back; image_crop cuts out the front (the hair
+    # of the others comes in). Of her call, Wikipedia gives ひろがるチェンジ only, not スカイミラージュ
+    # nor HOP, STEP and JUMP. Ages: only those of ツバサ (a boy) and あげは are given. No birthday: the
+    # month and the day only.
+    CureSky => {
+        series       => 'HirogaruSky',
+        human_name   => 'ソラ・ハレワタール',
+        precure_name => 'キュアスカイ',
+        challenge    => [
+            'スカイミラージュ! トーンコネクト! ひろがるチェンジ! スカイ!',
+            'きらめきHOP、さわやかSTEP、はればれJUMP',
+            '無限にひろがる青い空! キュアスカイ!',
+        ],
+        color        => 45,
+        image_url    => 'https://www.asahi.co.jp/precure/hirogarusky/img/common/chara_pc.png',
+        image_crop   => { left => 215, width => 270 },
+    },
+    CurePrism => {
+        series       => 'HirogaruSky',
+        human_name   => '虹ヶ丘ましろ',
+        precure_name => 'キュアプリズム',
+        challenge    => [
+            'スカイミラージュ! トーンコネクト! ひろがるチェンジ! プリズム!',
+            'きらめきHOP、さわやかSTEP、はればれJUMP',
+            'ふわりひろがる優しい光! キュアプリズム!',
+        ],
+        color        => 218,
+        image_url    => 'https://www.asahi.co.jp/precure/hirogarusky/img/common/chara_pc.png',
+        image_crop   => { left => 470, width => 300 },
+    },
+    CureWing => {
+        series       => 'HirogaruSky',
+        human_name   => '夕凪ツバサ',
+        precure_name => 'キュアウィング',
+        challenge    => [
+            'スカイミラージュ! トーンコネクト! ひろがるチェンジ! ウィング!',
+            'きらめきHOP、さわやかSTEP、はればれJUMP',
+            '天高くひろがる勇気! キュアウィング!',
+        ],
+        color        => 208,
+        age          => 12,
+        image_url    => 'https://www.asahi.co.jp/precure/hirogarusky/img/common/chara_pc.png',
+        image_crop   => { width => 225 },
+    },
+    CureButterfly => {
+        series       => 'HirogaruSky',
+        human_name   => '聖あげは',
+        precure_name => 'キュアバタフライ',
+        challenge    => [
+            'スカイミラージュ! トーンコネクト! ひろがるチェンジ! バタフライ!',
+            'きらめきHOP、さわやかSTEP、はればれJUMP',
+            'アゲてひろがるワンダホー! キュアバタフライ!',
+        ],
+        color        => 211,
+        age          => 18,
+        image_url    => 'https://www.asahi.co.jp/precure/hirogarusky/img/common/chara_pc.png',
+        image_crop   => { left => 760 },
+    },
+    CureMajesty => {
+        series       => 'HirogaruSky',
+        human_name   => 'エル',
+        precure_name => 'キュアマジェスティ',
+        challenge    => [ 'ひろがるチェンジ・マジェスティ!', '降り立つ気高き神秘! キュアマジェスティ!' ],
+        color        => 135,
+        image_url    => 'https://www.toei-anim.co.jp/tv/hirogaru-sky_precure/assets/img/character/p_05_style2-1_pc.png',
+        image_crop   => { left => 318, width => 392 },
     },
 );
 

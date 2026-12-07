@@ -25,6 +25,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `full_name` of CureLaMer is the full name of ローラ, the mermaid (#9)
 - Delicious (デリシャスパーティ♡プリキュア, 2022) is a TV series, with CurePrecious, CureSpicy, CureYumYum and CureFinale (#9)
 - `kcal_punch` of CurePrecious is the punch of 和実ゆい, of 500 kcal or of as much as you give (#9)
+- HirogaruSky (ひろがるスカイ!プリキュア, 2023) is a TV series, with CureSky, CurePrism, CureWing, CureButterfly and CureMajesty (#9)
+- `hero_time` of CureSky is what ソラ・ハレワタール always says (#9)
 
 ## [2.0.0] - 2026-11-29
 
