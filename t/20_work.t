@@ -33,7 +33,9 @@ like(
 
 is(
     [ map { $_->name } Acme::PrettyCure->works ],
-    [qw(First MaxHeart SplashStar Five FiveGoGo Fresh HeartCatch Suite Smile DokiDoki)],
+    [
+        qw(First MaxHeart SplashStar Five FiveGoGo Fresh HeartCatch Suite Smile DokiDoki HappinessCharge)
+    ],
     'works in the order they were on air'
 );
 
@@ -57,10 +59,20 @@ is(
     [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
     'a Time::Piece'
 );
+is(
+    now_on('2014-01-27'),
+    [qw(CureHeart CureDiamond CureRosetta CureSword CureAce)],
+    'the day after the last episode of DokiDoki, still DokiDoki'
+);
+is(
+    now_on('2014-02-02'),
+    [qw(CureLovely CurePrincess CureHoney CureFortune)],
+    'the first day of HappinessCharge'
+);
 is(now_on('2003-12-31'), [], 'before Pretty Cure, none');
 is(
     [ map { ref } Acme::PrettyCure->now ],
-    [ map { ref } Acme::PrettyCure->girls('DokiDoki') ],
+    [ map { ref } (Acme::PrettyCure->works)[-1]->girls ],
     'today: after the last series in the data, the last one'
 );
 

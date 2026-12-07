@@ -143,6 +143,17 @@ my %SERIES = (
             alone => 'message',
         },
     },
+    HappinessCharge => {
+        number    => 11,
+        title     => 'ハピネスチャージプリキュア!',
+        on_air    => [ '2014-02-02', '2015-01-25' ],
+        episodes  => 49,
+        members   => [qw(CureLovely CurePrincess CureHoney CureFortune)],
+        transform => {
+            style  => 'chain',
+            finale => [ 'ハピネス注入! 幸せチャージ!', 'ハピネスチャージプリキュア!' ],
+        },
+    },
 );
 
 # The teams of the movies, across the series. A name of a series stands for all its members.
@@ -595,6 +606,52 @@ my %GIRLS = (
         age          => 10,
         image_url    => 'https://www.toei-anim.co.jp/tv/dokidoki_precure/character/img/cure/image_cure05.png',
         image_crop   => { width => 357 },
+    },
+    # HappinessCharge: the images are of ABC TV (#30), whose card of each girl has her profile beside
+    # her; image_crop cuts out her transformed figure. No birthday: set after the series, at the 10th
+    # anniversary fan meeting, without a year.
+    CureLovely => {
+        fairy => 'リボン',
+        series       => 'HappinessCharge',
+        human_name   => '愛乃めぐみ',
+        precure_name => 'キュアラブリー',
+        challenge    => ['世界に広がるビッグな愛! キュアラブリー!'],
+        color        => 205,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_lovely.jpg',
+        image_crop   => { width => 238 },
+    },
+    CurePrincess => {
+        fairy => 'リボン',
+        series       => 'HappinessCharge',
+        human_name   => '白雪ひめ',
+        precure_name => 'キュアプリンセス',
+        challenge    => ['天空に舞う蒼き風! キュアプリンセス!'],
+        color        => 39,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_princess.jpg',
+        image_crop   => { left => 600 },
+    },
+    CureHoney => {
+        series       => 'HappinessCharge',
+        human_name   => '大森ゆうこ',
+        precure_name => 'キュアハニー',
+        challenge    => ['大地に実る命の光! キュアハニー!'],
+        color        => 220,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_honey_aft.jpg',
+        image_crop   => { width => 226 },
+    },
+    CureFortune => {
+        fairy => 'ぐらさん',
+        series       => 'HappinessCharge',
+        human_name   => '氷川いおな',
+        precure_name => 'キュアフォーチュン',
+        challenge    => ['夜空にきらめく希望の星! キュアフォーチュン!'],
+        color        => 135,
+        age          => 14,
+        image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_fortune_aft_hjgd.jpg',
+        image_crop   => { left => 598 },
     },
 );
 
