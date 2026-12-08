@@ -61,6 +61,15 @@ method fairies {
     return @fairies;
 }
 
+# Its movies (Acme::PrettyCure::Movie), in the order they were released: the movies of the series,
+# not those across the series it is in (but AllStarMemories, which is a movie of Hugtto as well).
+method movies {
+    require Acme::PrettyCure::Movie;
+    return map { Acme::PrettyCure::Movie->new(name => $_) }
+        grep { (Acme::PrettyCure::Data->movie($_)->{series} // '') eq $name }
+        Acme::PrettyCure::Data->movie_names;
+}
+
 # All the series, in the order they were on air.
 sub all ($class) {
     map { $class->new(name => $_) } Acme::PrettyCure::Data->series_names;
@@ -94,6 +103,7 @@ Acme::PrettyCure::Work - プリキュアの作品（テレビシリーズ）
   say $work->last_aired->ymd;     # 2011-01-30
   my @girls   = $work->girls;
   my @fairies = $work->fairies;   # シプレ, コフレ, ポプリ, コロン
+  my ($movie) = $work->movies;    # 映画 ハートキャッチプリキュア! 花の都でファッションショー…ですか!?
 
   my $then = Acme::PrettyCure::Work->on('2010-03-01');   # その日に放送中の作品
 
@@ -103,6 +113,6 @@ Acme::PrettyCure::Work - プリキュアの作品（テレビシリーズ）
 
 放送中の作品は、最終回の日と話数がまだ無いので、C<last_aired> と C<episodes> が undef を返し、C<is_on_air> は初回から後のどの日にも真を返す。
 
-C<is_on_air($day)> はその日に放送中か、C<fairies> はキャラクターのパートナーの妖精と、チームの妖精（L<Acme::PrettyCure::Fairy>）。C<< Acme::PrettyCure::Work->all >> はすべての作品、C<on($day)> はその日に放送中の作品（作品の間の日は、その前の作品）。
+C<is_on_air($day)> はその日に放送中か、C<fairies> はキャラクターのパートナーの妖精と、チームの妖精（L<Acme::PrettyCure::Fairy>）、C<movies> はその作品の映画（L<Acme::PrettyCure::Movie>。公開の順。オールスターズなどの作品をまたぐ映画は入らないが、HUGっと!にはオールスターズメモリーズが入る）。C<< Acme::PrettyCure::Work->all >> はすべての作品、C<on($day)> はその日に放送中の作品（作品の間の日は、その前の作品）。
 
 =cut

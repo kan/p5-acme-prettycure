@@ -18,11 +18,11 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | パス | 中身 |
 |---|---|
 | `lib/Acme/PrettyCure.pm` | 入口（`girls`、`now`、`work` など）と、日本語の POD（README の元） |
-| `lib/Acme/PrettyCure/Data.pm` | 作品、チーム、キャラクターのデータ。新しい作品はここに足す |
+| `lib/Acme/PrettyCure/Data.pm` | 作品、チーム、映画、キャラクターのデータ。新しい作品と映画はここに足す |
 | `lib/Acme/PrettyCure/Girl.pm` | キャラクターの基底クラス |
 | `lib/Acme/PrettyCure/Girl/*.pm` | キャラクターごとの 1 行のクラス（`author/generate-girls.pl` が作る）。個別のネタはここに書き足す |
 | `lib/Acme/PrettyCure/Team.pm` | 変身の流れ（futari / each / chain） |
-| `lib/Acme/PrettyCure/Work.pm`、`Fairy.pm` | 作品と妖精 |
+| `lib/Acme/PrettyCure/Work.pm`、`Movie.pm`、`Fairy.pm` | 作品、映画、妖精 |
 | `lib/Acme/PrettyCure/Image.pm`、`Image/*.pm` | 画像の取得とキャッシュ、端末への出力（Kitty / iTerm2 / Sixel / 半ブロック） |
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
 | `xt/` | author tests（Perl::Critic、POD、META.json） |

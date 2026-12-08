@@ -22,11 +22,31 @@ sub root ($name) {
     return $name;
 }
 
+# The names of each hash of Data.pm (SERIES, TEAMS, MOVIES, GIRLS), in the order they are written,
+# read from the source: as written, with a name written twice twice.
+sub names_in_source () {
+    open my $fh, '<:encoding(UTF-8)', 'lib/Acme/PrettyCure/Data.pm' or die $!;
+    my ($hash, %names);
+    while (<$fh>) {
+        $hash = $1    if /^my %(SERIES|TEAMS|MOVIES|GIRLS) = \(/;
+        $hash = undef if /^\);/;
+
+        # `Name => {`, or `Name =>` with the `{` on the next line, as perltidy wraps a long one.
+        push $names{$hash}->@*, $1 if $hash && /^    (\w+) =>(?: \{|\s*$)/;
+    }
+    return \%names;
+}
+
 subtest 'girls' => sub {
     for my $name (sort keys %girl) {
         my $g = $data->girl($name);
         ok(length $g->{$_}, "$name has $_") for qw(human_name precure_name);
-        ok(ref $g->{challenge} eq 'ARRAY' && $g->{challenge}->@*, "$name has a challenge");
+
+        ok(ref $g->{challenge} eq 'ARRAY', "$name has a challenge");
+
+        # Empty only for a girl whose words are not known, written so in the data.
+        ok(scalar $g->{challenge}->@*, "$name says something when she transforms")
+            unless $name =~ /\ACure(?:Supreme|Puka)\z/;
         if (my $isa = $g->{isa}) {
             ok($girl{$isa}, "$name is another form of $isa, who is a girl");
         }
@@ -117,12 +137,53 @@ subtest 'series' => sub {
     );
 };
 
-subtest 'teams of the movies' => sub {
+subtest 'teams' => sub {
     for my $name ($data->team_names) {
         ok(!$data->series($name), "$name is not also a series");
         for my $member ($data->team($name)->{members}->@*) {
             ok($girl{$member} || $data->series($member), "$name: $member is a girl or a series");
         }
+    }
+};
+
+subtest 'movies' => sub {
+    my @names = $data->movie_names;
+    ok(scalar @names > 30, 'the movies are there');
+    my %day;
+    for my $name (@names) {
+        my $m = $data->movie($name);
+        ok(!$data->series($name) && !$girl{$name}, "$name is not also a series or a girl");
+        ok(length $m->{title},                     "$name has a title");
+        like($m->{released}, qr/\A\d{4}-\d\d-\d\d\z/, "$name: released is YYYY-MM-DD");
+        ok(!$day{ $m->{released} }++,     "$name: no other movie was released on the day");
+        ok($m->{series} || $m->{members}, "$name is a movie of a series, or has members");
+        ok($data->series($m->{series}),   "$name: its series $m->{series} is a series")
+            if defined $m->{series};
+        ok(!($m->{guests} && $m->{members}), "$name: either guests or members");
+
+        # The members of a movie across the series are checked as a team, above.
+        for my $guest (($m->{guests} // [])->@*) {
+            ok($girl{$guest} || $data->series($guest), "$name: $guest is a girl or a series");
+        }
+        ok(scalar(my @m = $data->members($name)), "$name has girls");
+    }
+
+    # The movies are in the data in the order they were released, as in the table of the movies.
+    is(names_in_source()->{MOVIES},
+        \@names, 'the movies are written in the order they were released');
+};
+
+# AllStar has the girls of every series, and `allstar` transforms them: each girl, or another form
+# of her (CureBlackMH of MaxHeart for CureBlack of First), so that a new series is not forgotten.
+subtest 'AllStar has every series' => sub {
+    my %in_team = map { root($_) => 1 } $data->members('AllStar');
+    my %transformed =
+        map { root($_) => 1 }
+        map { ref $_ ? @$_ : $data->members($_) } $data->team('AllStar')->{allstar}->@*;
+    for my $series ($data->series_names) {
+        my @roots = map { root($_) } $data->members($series);
+        is([ grep { !$in_team{$_} } @roots ],     [], "AllStar has the girls of $series");
+        is([ grep { !$transformed{$_} } @roots ], [], "allstar transforms the girls of $series");
     }
 };
 
@@ -161,12 +222,10 @@ subtest 'more about the girls' => sub {
 # Perl keeps the last of two pairs with the same key, without a word: a girl or a series written twice
 # in Data.pm (by a copy and paste in a pull request) would be lost. The names are read from the source.
 subtest 'no name twice in Data.pm' => sub {
-    open my $fh, '<:encoding(UTF-8)', 'lib/Acme/PrettyCure/Data.pm' or die $!;
-    my ($hash, %count);
-    while (<$fh>) {
-        $hash = $1    if /^my %(SERIES|TEAMS|GIRLS) = \(/;
-        $hash = undef if /^\);/;
-        $count{"$hash $1"}++ if $hash && /^    (\w+) => \{/;
+    my $names = names_in_source();
+    my %count;
+    for my $hash (keys %$names) {
+        $count{"$hash $_"}++ for $names->{$hash}->@*;
     }
     ok(scalar(keys %count) > 50, 'the names are read');
     my @twice = grep { $count{$_} > 1 } sort keys %count;

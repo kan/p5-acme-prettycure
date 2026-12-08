@@ -60,10 +60,11 @@ method birthday {
 }
 
 # What she says when she transforms, a line each. In scalar context, the last line (as the subs that
-# returned a list of strings did).
+# returned a list of strings did). Nothing (an empty string in scalar context) for a girl whose words
+# are not known (CureSupreme, CurePuka).
 method challenge {
     my @lines = $data->{challenge}->@*;
-    return wantarray ? @lines : $lines[-1];
+    return wantarray ? @lines : $lines[-1] // '';
 }
 
 # Who she transforms with, and how.
@@ -245,7 +246,7 @@ C<auto> は、環境変数（C<ACME_PRETTYCURE_IMAGE_PROTOCOL>、C<TERM>、C<TER
 
 =head2 その他
 
-C<human_name>、C<precure_name>、C<challenge>（名乗り。リストで）、C<age>、C<birthday>（C<Time::Piece>）、C<blood_type>、C<color>（256 色の番号）、C<fairy_name>（彼女自身の妖精の姿の名前）、C<message>、C<image_url>。データに無ければ undef。
+C<human_name>、C<precure_name>、C<challenge>（名乗り。リストで。分からないキャラクター（キュアシュプリーム、キュアプーカ）は無し）、C<age>、C<birthday>（C<Time::Piece>）、C<blood_type>、C<color>（256 色の番号）、C<fairy_name>（彼女自身の妖精の姿の名前）、C<message>、C<image_url>。データに無ければ undef。
 
 =head1 SEE ALSO
 
