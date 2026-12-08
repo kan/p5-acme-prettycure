@@ -155,6 +155,10 @@ is(
     [ 'CureDream', [qw(CureAqua CureMint)], [qw(CureRouge CureLemonade)] ],
     'lines: who says each'
 );
+my $explosion = Acme::PrettyCure::SuperMove->new(name => 'FiveExplosion');
+($explosion->lines)[1]{by}[0] = 'CureDream';
+is((Acme::PrettyCure::SuperMove->new(name => 'FiveExplosion')->lines)[1]{by},
+    [qw(CureAqua CureMint)], 'lines: a copy; changing it changes no other move');
 
 # Two moves of the same name.
 my ($hibiki, $kanade) = Acme::PrettyCure->girls('Suite');

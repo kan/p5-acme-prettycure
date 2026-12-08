@@ -593,7 +593,7 @@ my @SUPER_MOVES = (
         ],
     },
     # Max Heart: the moves of the first series are not used (ja.wikipedia.org). The words of Marble
-    # Screw Max are those of Marble Screw, with "Max!".
+    # Screw Max are those of Marble Screw; who says "Max!" after them is not known.
     MarbleScrewMax => {
         title   => 'プリキュア・マーブル・スクリュー・マックス',
         series  => 'MaxHeart',
@@ -604,7 +604,6 @@ my @SUPER_MOVES = (
             [ CureWhiteMH => 'ホワイトサンダー!' ],
             [ CureWhiteMH => 'プリキュアの美しき魂が!' ],
             [ CureBlackMH => '邪悪な心を打ち砕く!' ],
-            [ together    => 'マックス!' ],
         ],
     },
     ExtremeLuminario => {
