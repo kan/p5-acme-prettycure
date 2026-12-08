@@ -255,9 +255,13 @@ subtest 'super moves' => sub {
             ok(
                 ref $line eq 'ARRAY'
                     && @$line == 2
-                    && ($member{ $line->[0] } || $line->[0] eq 'together')
+                    && (
+                    ref $line->[0] eq 'ARRAY'
+                    ? ($line->[0]->@* > 1 && !grep { !$member{$_} } $line->[0]->@*)
+                    : ($member{ $line->[0] } || $line->[0] eq 'together')
+                    )
                     && length $line->[1],
-                "$name: a line is said by a member, or together"
+                "$name: a line is said by a member, by some of them, or together"
             );
         }
     }
