@@ -13,6 +13,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - CureMofurun, CureSupreme and CurePuka, the girls only of the movies after CureEcho; CureSupreme and CurePuka say nothing when they transform, as what they say is not known (#45)
 - The finishing moves (Acme::PrettyCure::SuperMove), with their names and what the girls say when they do them: `super_moves`, `super_move` and a method by the name of each move (`marble_screw`) of a girl; the moves of First, プリキュア・マーブル・スクリュー and プリキュア・レインボー・ストーム, come first, and the other series follow (#52)
 - The finishing moves of the series from Max Heart to Suite: 40 moves, from プリキュア・マーブル・スクリュー・マックス to プリキュア・スイートセッション・アンサンブル・クレッシェンド; a line of a move may be said by some of the girls at once (#52)
+- The finishing moves of the series from Smile to Hugtto: 54 moves, from プリキュア・ハッピーシャワー to プリキュア・オール・フォー・ユー (#52)
 
 ## [2.1.0] - 2026-12-08
 
