@@ -121,8 +121,8 @@ my method take_form ($form) {
     return $girl;
 }
 
-# Her stronger form: the first of her other forms that is stronger (not of `kind` 'other', as
-# CureCandy is). Transformed, she (and her fairy) says what the data of the form has for it (`powerup`),
+# Her stronger form (`stronger_form`): the first of her other forms that is stronger (not of `kind`
+# 'other', as CureCandy is), or the next one from a stronger form (UltraHappy from PrincessHappy). Transformed, she (and her fairy) says what the data of the form has for it (`powerup`),
 # unless she is in that form already.
 #
 # A form of the team (`team_form`: SuperSilhouette, ...) is taken by the buddies too (#49): each buddy
@@ -151,11 +151,18 @@ method powerup (@buddies) {
     return wantarray ? @girls : $girls[0];
 }
 
-# Her first other form that is stronger, by its name, or undef.
+# The form she takes at `powerup`, by its name, or undef for none: of her stronger forms (not of `kind`
+# 'other'), in the order of `forms`, the one after the form she is in (UltraHappy after PrincessHappy),
+# or the first (from herself as first made, or from a form that is not stronger). In the last of them,
+# that one: she stays in it.
 method stronger_form {
     my (undef, @forms) = $self->forms;
-    my ($form) = grep { (Acme::PrettyCure::Data->girl($_)->{kind} // '') ne 'other' } @forms;
-    return $form;
+    my @stronger = grep { (Acme::PrettyCure::Data->girl($_)->{kind} // '') ne 'other' } @forms;
+    my $now      = data_name(ref $self);
+    for my ($i, $form) (builtin::indexed @stronger) {
+        return $stronger[ $i + 1 ] // $form if $form eq $now;
+    }
+    return $stronger[0];
 }
 
 method series_name     { $data->{series} }
@@ -284,7 +291,7 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
 
 別の姿（クラスの名前）。C<form> と C<powerup> は、その姿の彼女を返す。変身していれば変身したまま。変身していれば、C<powerup> ではその姿になるときの台詞を出す（キュアブライトの「未来を照らし!」など。妖精の台詞もデータに書ける）。
 
-C<powerup> がなるのは、強化形態のうち最初のもの（スマイルならプリンセスフォーム）。強化でない別の姿（キュアキャンディ、キュアアルカナ・シャドウ）には C<powerup> ではならず、C<form> でなる。強化形態が無ければ死ぬ。
+C<powerup> がなるのは、強化形態のうち最初のもの（スマイルならプリンセスフォーム）。強化形態からは、その次の強化形態になる（プリンセスフォームからウルトラプリキュア）。いちばん強い姿からは、その姿のまま（何も言わない）。強化でない別の姿（キュアキャンディ、キュアアルカナ・シャドウ）には C<powerup> ではならず、C<form> でなる。強化形態が無ければ死ぬ。
 
 チームそろってなる姿（キュアエンジェル、スーパーシルエット、プリンセスフォーム、ウルトラプリキュア、ブライトとウィンディ）は、仲間を渡すと、その姿を持つ仲間も一緒になる。変身していれば、リーダーが作品の掛け声を言う。リストの文脈では、彼女と仲間の新しい姿を、スカラーの文脈では彼女を返す。オブジェクトのクラスは変えられないので、仲間の元のオブジェクトはそのまま残る。
 

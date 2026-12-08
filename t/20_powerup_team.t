@@ -50,6 +50,15 @@ is(
     'the five in プリンセスフォーム'
 );
 is(quietly { $miyuki->powerup }->name, 'プリンセスハッピー', 'alone, she takes it alone');
+my @ultra = quietly { $princess[0]->powerup(@princess[ 1 .. 4 ]) };
+is(
+    [ map { $_->name } @ultra ],
+    [qw(ウルトラハッピー ウルトラサニー ウルトラピース ウルトラマーチ ウルトラビューティ)],
+    'from プリンセスフォーム, the five in ウルトラプリキュア'
+);
+my $still;
+is_output sub { $still = $ultra[0]->powerup }, '', 'the last stronger form: she says nothing';
+is($still->name, 'ウルトラハッピー', 'and stays in it');
 my $candy = $miyuki->form('CureCandy');
 is($candy->name,                      'キュアキャンディ',                  'CureCandy is a form of hers');
 is([ $candy->challenge ],             ['クルクルきらめく未来の光! キュアキャンディ!'], 'with what she says');
