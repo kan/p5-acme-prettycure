@@ -996,7 +996,6 @@ my @SUPER_MOVES = (
         members => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
         lines   => [
             [ CureHappy                                      => '開け、ロイヤルクロック!' ],
-            [ CureHappy                                      => '届け! 希望の光!' ],
             [ [qw(CureSunny CurePeace CureMarch CureBeauty)] => 'はばたけ! 光輝く未来へ!' ],
             [ together                                       => '輝け! ハッピースマイル!' ],
         ],
