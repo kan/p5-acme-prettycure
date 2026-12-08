@@ -35,7 +35,7 @@ my %SERIES = (
         on_air    => [ '2004-02-01', '2005-01-30' ],
         episodes  => 49,
         members   => [qw(CureBlack CureWhite)],
-        transform => { style => 'futari' },
+        transform => { style => 'futari', calls => { dual_aurora_wave => 'デュアル・オーロラ・ウェイブ!' } },
     },
     MaxHeart => {
         number    => 2,
@@ -1771,6 +1771,14 @@ sub girl ($class, $name) {
 }
 
 sub girl_names ($class) { sort keys %GIRLS }
+
+# The calls to transform with (`calls` of the series and of the girls), as pairs of the name of the
+# method and the words, sorted by the name: each name once.
+sub transform_calls ($class) {
+    my %calls = map { %$_ }
+        grep {defined} (map { $_->{transform}{calls} } values %SERIES), (map { $_->{calls} } values %GIRLS);
+    return map { $_ => $calls{$_} } sort keys %calls;
+}
 
 # The girls of a series, a team or a movie, in order. A name of a series in the members of a team
 # stands for all the girls of that series. A movie of a series without `members` has the girls of

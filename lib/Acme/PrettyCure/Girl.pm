@@ -127,6 +127,42 @@ method transform (@buddies) {
     return Acme::PrettyCure::Team->for_girl($self)->transform($self, @buddies);
 }
 
+# The calls she transforms with (#51): `calls` of hers, or else of `transform` of her series. A hash of
+# the names of the methods (dual_aurora_wave) to the words (デュアル・オーロラ・ウェイブ!).
+method transform_calls {
+    my $calls = $data->{calls}
+        // (Acme::PrettyCure::Data->series($data->{series} // '') // {})->{transform}{calls} // {};
+    return {%$calls};
+}
+
+# Transforms with the buddies, by the call of the words: what the methods of the calls do.
+method transform_by ($words, @buddies) {
+    my @hers = sort values $self->transform_calls->%*;
+    die $self->human_name . " has no call to transform with\n" unless @hers;
+    die $self->human_name . " transforms with " . (join ' / ', @hers) . ", not $words\n"
+        unless any { $_ eq $words } @hers;
+    return $self->transform(@buddies);
+}
+
+# The name of the method of the words in Japanese: the words without the marks that are not in a
+# name of Perl (・, !, the spaces): デュアルオーロラウェイブ.
+sub japanese_method_name ($words) { $words =~ s/\W+//gr }
+
+# A method for each call of the data, by its name (dual_aurora_wave) and by its words in Japanese
+# (デュアルオーロラウェイブ), on every girl: a girl of another series dies at it.
+for my ($name, $words) (Acme::PrettyCure::Data->transform_calls) {
+    for my $method ($name, japanese_method_name($words)) {
+
+        # Not over a method of this class (`transform`, say): t/20_transform_call.t checks the
+        # classes of the girls.
+        die "the call $name is a method already: $method\n" if Acme::PrettyCure::Girl->can($method);
+        no strict 'refs';
+        *{"Acme::PrettyCure::Girl::$method"} = sub ($self, @buddies) {
+            $self->transform_by($words, @buddies);
+        };
+    }
+}
+
 # Transforms her alone, without her team: what each girl says when she transforms. Called by
 # Acme::PrettyCure::Team.
 method transform_alone {
