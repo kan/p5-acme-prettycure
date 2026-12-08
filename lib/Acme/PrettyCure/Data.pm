@@ -560,11 +560,14 @@ my %MOVIES = (
 #   series     the series she transforms with (how: `transform` of the series)
 #   transform  'alone' for a girl who transforms on her own even in her series
 #   needs      the buddy she cannot transform without (that girl or another form of her), and what
-#              she says without her
+#              is said without her (by her fairy, as メップル says it, but as the message of `die`)
 #   call       what she says before her team transforms, in place of the call of the series
 #   fairy      her partner fairy, who she transforms with
 #   forms      the girls of her other forms (CureBright of CureBloom): `form` and `powerup`
-#   challenge  what she says when she transforms (a line each)
+#   challenge  what she says when she transforms (a line each). A line of her fairy is
+#              `{ fairy => ... }`, and one she says with her fairy `{ together => ... }`
+#   powerup    of another form: what she says, as `challenge`, when she takes this form as `powerup`
+#              transformed
 #   color      the color of what she says, of the 256 colors of the terminal
 #   birthday   as YYYY-MM-DD
 #   image_url  her image on the official site, of Toei Animation or of ABC TV (t/50_data.t)
@@ -672,6 +675,7 @@ my %GIRLS = (
     CureBright => {
         isa          => 'CureBloom',
         precure_name => 'キュアブライト',
+        powerup      => ['未来を照らし!'],
         challenge    => [
             "\e[38;5;227m天空に満ちる月、キュアブライト!\e[0m", "\e[38;5;195m大地に薫る風、キュアウィンディ!\e[0m",
             "\e[38;5;201mふたりはプリキュア!\e[0m",       "\e[38;5;195m聖なる泉を汚す者よ!\e[0m",
@@ -681,6 +685,7 @@ my %GIRLS = (
     CureWindy => {
         isa          => 'CureEgret',
         precure_name => 'キュアウィンディ',
+        powerup      => ['勇気を運べ!'],
         challenge    => [
             "\e[38;5;229m天空に満ちる月、キュアブライト!\e[0m", "\e[38;5;45m大地に薫る風、キュアウィンディ!\e[0m",
             "\e[38;5;201mふたりはプリキュア!\e[0m",       "\e[38;5;45m聖なる泉を汚す者よ!\e[0m",
@@ -1304,7 +1309,8 @@ my %GIRLS = (
         image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curecosmo/pict_precure.png',
         image_crop   => { left => 270, width => 562 },
     },
-    # Healingood: the images are of ABC TV (#30). Each transforms with her partner, who says the end of
+    # Healingood: the images are of ABC TV (#30). Each transforms with her partner, who says スタート! and
+    # エレメントレベル上昇 with the end of her words (ラビ, ペエ, ニャ: ja.wikipedia.org), and the end of
     # her name. No age: the official site says 中学2年生 of the three, and of アスミ that she looks 20
     # years old, born just now. No birthday: the official site gives the month and the day.
     CureGrace => {
@@ -1312,7 +1318,13 @@ my %GIRLS = (
         series       => 'Healingood',
         human_name   => '花寺のどか',
         precure_name => 'キュアグレース',
-        challenge    => [ 'プリキュア・オペレーション!', '重なる二つの花! キュアグレース! ラビ!' ],
+        challenge    => [
+            { fairy => 'スタート!' },
+            'プリキュア・オペレーション!',
+            { fairy    => 'エレメントレベル上昇ラビ!' },
+            { together => 'キュアタッチ!' },
+            '重なる二つの花! キュアグレース! ラビ!',
+        ],
         color        => 218,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curegrace/pict_precure.png',
     },
@@ -1321,7 +1333,13 @@ my %GIRLS = (
         series       => 'Healingood',
         human_name   => '沢泉ちゆ',
         precure_name => 'キュアフォンテーヌ',
-        challenge    => [ 'プリキュア・オペレーション!', '交わる二つの流れ! キュアフォンテーヌ! ペエ!' ],
+        challenge    => [
+            { fairy => 'スタート!' },
+            'プリキュア・オペレーション!',
+            { fairy    => 'エレメントレベル上昇ペエ!' },
+            { together => 'キュアタッチ!' },
+            '交わる二つの流れ! キュアフォンテーヌ! ペエ!',
+        ],
         color        => 45,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curefontaine/pict_precure.png',
     },
@@ -1330,7 +1348,13 @@ my %GIRLS = (
         series       => 'Healingood',
         human_name   => '平光ひなた',
         precure_name => 'キュアスパークル',
-        challenge    => [ 'プリキュア・オペレーション!', '溶け合う二つの光! キュアスパークル! ニャ!' ],
+        challenge    => [
+            { fairy => 'スタート!' },
+            'プリキュア・オペレーション!',
+            { fairy    => 'エレメントレベル上昇ニャ!' },
+            { together => 'キュアタッチ!' },
+            '溶け合う二つの光! キュアスパークル! ニャ!',
+        ],
         color        => 220,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curesparkle/pict_precure.png',
     },
@@ -1394,7 +1418,8 @@ my %GIRLS = (
     # Delicious: the images are of the top page of ABC TV (#30), of キュアプレシャス on the left and of
     # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. That of キュアフィナーレ
     # is of Toei Animation, of her alone. No age: the official site gives the grades. No birthday: the
-    # month and the day only.
+    # month and the day only. The partners of the three answer each of her words (in parentheses in
+    # ja.wikipedia.org: にぎにぎ!(コメコメ!)); キュアフィナーレ has no partner.
     CurePrecious => {
         fairy        => 'コメコメ',
         series       => 'Delicious',
@@ -1402,6 +1427,12 @@ my %GIRLS = (
         precure_name => 'キュアプレシャス',
         challenge    => [
             'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'にぎにぎ!',
+            { fairy => 'コメコメ!' },
+            'ハートを!',
+            { fairy => 'コメコメ!' },
+            'シェアリンエナジー!',
+            { fairy => 'コメー!' },
             'あつあつごはんで、みなぎるパワー! キュアプレシャス!',
             'おいしい笑顔で満たしてあげる!',
         ],
@@ -1416,6 +1447,12 @@ my %GIRLS = (
         precure_name => 'キュアスパイシー',
         challenge    => [
             'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'オープン!',
+            { fairy => 'パムパム!' },
+            'サンド!',
+            { fairy => 'パムパム!' },
+            'シェアリンエナジー!',
+            { fairy => 'テイスティー!' },
             'ふわふわサンドde心にスパイス! キュアスパイシー!',
             '分け合うおいしさ、焼きつけるわ!',
         ],
@@ -1430,6 +1467,12 @@ my %GIRLS = (
         precure_name => 'キュアヤムヤム',
         challenge    => [
             'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'くるくる!',
+            { fairy => 'メンメン!' },
+            'ミラクル!',
+            { fairy => 'メンメン!' },
+            'シェアリンエナジー!',
+            { fairy => 'ワンターン!' },
             'きらめくヌードル・エモーション! キュアヤムヤム!',
             'おいしいの独り占め、ゆるさないよ!',
         ],

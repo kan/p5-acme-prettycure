@@ -23,9 +23,16 @@ isa_ok(
 is(ref $bright->form('CureBloom'), 'Acme::PrettyCure::Girl::CureBloom',
     'Bloom herself, not Bright');
 
+is_output sub { $saki->powerup }, '', 'not transformed, she says nothing at powerup';
 $saki->transform($mai);
 ok($saki->form('CureBright')->is_precure, 'a transformed girl stays transformed in her other form');
-is($saki->powerup->name, 'キュアブライト', 'powerup is her first other form');
+
+# Transformed, she says the words of the form (#48).
+my $powerup;
+is_output sub { $powerup = $saki->powerup }, "未来を照らし!\n", 'what Bright says at powerup';
+is($powerup->name, 'キュアブライト', 'powerup is her first other form');
+is_output sub { $powerup->powerup }, '',         'in that form already, she says nothing';
+is_output sub { $mai->powerup },     "勇気を運べ!\n", 'what Windy says';
 
 like(dies { $saki->form('CureWindy') }, qr/\ACureWindy is not a form of 日向咲/, 'not her form');
 my ($happy) = Acme::PrettyCure->girls('Smile');
