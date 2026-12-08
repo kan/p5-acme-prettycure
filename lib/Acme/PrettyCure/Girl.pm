@@ -247,7 +247,8 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   use utf8;
   my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
   $nagisa->dual_aurora_wave($honoka);           # デュアル・オーロラ・ウェイブ!
-  $nagisa->デュアルオーロラウェイブ($honoka);   # 同じ
+  # または（変身済みの子がもう一度変身すると死ぬので、どちらか一方）
+  # $nagisa->デュアルオーロラウェイブ($honoka);
 
   my ($nozomi) = Acme::PrettyCure->girls('Five');
   $nozomi->dual_aurora_wave;   # 死ぬ: 夢原のぞみ transforms with プリキュア・メタモルフォーゼ!, ...
