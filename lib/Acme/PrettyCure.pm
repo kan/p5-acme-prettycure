@@ -6,6 +6,7 @@ our $VERSION = '2.1.0';
 
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Work;
+use Acme::PrettyCure::Movie;
 
 # The girls of a team: a series (First, Smile, ...) or a team of the movies (AllStar, ...).
 sub girls ($class, $team = undef) {
@@ -32,6 +33,10 @@ sub now ($class, :$on = undef) {
 # A TV series (Acme::PrettyCure::Work) by its name, and all of them in the order they were on air.
 sub work  ($class, $name) { Acme::PrettyCure::Work->new(name => $name) }
 sub works ($class)        { Acme::PrettyCure::Work->all }
+
+# A movie (Acme::PrettyCure::Movie) by its name, and all of them in the order they were released.
+sub movie  ($class, $name) { Acme::PrettyCure::Movie->new(name => $name) }
+sub movies ($class)        { Acme::PrettyCure::Movie->all }
 
 # Every girl of AllStar transforms, team by team.
 sub allstar ($class) {
@@ -83,6 +88,11 @@ Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
   my $work = Acme::PrettyCure->work('HeartCatch');
   say $work->title;                   # ハートキャッチプリキュア!
   say $tsubomi->fairy->name;          # シプレ
+
+  # 映画
+  my $movie = Acme::PrettyCure->movie('AllStarF');
+  say $movie->title;                  # 映画 プリキュアオールスターズF
+  my @f = Acme::PrettyCure->girls('AllStarF');    # 80 人
 
   # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
   $tsubomi->image;
@@ -173,7 +183,7 @@ C<is_precure> の真偽値、クラスの読み込み（UNIVERSAL::require の�
 
   my @girls = Acme::PrettyCure->girls('AllStar');
 
-チーム（作品、またはオールスターズ映画のチーム）のメンバーを、L<Acme::PrettyCure::Girl> のオブジェクトで返す。チームを省くと C<First>（ふたりはプリキュア）。チームの名前は C<all_series> で分かる。
+チーム（作品、テレビシリーズの全員の C<AllStar>、またはオールスターズなどの作品をまたぐ映画）のメンバーを、L<Acme::PrettyCure::Girl> のオブジェクトで返す。チームを省くと C<First>（ふたりはプリキュア）。チームの名前は C<all_series> で分かる。作品の映画の名前（C<HappinessChargeMovie> など。C<movies> で分かる）も渡せる。
 
 =head2 members
 
@@ -189,7 +199,7 @@ C<girls> と同じ。
 
   my @names = Acme::PrettyCure->all_series;
 
-テレビシリーズと、オールスターズ映画のチームの名前を返す。
+テレビシリーズと、チーム（C<AllStar> と、作品をまたぐ映画）の名前を返す。
 
 =head2 now
 
@@ -213,11 +223,26 @@ C<girls> と同じ。
 
 すべての作品を、放送の順に返す。
 
+=head2 movie
+
+  my $movie = Acme::PrettyCure->movie('HappinessChargeMovie');
+  say $movie->title;              # 映画 ハピネスチャージプリキュア! 人形の国のバレリーナ
+  say $movie->released->ymd;      # 2014-10-11
+  my @girls = $movie->girls;
+
+映画を L<Acme::PrettyCure::Movie> のオブジェクトで返す。作品の映画と、オールスターズなどの作品をまたぐ映画がある。作品の映画は C<< $work->movies >> でも分かる。
+
+=head2 movies
+
+  my @movies = Acme::PrettyCure->movies;
+
+すべての映画を、公開の順に返す。
+
 =head2 allstar
 
   Acme::PrettyCure->allstar;
 
-オールスターズの全員が、作品ごとに変身する。
+テレビシリーズの全員（C<AllStar>）が、作品ごとに変身する。映画だけのプリキュア（キュアエコーなど）は入らない。
 
 =head1 キャラクター
 

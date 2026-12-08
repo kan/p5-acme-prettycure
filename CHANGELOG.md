@@ -7,6 +7,11 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- `AllStar` has all the girls of the TV series up to StarDetective (91 girls, from 33), and `allstar` transforms them after the girls it transformed before (#45)
+- `movie` and `movies` give the movies (Acme::PrettyCure::Movie), with their titles and the days they were released: the 21 movies of the series and the 14 movies across the series; `movies` of a series (Acme::PrettyCure::Work) gives its movies (#45)
+- The teams of the movies across the series from 2014 on: AllStarNewStage3, AllStarSpringCarnival, AllStarMiracleMagic, DreamStars, SuperStars, AllStarMemories, MiracleUniverse, MiracleLeap and AllStarF (#45)
+- CureMofurun, CureSupreme and CurePuka, the girls only of the movies after CureEcho; CureSupreme and CurePuka say nothing when they transform, as what they say is not known (#45)
+
 ## [2.1.0] - 2026-12-08
 
 - HappinessCharge (ハピネスチャージプリキュア!, 2014) is a TV series, with CureLovely, CurePrincess, CureHoney and CureFortune; `now` gives its girls after the last day of DokiDoki (#9)

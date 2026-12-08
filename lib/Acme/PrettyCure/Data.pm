@@ -2,8 +2,9 @@ package Acme::PrettyCure::Data;
 use v5.44;
 use utf8;
 
-# All the data of Acme::PrettyCure: the TV series, the teams of the movies, and the girls. Acme::PrettyCure,
-# Acme::PrettyCure::Girl and Acme::PrettyCure::Team read it; this file has no code of its own besides
+# All the data of Acme::PrettyCure: the TV series, the teams, the movies, and the girls.
+# Acme::PrettyCure, Acme::PrettyCure::Girl, Acme::PrettyCure::Team and Acme::PrettyCure::Movie read
+# it; this file has no code of its own besides
 # the functions at the end, so that adding a series is adding to the data here (and a test).
 #
 # The strings of the transform calls and the finales take two placeholders:
@@ -295,29 +296,261 @@ my %SERIES = (
     },
 );
 
-# The teams of the movies, across the series. A name of a series stands for all its members.
+# The teams across the series, besides those of the movies (%MOVIES). A name of a series stands for
+# all its members.
 my %TEAMS = (
+
+    # All the girls of the TV series. The girls only of the movies (CureEcho, ...) are not.
     AllStar => {
-        members => [qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki)],
+        members => [
+            qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki),
+            qw(HappinessCharge GoPrincess MahoGirls ALaMode Hugtto StarTwinkle Healingood),
+            qw(Tropical Delicious HirogaruSky Wonderful YouAndIdol StarDetective),
+        ],
 
         # How Acme::PrettyCure->allstar transforms them: each group is a leader and her buddies.
+        # The groups of 1.0.0 come first, as they were (t/40_golden.t).
+        # A pair (futari) transforms only the two of them: the other girls of its series transform
+        # on their own after it (ShinyLuminous, CureFelice).
         allstar => [
-            'First',       ['ShinyLuminous'], 'SplashStar', 'Five',
-            ['MilkyRose'], 'Fresh',           'HeartCatch', 'Suite',
-            'Smile',       'DokiDoki',
+            'First',       ['ShinyLuminous'], 'SplashStar',      'Five',
+            ['MilkyRose'], 'Fresh',           'HeartCatch',      'Suite',
+            'Smile',       'DokiDoki',        'HappinessCharge', 'GoPrincess',
+            'MahoGirls',   ['CureFelice'],    'ALaMode',         'Hugtto',
+            'StarTwinkle', 'Healingood',      'Tropical',        'Delicious',
+            'HirogaruSky', 'Wonderful',       'YouAndIdol',      'StarDetective',
         ],
     },
-    AllStarDX1 => { members => [qw(MaxHeart SplashStar FiveGoGo CurePeach CureBerry CurePine)] },
-    AllStarDX2 => { members => [qw(MaxHeart SplashStar FiveGoGo Fresh CureBlossom CureMarine)] },
-    AllStarDX3 =>
-        { members => [qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch CureMelody CureRhythm)] },
-    AllStarNewStage =>
-        { members => [qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile CureEcho)] },
+);
+
+# The movies, in the order they were released (Acme::PrettyCure::Movie): the movies of the series
+# and the movies across the series. The titles and the days are of the table of the movies in
+# ja.wikipedia.org/wiki/プリキュアシリーズ, as of 2026-12-08; the short movies shown with them are not
+# here.
+#
+#   title     its title
+#   released  the day it was released (YYYY-MM-DD)
+#   series    the series it is the movie of. Its girls are the girls of the series, and `guests`,
+#             unless it has `members`
+#   guests    the other girls in a movie of a series: of other series (a name of a series stands for
+#             all its members; from the notes of the table and the characters of the page of the
+#             movie), or only of the movie (CureMofurun)
+#   members   the girls who are Pretty Cure in a movie across the series (from the characters of the
+#             page of each movie in ja.wikipedia.org): a team, as Acme::PrettyCure->girls takes it.
+#             A name of a series stands for all its members
+my %MOVIES = (
+    MaxHeartMovie => {
+        title    => '映画 ふたりはプリキュア Max Heart',
+        released => '2005-04-16',
+        series   => 'MaxHeart',
+    },
+    MaxHeartMovie2 => {
+        title    => '映画 ふたりはプリキュア Max Heart 2 雪空のともだち',
+        released => '2005-12-10',
+        series   => 'MaxHeart',
+    },
+    SplashStarMovie => {
+        title    => '映画 ふたりはプリキュア Splash Star チクタク危機一髪!',
+        released => '2006-12-09',
+        series   => 'SplashStar',
+    },
+    FiveMovie => {
+        title    => '映画 Yes!プリキュア5 鏡の国のミラクル大冒険!',
+        released => '2007-11-10',
+        series   => 'Five',
+    },
+    FiveGoGoMovie => {
+        title    => '映画 Yes!プリキュア5GoGo! お菓子の国のハッピーバースディ♪',
+        released => '2008-11-08',
+        series   => 'FiveGoGo',
+    },
+    AllStarDX1 => {
+        title    => '映画 プリキュアオールスターズDX みんなともだちっ☆奇跡の全員大集合!',
+        released => '2009-03-20',
+        members  => [qw(MaxHeart SplashStar FiveGoGo CurePeach CureBerry CurePine)],
+    },
+    FreshMovie => {
+        title    => '映画 フレッシュプリキュア! おもちゃの国は秘密がいっぱい!?',
+        released => '2009-10-31',
+        series   => 'Fresh',
+    },
+    AllStarDX2 => {
+        title    => '映画 プリキュアオールスターズDX2 希望の光☆レインボージュエルを守れ!',
+        released => '2010-03-20',
+        members  => [qw(MaxHeart SplashStar FiveGoGo Fresh CureBlossom CureMarine)],
+    },
+    HeartCatchMovie => {
+        title    => '映画 ハートキャッチプリキュア! 花の都でファッションショー…ですか!?',
+        released => '2010-10-30',
+        series   => 'HeartCatch',
+    },
+    AllStarDX3 => {
+        title    => '映画 プリキュアオールスターズDX3 未来にとどけ! 世界をつなぐ☆虹色の花',
+        released => '2011-03-19',
+        members  => [qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch CureMelody CureRhythm)],
+    },
+    SuiteMovie => {
+        title    => '映画 スイートプリキュア♪ とりもどせ! 心がつなぐ奇跡のメロディ♪',
+        released => '2011-10-29',
+        series   => 'Suite',
+    },
+    AllStarNewStage => {
+        title    => '映画 プリキュアオールスターズNewStage みらいのともだち',
+        released => '2012-03-17',
+        members  => [qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile CureEcho)],
+    },
+    SmileMovie => {
+        title    => '映画 スマイルプリキュア! 絵本の中はみんなチグハグ!',
+        released => '2012-10-27',
+        series   => 'Smile',
+    },
     AllStarNewStage2 => {
-        members => [
+        title    => '映画 プリキュアオールスターズNewStage2 こころのともだち',
+        released => '2013-03-16',
+        members  => [
             qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile),
             qw(CureHeart CureDiamond CureRosetta CureSword),
         ],
+    },
+    DokiDokiMovie => {
+        title    => '映画 ドキドキ!プリキュア マナ結婚!!? 未来につなぐ希望のドレス',
+        released => '2013-10-26',
+        series   => 'DokiDoki',
+    },
+
+    # CureEcho comes, though the 36 girls of the count of Toei are without her.
+    AllStarNewStage3 => {
+        title    => '映画 プリキュアオールスターズNewStage3 永遠のともだち',
+        released => '2014-03-15',
+        members  => [
+            qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki),
+            qw(CureLovely CurePrincess CureHoney CureEcho),
+        ],
+    },
+    HappinessChargeMovie => {
+        title    => '映画 ハピネスチャージプリキュア! 人形の国のバレリーナ',
+        released => '2014-10-11',
+        series   => 'HappinessCharge',
+    },
+    AllStarSpringCarnival => {
+        title    => '映画 プリキュアオールスターズ 春のカーニバル♪',
+        released => '2015-03-14',
+        members  => [
+            qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki),
+            qw(HappinessCharge CureFlora CureMermaid CureTwinkle),
+        ],
+    },
+    GoPrincessMovie => {
+        title    => '映画 Go!プリンセスプリキュア Go!Go!!豪華3本立て!!!',
+        released => '2015-10-31',
+        series   => 'GoPrincess',
+    },
+    AllStarMiracleMagic => {
+        title    => '映画 プリキュアオールスターズ みんなで歌う♪奇跡の魔法!',
+        released => '2016-03-19',
+        members  => [
+            qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki),
+            qw(HappinessCharge GoPrincess CureMiracle CureMagical CureEcho),
+        ],
+    },
+    MahoGirlsMovie => {
+        title    => '映画 魔法つかいプリキュア! 奇跡の変身!キュアモフルン!',
+        released => '2016-10-29',
+        series   => 'MahoGirls',
+        guests   => ['CureMofurun'],
+    },
+    DreamStars => {
+        title    => '映画 プリキュアドリームスターズ!',
+        released => '2017-03-18',
+        members  => [
+            qw(GoPrincess MahoGirls),
+            qw(CureWhip CureCustard CureGelato CureMacaron CureChocolat),
+        ],
+    },
+    ALaModeMovie => {
+        title    => '映画 キラキラ☆プリキュアアラモード パリッと!想い出のミルフィーユ!',
+        released => '2017-10-28',
+        series   => 'ALaMode',
+        guests   => ['MahoGirls'],
+    },
+    SuperStars => {
+        title    => '映画 プリキュアスーパースターズ!',
+        released => '2018-03-17',
+        members  => [qw(MahoGirls ALaMode CureYell CureAnge CureEtoile)],
+    },
+
+    # A movie of Hugtto as well (Work->movies).
+    AllStarMemories => {
+        title    => '映画 HUGっと!プリキュア♡ふたりはプリキュア オールスターズメモリーズ',
+        released => '2018-10-27',
+        series   => 'Hugtto',
+        members  => [
+            qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki),
+            qw(HappinessCharge GoPrincess MahoGirls ALaMode Hugtto),
+        ],
+    },
+
+    # The girls of the series before them cheer with the miracle lights, but do not come.
+    MiracleUniverse => {
+        title    => '映画 プリキュアミラクルユニバース',
+        released => '2019-03-16',
+        members  => [qw(CureStar CureMilky CureSoleil CureSelene Hugtto ALaMode)],
+    },
+    StarTwinkleMovie => {
+        title    => '映画 スター☆トゥインクルプリキュア 星のうたに想いをこめて',
+        released => '2019-10-19',
+        series   => 'StarTwinkle',
+    },
+    MiracleLeap => {
+        title    => '映画 プリキュアミラクルリープ みんなとの不思議な1日',
+        released => '2020-10-31',
+        members  => [qw(CureGrace CureFontaine CureSparkle StarTwinkle Hugtto)],
+    },
+    HealingoodMovie => {
+        title    => '映画 ヒーリングっど♥プリキュア ゆめのまちでキュン!っとGoGo!大変身!!',
+        released => '2021-03-20',
+        series   => 'Healingood',
+        guests   => ['FiveGoGo'],
+    },
+    TropicalMovie => {
+        title    => '映画 トロピカル〜ジュ!プリキュア 雪のプリンセスと奇跡の指輪!',
+        released => '2021-10-23',
+        series   => 'Tropical',
+        guests   => ['HeartCatch'],
+    },
+    DeliciousMovie => {
+        title    => '映画 デリシャスパーティ♡プリキュア 夢みる♡お子さまランチ!',
+        released => '2022-09-23',
+        series   => 'Delicious',
+    },
+
+    # The 78 girls of the TV series, CureSupreme and CurePuka. CureEcho and others only cheer.
+    AllStarF => {
+        title    => '映画 プリキュアオールスターズF',
+        released => '2023-09-15',
+        members  => [
+            qw(MaxHeart SplashStar FiveGoGo Fresh HeartCatch Suite Smile DokiDoki),
+            qw(HappinessCharge GoPrincess MahoGirls ALaMode Hugtto StarTwinkle Healingood),
+            qw(Tropical Delicious HirogaruSky CureSupreme CurePuka),
+        ],
+    },
+    WonderfulMovie => {
+        title    => 'わんだふるぷりきゅあ!ざ・むーびー! ドキドキ♡ゲームの世界で大冒険!',
+        released => '2024-09-13',
+        series   => 'Wonderful',
+        guests   => [qw(HirogaruSky MahoGirls)],
+    },
+    YouAndIdolMovie => {
+        title    => '映画 キミとアイドルプリキュア♪ お待たせ!キミに届けるキラッキライブ!',
+        released => '2025-09-12',
+        series   => 'YouAndIdol',
+        guests   => [qw(Wonderful HirogaruSky)],
+    },
+    StarDetectiveMovie => {
+        title    => '映画 名探偵プリキュア! 不思議な庭と2人の秘密',
+        released => '2026-09-18',
+        series   => 'StarDetective',
+        guests   => [qw(YouAndIdol Wonderful)],
     },
 );
 
@@ -1478,6 +1711,31 @@ my %GIRLS = (
         age          => 16,
         birthday     => '1983-11-01',
     },
+
+    # The girls only of the movies, after CureEcho (%MOVIES): of no series, each on her own.
+    # CureMofurun is モフルン, the fairy of CureMiracle and CureMagical, who became a girl and then
+    # Pretty Cure by the wish stone, in MahoGirlsMovie.
+    CureMofurun => {
+        transform    => 'alone',
+        human_name   => 'モフルン',
+        precure_name => 'キュアモフルン',
+        challenge    => ['モフモフモフルン!キュアモフルン!'],
+    },
+
+    # Of AllStarF. What they say when they transform is not known (ja.wikipedia.org has none), so
+    # they say nothing: an empty challenge, the only ones.
+    CureSupreme => {
+        transform    => 'alone',
+        human_name   => 'プリム',
+        precure_name => 'キュアシュプリーム',
+        challenge    => [],
+    },
+    CurePuka => {
+        transform    => 'alone',
+        human_name   => 'プーカ',
+        precure_name => 'キュアプーカ',
+        challenge    => [],
+    },
 );
 
 # The data of a series by its name, or undef.
@@ -1488,10 +1746,21 @@ sub series_names ($class) {
     sort { $SERIES{$a}{number} <=> $SERIES{$b}{number} } keys %SERIES;
 }
 
-# The data of a team of a movie by its name, or undef.
-sub team ($class, $name) { $TEAMS{$name} }
+# The data of a team by its name, or undef: AllStar, or a movie across the series (with `members`).
+sub team ($class, $name) {
+    my $movie = $MOVIES{$name};
+    return $TEAMS{$name} // ($movie && $movie->{members} ? $movie : undef);
+}
 
-sub team_names ($class) { sort keys %TEAMS }
+sub team_names ($class) { sort keys %TEAMS, grep { $class->team($_) } keys %MOVIES }
+
+# The data of a movie by its name, or undef.
+sub movie ($class, $name) { $MOVIES{$name} }
+
+# The names of the movies, in the order they were released.
+sub movie_names ($class) {
+    sort { $MOVIES{$a}{released} cmp $MOVIES{$b}{released} } keys %MOVIES;
+}
 
 # The data of a girl by her name (Acme::PrettyCure::Girl::<name>), with what she has from the girl she
 # is another form of (`isa`), or undef.
@@ -1503,11 +1772,16 @@ sub girl ($class, $name) {
 
 sub girl_names ($class) { sort keys %GIRLS }
 
-# The girls of a series or a team, in order. A name of a series in the members of a team stands for
-# all the girls of that series.
+# The girls of a series, a team or a movie, in order. A name of a series in the members of a team
+# stands for all the girls of that series. A movie of a series without `members` has the girls of
+# the series, then its `guests`.
 sub members ($class, $name) {
-    my $data = $SERIES{$name} // $TEAMS{$name} // return;
-    return map { $SERIES{$_} ? $SERIES{$_}{members}->@* : $_ } $data->{members}->@*;
+    my $data  = $SERIES{$name} // $TEAMS{$name} // $MOVIES{$name} // return;
+    my @names =
+        $data->{members}
+        ? $data->{members}->@*
+        : ($data->{series}, ($data->{guests} // [])->@*);
+    return map { $SERIES{$_} ? $SERIES{$_}{members}->@* : $_ } @names;
 }
 
 1;
@@ -1522,12 +1796,12 @@ Acme::PrettyCure::Data - プリキュアの作品、チーム、キャラクタ�
 
 =head1 DESCRIPTION
 
-作品（C<%SERIES>）、オールスターズ映画のチーム（C<%TEAMS>）、キャラクター（C<%GIRLS>）を、依存の無い Perl のデータとして持つ。項目の意味は、このファイルのコメントにある。
+作品（C<%SERIES>）、作品をまたぐチーム（C<%TEAMS>。C<AllStar>）、映画（C<%MOVIES>。作品の映画と、オールスターズなどの作品をまたぐ映画）、キャラクター（C<%GIRLS>）を、依存の無い Perl のデータとして持つ。項目の意味は、このファイルのコメントにある。
 
 新しい作品を足すときは、ここに作品とキャラクターを足し、C<perl -Ilib author/generate-girls.pl> でキャラクターごとのクラスのファイルを作り、テストを足す。C<t/50_data.t> が整合性（必須の項目、参照先があるか、放送期間が重ならないか、名前の重複など）を確かめる。手順は C<AGENTS.md>。
 
 =head1 FUNCTIONS
 
-C<series($name)>、C<series_names>（放送の順）、C<team($name)>、C<team_names>、C<girl($name)>（別の姿は元の子のデータと合わせて）、C<girl_names>、C<members($name)>（作品またはチームのキャラクターの名前）。
+C<series($name)>、C<series_names>（放送の順）、C<team($name)>、C<team_names>（C<AllStar> と、作品をまたぐ映画）、C<movie($name)>、C<movie_names>（公開の順）、C<girl($name)>（別の姿は元の子のデータと合わせて）、C<girl_names>、C<members($name)>（作品、チーム、映画のキャラクターの名前）。
 
 =cut
