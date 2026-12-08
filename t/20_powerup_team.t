@@ -56,6 +56,14 @@ is(
     [qw(ウルトラハッピー ウルトラサニー ウルトラピース ウルトラマーチ ウルトラビューティ)],
     'from プリンセスフォーム, the five in ウルトラプリキュア'
 );
+my ($m2, @smile2) = Acme::PrettyCure->girls('Smile');
+quietly { $m2->transform(@smile2) };
+my @mixed = quietly { $m2->powerup->powerup(@smile2) };
+is(
+    [ map { $_->name } @mixed ],
+    [qw(ウルトラハッピー ウルトラサニー ウルトラピース ウルトラマーチ ウルトラビューティ)],
+    'the buddies take the form of the team, whatever form they are in'
+);
 my $still;
 is_output sub { $still = $ultra[0]->powerup }, '', 'the last stronger form: she says nothing';
 is($still->name, 'ウルトラハッピー', 'and stays in it');

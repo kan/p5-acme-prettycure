@@ -134,13 +134,12 @@ method powerup (@buddies) {
     my $team = Acme::PrettyCure::Data->girl($form)->{team_form};
 
     # The buddies who take a form of the team with her, and theirs.
-    my @pairs = map {
+    # Whatever form each is in: a buddy as first made takes UltraSunny with PrincessHappy.
+    my @pairs = !defined $team ? () : map {
         my $buddy = $_;
-        my $their = $buddy->stronger_form;
-        defined $team
-            && defined $their && (Acme::PrettyCure::Data->girl($their)->{team_form} // '') eq $team
-            ? [ $buddy, $their ]
-            : ()
+        my ($their) =
+            grep { (Acme::PrettyCure::Data->girl($_)->{team_form} // '') eq $team } $buddy->forms;
+        defined $their ? [ $buddy, $their ] : ()
     } @buddies;
 
     if ($is_precure && defined $team && data_name(ref $self) ne $form) {
