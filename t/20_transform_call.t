@@ -79,6 +79,16 @@ my ($bright) = Acme::PrettyCure->_get('CureBright');
 is([ values $bright->transform_calls->%* ],
     ['デュアル・スピリチュアル・パワー!'], 'another form has the calls of her series');
 
+# A girl who transforms on her own does not take the calls of her series: CureFlower has none.
+my ($flower) = Acme::PrettyCure->_get('CureFlower');
+is($flower->transform_calls, {}, 'CureFlower has no call');
+like(
+    dies { $flower->open_my_heart },
+    qr/\A花咲薫子 has no call to transform with\n\z/,
+    'not the call of HeartCatch'
+);
+ok(!$flower->is_precure, 'and is not transformed');
+
 # Another series, or no call: she dies, and says the call she transforms with.
 my ($nozomi) = Acme::PrettyCure->girls('Five');
 like(

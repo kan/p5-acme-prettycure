@@ -127,12 +127,14 @@ method transform (@buddies) {
     return Acme::PrettyCure::Team->for_girl($self)->transform($self, @buddies);
 }
 
-# The calls she transforms with (#51): `calls` of hers, or else of `transform` of her series. A hash of
-# the names of the methods (dual_aurora_wave) to the words (デュアル・オーロラ・ウェイブ!).
+# The calls she transforms with (#51): `calls` of hers, or else of `transform` of her series, unless she
+# transforms on her own (`transform` 'alone': CureFlower, who has none). A hash of the names of the
+# methods (dual_aurora_wave) to the words (デュアル・オーロラ・ウェイブ!).
 method transform_calls {
-    my $calls = $data->{calls}
-        // (Acme::PrettyCure::Data->series($data->{series} // '') // {})->{transform}{calls} // {};
-    return {%$calls};
+    my $calls = $data->{calls};
+    $calls //= (Acme::PrettyCure::Data->series($data->{series} // '') // {})->{transform}{calls}
+        unless ($data->{transform} // '') eq 'alone';
+    return { ($calls // {})->%* };
 }
 
 # Transforms with the buddies, by the call of the words: what the methods of the calls do.
@@ -250,7 +252,7 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   my ($nozomi) = Acme::PrettyCure->girls('Five');
   $nozomi->dual_aurora_wave;   # 死ぬ: 夢原のぞみ transforms with プリキュア・メタモルフォーゼ!, ...
 
-変身の掛け声の名前のメソッドで C<transform> する。名前は、ローマ字や英語の名前（C<metamorphose>、C<smile_charge> など）と、掛け声から「・」「!」「、」や空白を外した日本語の名前（C<use utf8> のもとで C<< $nozomi->プリキュアメタモルフォーゼ >>）の 2 つ。メソッドはすべてのキャラクターにあり、違う作品の掛け声で呼ぶと、その子の掛け声を添えて死ぬ。掛け声の無い作品（ハピネスチャージ、アラモード）のキャラクターは、どの掛け声でも死ぬ。
+変身の掛け声の名前のメソッドで C<transform> する。名前は、ローマ字や英語の名前（C<metamorphose>、C<smile_charge> など）と、掛け声から「・」「!」「、」や空白を外した日本語の名前（C<use utf8> のもとで C<< $nozomi->プリキュアメタモルフォーゼ >>）の 2 つ。メソッドはすべてのキャラクターにあり、違う作品の掛け声で呼ぶと、その子の掛け声を添えて死ぬ。掛け声の無い作品（ハピネスチャージ、アラモード）のキャラクターと、作品のチームと別にひとりで変身する子のうち自分の掛け声の無い子（キュアフラワー）は、どの掛け声でも死ぬ。
 
 C<transform_calls> は、その子の掛け声（メソッドの名前から掛け声へのハッシュ）。C<transform_by($words, @buddies)> は、掛け声の言葉で変身する。
 
