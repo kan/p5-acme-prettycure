@@ -139,7 +139,9 @@ method transform_alone {
 
 # Her finishing moves (Acme::PrettyCure::SuperMove), those she does alone and those she does with her
 # buddies, in order (#52).
-method super_moves { grep { $_->is_member($self) } Acme::PrettyCure::SuperMove->all }
+method super_moves {
+    grep { $_->is_member($self) } Acme::PrettyCure::SuperMove->all;
+}
 
 # Does her first finishing move with the buddies.
 method super_move (@buddies) {
@@ -156,7 +158,8 @@ for my $name (Acme::PrettyCure::Data->super_move_names) {
     no strict 'refs';
     *{"Acme::PrettyCure::Girl::$method"} = sub ($self, @buddies) {
         my $move = Acme::PrettyCure::SuperMove->new(name => $name);
-        die $self->human_name . " does not do " . $move->title . "\n" unless $move->is_member($self);
+        die $self->human_name . " does not do " . $move->title . "\n"
+            unless $move->is_member($self);
         return $move->fire($self, @buddies);
     };
 }
@@ -193,7 +196,6 @@ method image (
     return $self;
 }
 
-
 __END__
 
 =encoding utf8
@@ -229,6 +231,16 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   $girl->transform(@buddies);
 
 仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ。変身済みならやはり死ぬ。
+
+=head2 super_moves, super_move, 必殺技の名前のメソッド
+
+  my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
+  $nagisa->transform($honoka);
+  $nagisa->marble_screw($honoka);     # プリキュア・マーブル・スクリュー
+  $nagisa->super_move($honoka);       # 最初の技（同じ）
+  my @moves = $nagisa->super_moves;   # MarbleScrew RainbowStorm
+
+必殺技（L<Acme::PrettyCure::SuperMove>）。C<super_moves> はその子の技（ひとりの技と、仲間との技）を、作品の中で出た順に返す。C<super_move(@buddies)> は最初の技を出す。技の名前のメソッドは、すべてのキャラクターにあり、その技を出さない子が呼ぶと死ぬ。技を出す仲間がそろっていないとき、変身していないときも死ぬ。技のデータは作品ごとに足していく（今はふたりはプリキュアだけ）。
 
 =head2 is_precure
 

@@ -34,6 +34,11 @@ my $movie = Acme::PrettyCure->movie('AllStarF');
 say $movie->title;                  # 映画 プリキュアオールスターズF
 my @f = Acme::PrettyCure->girls('AllStarF');    # 80 人
 
+# 必殺技
+my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
+$nagisa->transform($honoka);
+$nagisa->marble_screw($honoka);     # ブラックサンダー! ホワイトサンダー! ...
+
 # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
 $tsubomi->image;
 ```
@@ -64,7 +69,7 @@ $tsubomi->image;
 
 - `class` / `field` / `method` / `ADJUST` / `:isa` / `:param`（5.38、試験的）
 
-    [Acme::PrettyCure::Girl](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AGirl)、[Acme::PrettyCure::Team](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3ATeam)、[Acme::PrettyCure::Work](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AWork)、[Acme::PrettyCure::Fairy](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AFairy)、[Acme::PrettyCure::Image](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AImage) と、キャラクターごとのクラス。作品ごとの変身の流れは、ロールの代わりに `Team` を `:isa` で継いだクラス（futari / each / chain）
+    [Acme::PrettyCure::Girl](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AGirl)、[Acme::PrettyCure::Team](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3ATeam)、[Acme::PrettyCure::Work](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AWork)、[Acme::PrettyCure::Fairy](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AFairy)、[Acme::PrettyCure::SuperMove](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3ASuperMove)、[Acme::PrettyCure::Image](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AImage) と、キャラクターごとのクラス。作品ごとの変身の流れは、ロールの代わりに `Team` を `:isa` で継いだクラス（futari / each / chain）
 
 - `field :reader`、フィールドの初期値での `__CLASS__`（5.40）
 

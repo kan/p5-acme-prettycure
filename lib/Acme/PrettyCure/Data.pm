@@ -567,6 +567,30 @@ my %MOVIES = (
 #            `members`, or `together` for a line all of them say. Only the short words of the official
 #            site or of ja.wikipedia.org, never the words of a song; none when they are not known
 my @SUPER_MOVES = (
+
+    # First: the moves of the two of them; neither has a move of her own.
+    MarbleScrew => {
+        title   => 'プリキュア・マーブル・スクリュー',
+        series  => 'First',
+        method  => 'marble_screw',
+        members => [qw(CureBlack CureWhite)],
+        lines   => [
+            [ CureBlack => 'ブラックサンダー!' ],
+            [ CureWhite => 'ホワイトサンダー!' ],
+            [ CureWhite => 'プリキュアの美しき魂が!' ],
+            [ CureBlack => '邪悪な心を打ち砕く!' ],
+        ],
+    },
+    RainbowStorm => {
+        title   => 'プリキュア・レインボー・ストーム',
+        series  => 'First',
+        method  => 'rainbow_storm',
+        members => [qw(CureBlack CureWhite)],
+        lines   => [
+            [ CureWhite => '希望の力よ! 光の意志よ!' ],
+            [ CureBlack => '未来へ向かって、突き進め!' ],
+        ],
+    },
 );
 my %SUPER_MOVES = @SUPER_MOVES;
 

@@ -30,10 +30,14 @@ method is_combined { $data->{members}->@* > 1 ? true : false }
 
 # What they say, a line each: hash refs of who says it (a name of `member_names`, or `together`) and
 # the words, in order. Nothing for a move whose words are not known.
-method lines { map { { by => $_->[0], words => $_->[1] } } ($data->{lines} // [])->@* }
+method lines {
+    map { { by => $_->[0], words => $_->[1] } } ($data->{lines} // [])->@*;
+}
 
 # The words, a line each, as `challenge` of a girl gives them.
-method words { map { $_->{words} } $self->lines }
+method words {
+    map { $_->{words} } $self->lines;
+}
 
 # Whether a girl is one of the girls who do it: the girl of a name of `member_names`, or another form
 # of her (CureBright of CureBloom, CureBlackMH of CureBlack), or a class of a user's own under her, all
@@ -48,7 +52,7 @@ method fire ($leader, @buddies) {
     my %by;
     for my $member ($self->member_names) {
         my ($girl) = grep { $_ isa "Acme::PrettyCure::Girl::$member" } $leader, @buddies;
-        die $self->title . " needs $member\n" unless $girl;
+        die $self->title . " needs $member\n"     unless $girl;
         die $girl->name . " is not transformed\n" unless $girl->is_precure;
         $by{$member} = $girl;
     }

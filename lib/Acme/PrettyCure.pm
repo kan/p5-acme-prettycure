@@ -94,6 +94,11 @@ Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
   say $movie->title;                  # 映画 プリキュアオールスターズF
   my @f = Acme::PrettyCure->girls('AllStarF');    # 80 人
 
+  # 必殺技
+  my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
+  $nagisa->transform($honoka);
+  $nagisa->marble_screw($honoka);     # ブラックサンダー! ホワイトサンダー! ...
+
   # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
   $tsubomi->image;
 
@@ -137,7 +142,7 @@ Moo は使わず、Perl 本体の C<feature 'class'> で書いています。キ
 
 =item * C<class> / C<field> / C<method> / C<ADJUST> / C<:isa> / C<:param>（5.38、試験的）
 
-L<Acme::PrettyCure::Girl>、L<Acme::PrettyCure::Team>、L<Acme::PrettyCure::Work>、L<Acme::PrettyCure::Fairy>、L<Acme::PrettyCure::Image> と、キャラクターごとのクラス。作品ごとの変身の流れは、ロールの代わりに C<Team> を C<:isa> で継いだクラス（futari / each / chain）
+L<Acme::PrettyCure::Girl>、L<Acme::PrettyCure::Team>、L<Acme::PrettyCure::Work>、L<Acme::PrettyCure::Fairy>、L<Acme::PrettyCure::SuperMove>、L<Acme::PrettyCure::Image> と、キャラクターごとのクラス。作品ごとの変身の流れは、ロールの代わりに C<Team> を C<:isa> で継いだクラス（futari / each / chain）
 
 =item * C<field :reader>、フィールドの初期値での C<__CLASS__>（5.40）
 
