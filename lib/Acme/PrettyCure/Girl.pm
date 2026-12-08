@@ -204,7 +204,6 @@ method image (
     return $self;
 }
 
-
 __END__
 
 =encoding utf8
@@ -240,6 +239,20 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   $girl->transform(@buddies);
 
 仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ。変身済みならやはり死ぬ。
+
+=head2 変身の掛け声のメソッド
+
+  use utf8;
+  my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
+  $nagisa->dual_aurora_wave($honoka);           # デュアル・オーロラ・ウェイブ!
+  $nagisa->デュアルオーロラウェイブ($honoka);   # 同じ
+
+  my ($nozomi) = Acme::PrettyCure->girls('Five');
+  $nozomi->dual_aurora_wave;   # 死ぬ: 夢原のぞみ transforms with プリキュア・メタモルフォーゼ!, ...
+
+変身の掛け声の名前のメソッドで C<transform> する。名前は、ローマ字や英語の名前（C<metamorphose>、C<smile_charge> など）と、掛け声から「・」「!」「、」や空白を外した日本語の名前（C<use utf8> のもとで C<< $nozomi->プリキュアメタモルフォーゼ >>）の 2 つ。メソッドはすべてのキャラクターにあり、違う作品の掛け声で呼ぶと、その子の掛け声を添えて死ぬ。掛け声の無い作品（ハピネスチャージ、アラモード）のキャラクターは、どの掛け声でも死ぬ。
+
+C<transform_calls> は、その子の掛け声（メソッドの名前から掛け声へのハッシュ）。C<transform_by($words, @buddies)> は、掛け声の言葉で変身する。
 
 =head2 is_precure
 

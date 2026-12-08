@@ -232,6 +232,24 @@ subtest 'no name twice in Data.pm' => sub {
     is(\@twice, [], 'each series, team and girl once');
 };
 
+# A name of a call is of one call: the same words in each series and girl that has it (#51).
+subtest 'calls' => sub {
+    my %words;
+    for my $name ($data->series_names) {
+        my $calls = $data->series($name)->{transform}{calls} // next;
+        push $words{$_}->@*, $calls->{$_} for keys %$calls;
+    }
+    for my $name (keys %girl) {
+        my $calls = $data->girl($name)->{calls} // next;
+        push $words{$_}->@*, $calls->{$_} for keys %$calls;
+    }
+    ok(scalar(keys %words) > 20, 'the calls are read');
+    for my $call (sort keys %words) {
+        my %same = map { $_ => 1 } $words{$call}->@*;
+        is(scalar(keys %same), 1, "$call is of one call");
+    }
+};
+
 subtest 'class files' => sub {
     my @files =
         map { s{\Alib/Acme/PrettyCure/Girl/(\w+)\.pm\z}{$1}r } glob 'lib/Acme/PrettyCure/Girl/*.pm';

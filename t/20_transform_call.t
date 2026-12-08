@@ -42,10 +42,8 @@ is($output, transformed('First'), 'as transform does');
 ($nagisa) = transformed_by('デュアルオーロラウェイブ', 'First');
 ok($nagisa->is_precure, 'and so does the name in Japanese');
 
-is(
-    Acme::PrettyCure::Girl::japanese_method_name('デュアル・オーロラ・ウェイブ!'),
-    'デュアルオーロラウェイブ', 'the name in Japanese is the words without the marks'
-);
+is(Acme::PrettyCure::Girl::japanese_method_name('デュアル・オーロラ・ウェイブ!'),
+    'デュアルオーロラウェイブ', 'the name in Japanese is the words without the marks');
 
 # Each series with a call, by each name of it: the girls of the series transform as with transform.
 my %calls = Acme::PrettyCure::Data->transform_calls;
@@ -59,6 +57,27 @@ for my $series (Acme::PrettyCure::Data->series_names) {
         ok($girl->can($japanese), "$series: and $japanese is a method");
     }
 }
+
+# A girl with calls of her own: hers, not those of her series.
+my ($sora, @sky) = Acme::PrettyCure->girls('HirogaruSky');
+is([ values $sora->transform_calls->%* ], ['ひろがるチェンジ・スカイ!'], 'CureSky has a call of her own');
+like(
+    dies { $sora->hirogaru_change_prism(@sky) },
+    qr/\Aソラ・ハレワタール transforms with ひろがるチェンジ・スカイ!, not ひろがるチェンジ・プリズム!/,
+    'not the call of CurePrism'
+);
+is(
+    (transformed_by('ひろがるチェンジスカイ', 'HirogaruSky'))[1],
+    transformed('HirogaruSky'),
+    'her call transforms her team'
+);
+my ($hikari) = Acme::PrettyCure->_get('ShinyLuminous');
+is_output sub { $hikari->luminous_shining_stream },
+    join('', map { "$_\n" } $hikari->challenge), 'ShinyLuminous says what she says';
+ok($hikari->is_precure, 'ShinyLuminous transforms alone by her call');
+my ($bright) = Acme::PrettyCure->_get('CureBright');
+is([ values $bright->transform_calls->%* ],
+    ['デュアル・スピリチュアル・パワー!'], 'another form has the calls of her series');
 
 # Another series, or no call: she dies, and says the call she transforms with.
 my ($nozomi) = Acme::PrettyCure->girls('Five');
@@ -87,7 +106,8 @@ for my ($name, $words) (%calls) {
     like($japanese, qr/\A(?!\d)\w+\z/, "$japanese is a name of Perl");
     push $japanese{$japanese}->@*, $words;
 }
-is([ grep { $japanese{$_}->@* > 1 } sort keys %japanese ], [], 'each name in Japanese is of one call');
+is([ grep { $japanese{$_}->@* > 1 } sort keys %japanese ],
+    [], 'each name in Japanese is of one call');
 
 # No method of a call is a method of a girl of her own (cure_up_rapapa of CureMiracle, say), which
 # would hide it.

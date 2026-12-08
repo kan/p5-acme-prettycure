@@ -11,6 +11,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `movie` and `movies` give the movies (Acme::PrettyCure::Movie), with their titles and the days they were released: the 21 movies of the series and the 14 movies across the series; `movies` of a series (Acme::PrettyCure::Work) gives its movies (#45)
 - The teams of the movies across the series from 2014 on: AllStarNewStage3, AllStarSpringCarnival, AllStarMiracleMagic, DreamStars, SuperStars, AllStarMemories, MiracleUniverse, MiracleLeap and AllStarF (#45)
 - CureMofurun, CureSupreme and CurePuka, the girls only of the movies after CureEcho; CureSupreme and CurePuka say nothing when they transform, as what they say is not known (#45)
+- A girl transforms by the name of the call of her series, in ASCII or in Japanese without the marks (`dual_aurora_wave` / `デュアルオーロラウェイブ`, `metamorphose`, ...), for the 20 series and the 9 girls with a call in ja.wikipedia.org; a girl of another series dies at it, with her own call (`transform_calls`, `transform_by`) (#51)
 
 ## [2.1.0] - 2026-12-08
 
