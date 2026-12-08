@@ -11,6 +11,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - `movie` and `movies` give the movies (Acme::PrettyCure::Movie), with their titles and the days they were released: the 21 movies of the series and the 14 movies across the series; `movies` of a series (Acme::PrettyCure::Work) gives its movies (#45)
 - The teams of the movies across the series from 2014 on: AllStarNewStage3, AllStarSpringCarnival, AllStarMiracleMagic, DreamStars, SuperStars, AllStarMemories, MiracleUniverse, MiracleLeap and AllStarF (#45)
 - CureMofurun, CureSupreme and CurePuka, the girls only of the movies after CureEcho; CureSupreme and CurePuka say nothing when they transform, as what they say is not known (#45)
+- `wikipedia_url` and `wikipedia_title` of a series (Acme::PrettyCure::Work) give its article in ja.wikipedia.org; MaxHeart and FiveGoGo give the articles of First and Five, which they are in (#50)
 
 ## [2.1.0] - 2026-12-08
 

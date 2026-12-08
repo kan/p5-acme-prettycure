@@ -109,7 +109,12 @@ subtest 'series' => sub {
     my ($last) = reverse $data->series_names;
     for my $name ($data->series_names) {
         my $s = $data->series($name);
-        ok(length $s->{title},         "$name has a title");
+        ok(length $s->{title}, "$name has a title");
+
+        # The title of an article, not a URL: Work->wikipedia_url makes the URL. Checked by hand
+        # in ja.wikipedia.org, as the images are (AGENTS.md).
+        ok(length $s->{wikipedia} && $s->{wikipedia} !~ m{\A\w+://|[_#%\[\]{}|<>]},
+            "$name: wikipedia is the title of an article");
         ok(!$number{ $s->{number} }++, "$name: number $s->{number} is its own");
         ok($girl{$_},                  "$name: $_ is a girl") for $s->{members}->@*;
         like($s->{transform}{style}, qr/\A(?:futari|each|chain)\z/, "$name: transform style");
