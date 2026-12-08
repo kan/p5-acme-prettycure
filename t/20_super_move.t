@@ -64,6 +64,37 @@ is_output sub { $nagisa->rainbow_storm($honoka) },
 is_output sub { $move->fire($nagisa, $honoka) }, $words, 'fire';
 is(quietly { $nagisa->marble_screw($honoka) }, exact_ref($nagisa), 'returns the leader');
 
+# Who says each line, by her color (is_output strips the colors): CureWhite in hers (255), CureBlack in
+# none; a line said together, by the leader, whoever she is.
+sub raw_output ($code) {
+    open my $out, '>', \my $output or die $!;
+    {
+        local *STDOUT = $out;
+        $code->();
+    }
+    close $out;
+    utf8::decode($output);
+    return $output;
+}
+my $white = sub ($words) { "\e[38;5;255m$words\n\e[0m" };
+is(
+    raw_output(sub { $nagisa->marble_screw($honoka) }),
+    "ブラックサンダー!\n" . $white->('ホワイトサンダー!') . $white->('プリキュアの美しき魂が!') . "邪悪な心を打ち砕く!\n",
+    'each says her lines, in her color'
+);
+
+class My::Together :isa(Acme::PrettyCure::SuperMove) {
+    method lines { $self->SUPER::lines, { by => 'together', words => 'みんなで!' } }
+}
+my $together = My::Together->new(name => 'MarbleScrew');
+like(
+    raw_output(sub { $together->fire($honoka, $nagisa) }),
+    qr/\Q${\ $white->('みんなで!')}\E\z/,
+    'a line said together: by the leader (CureWhite)'
+);
+like(raw_output(sub { $together->fire($nagisa, $honoka) }),
+    qr/\nみんなで!\n\z/, 'by the leader (CureBlack)');
+
 # Another form of her, and a class of a user's own, do her moves.
 my ($nagisa_mh, $honoka_mh) = Acme::PrettyCure->girls('MaxHeart');
 ok($move->is_member($nagisa_mh), 'CureBlackMH is CureBlack');
