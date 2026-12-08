@@ -13,6 +13,7 @@ use Time::Piece ();
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Team;
 use Acme::PrettyCure::Fairy;
+use Acme::PrettyCure::SuperMove;
 
 # The data of the girl of this class: the girl of the nearest class under Acme::PrettyCure::Girl:: that
 # is in the data. __CLASS__ is the class of the object being made, so this is also right for a subclass
@@ -134,6 +135,30 @@ method transform_alone {
     $is_precure = true;
     $self->say($_) for $self->challenge;
     return $self;
+}
+
+# Her finishing moves (Acme::PrettyCure::SuperMove), those she does alone and those she does with her
+# buddies, in order (#52).
+method super_moves { grep { $_->is_member($self) } Acme::PrettyCure::SuperMove->all }
+
+# Does her first finishing move with the buddies.
+method super_move (@buddies) {
+    my ($move) = $self->super_moves or die $self->human_name . " has no finishing move\n";
+    return $move->fire($self, @buddies);
+}
+
+# A method for each finishing move, by its name (`marble_screw`), on every girl: a girl who does not
+# do it dies at it.
+for my $name (Acme::PrettyCure::Data->super_move_names) {
+    my $method = Acme::PrettyCure::Data->super_move($name)->{method};
+    die "the finishing move $name is a method already: $method\n"
+        if Acme::PrettyCure::Girl->can($method);
+    no strict 'refs';
+    *{"Acme::PrettyCure::Girl::$method"} = sub ($self, @buddies) {
+        my $move = Acme::PrettyCure::SuperMove->new(name => $name);
+        die $self->human_name . " does not do " . $move->title . "\n" unless $move->is_member($self);
+        return $move->fire($self, @buddies);
+    };
 }
 
 # Shows her image in the terminal (Acme::PrettyCure::Image::Terminal), fetched from the official site
