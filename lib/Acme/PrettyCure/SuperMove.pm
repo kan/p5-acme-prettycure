@@ -30,9 +30,10 @@ method is_combined { $data->{members}->@* > 1 ? true : false }
 
 # What they say, a line each: hash refs of who says it (a name of `member_names`, an array ref of
 # the names of some of them who say it at once, or `together` for all of them) and the words, in
-# order. Nothing for a move whose words are not known.
+# order; copies, which the caller may change. Nothing for a move whose words are not known.
 method lines {
-    map { { by => $_->[0], words => $_->[1] } } ($data->{lines} // [])->@*;
+    map { { by => ref $_->[0] ? [ $_->[0]->@* ] : $_->[0], words => $_->[1] } }
+        ($data->{lines} // [])->@*;
 }
 
 # The words, a line each, as `challenge` of a girl gives them.
