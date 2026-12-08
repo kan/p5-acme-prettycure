@@ -72,13 +72,15 @@ method challenge {
 # is what her fairy says, and `{ together => ... }` is what she says with her fairy.
 my method recite ($key) {
     for my $line (($data->{$key} // [])->@*) {
-        if    (!ref $line)               { $self->say($line) }
-        elsif (exists $line->{together}) { $self->say($line->{together}) }
-        elsif (exists $line->{fairy}) {
-            my $fairy = $self->fairy // die $self->human_name . " has no fairy to say it\n";
-            $fairy->say($line->{fairy});
-        }
-        else { die "a line of $key is a string, or fairy or together\n" }
+        if (!ref $line) { $self->say($line); next }
+        die "a line of $key is a string, or fairy or together\n"
+            unless exists $line->{together} || exists $line->{fairy};
+
+        # Both need her fairy: with none, the data is wrong (t/50_data.t), and she would say a line
+        # of two alone.
+        my $fairy = $self->fairy // die $self->human_name . " has no fairy to say it\n";
+        if   (exists $line->{together}) { $self->say($line->{together}) }
+        else                            { $fairy->say($line->{fairy}) }
     }
 }
 
@@ -115,7 +117,10 @@ method powerup {
     my (undef, $form) = $self->forms;
     die $self->human_name . " has no other form\n" unless defined $form;
     my $girl = $self->form($form);
-    $girl->&recite('powerup') if $is_precure && ref $girl ne ref $self;
+
+    # By the names of the forms in the data, not the classes: a class of a user's own under
+    # CureBright is CureBright already.
+    $girl->&recite('powerup') if $is_precure && data_name(ref $self) ne $form;
     return $girl;
 }
 
@@ -185,7 +190,6 @@ method image (
     );
     return $self;
 }
-
 
 __END__
 
