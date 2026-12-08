@@ -14,6 +14,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - The finishing moves (Acme::PrettyCure::SuperMove), with their names and what the girls say when they do them: `super_moves`, `super_move` and a method by the name of each move (`marble_screw`) of a girl; the moves of First, プリキュア・マーブル・スクリュー and プリキュア・レインボー・ストーム, come first, and the other series follow (#52)
 - The finishing moves of the series from Max Heart to Suite: 40 moves, from プリキュア・マーブル・スクリュー・マックス to プリキュア・スイートセッション・アンサンブル・クレッシェンド; a line of a move may be said by some of the girls at once (#52)
 - The finishing moves of the series from Smile to Hugtto: 54 moves, from プリキュア・ハッピーシャワー to プリキュア・オール・フォー・ユー (#52)
+- The finishing moves of the series from StarTwinkle to StarDetective: 53 moves, from プリキュア・スター・パンチ to プリキュア・スターディテクティブ; all the TV series now have their moves (#52)
 
 ## [2.1.0] - 2026-12-08
 
