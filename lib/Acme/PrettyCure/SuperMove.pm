@@ -46,9 +46,11 @@ method is_member ($girl) {
     any { $girl isa "Acme::PrettyCure::Girl::$_" } $self->member_names;
 }
 
-# The leader and her buddies do the move: each of `member_names` must be one of them, and be
-# transformed. Each says her lines in her color; the leader says the lines said `together`.
+# The leader and her buddies do the move: the leader must be one of `member_names`, and each of them
+# must be one of the leader and the buddies, and be transformed. Each says her lines in her color; the leader says the lines said `together`.
 method fire ($leader, @buddies) {
+    die $leader->human_name . " does not do " . $self->title . "\n"
+        unless $self->is_member($leader);
     my %by;
     for my $member ($self->member_names) {
         my ($girl) = grep { $_ isa "Acme::PrettyCure::Girl::$member" } $leader, @buddies;
@@ -93,7 +95,7 @@ Acme::PrettyCure::SuperMove - プリキュアの必殺技
 
 必殺技の名前（C<title>）、技を出すキャラクター（C<member_names>。ひとりの技も、ふたりや全員の技もある）、技を出すときの口上（C<lines>、C<words>）。データは L<Acme::PrettyCure::Data> の C<%SUPER_MOVES>。
 
-C<fire($leader, @buddies)> で技を出す。技を出すキャラクターがみんなそろっていて、変身していなければ死ぬ。口上は、それぞれのキャラクターが自分の色で言い、みんなで言う行はリーダーが言う。
+C<fire($leader, @buddies)> で技を出す。リーダーがその技を出すキャラクターでなければ、技を出すキャラクターがそろっていなければ、変身していなければ死ぬ。口上は、それぞれのキャラクターが自分の色で言い、みんなで言う行はリーダーが言う。
 
 キャラクターからは、C<< $girl->super_moves >>（その子の技）、C<< $girl->super_move(@buddies) >>（その子の最初の技を出す）、技の名前のメソッド（C<< $nagisa->marble_screw($honoka) >>）で使う。C<< Acme::PrettyCure::SuperMove->all >> はすべての技。
 

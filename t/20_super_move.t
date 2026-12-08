@@ -74,6 +74,11 @@ ok($move->is_member(My::Nagisa->new), 'a class of a user\'s own is her');
 # A girl who does not do it, or has no move.
 my ($nozomi) = Acme::PrettyCure->girls('Five');
 like(dies { $nozomi->marble_screw }, qr/\A夢原のぞみ does not do プリキュア・マーブル・スクリュー/, 'not her move');
+like(
+    dies { $move->fire($nozomi, $nagisa, $honoka) },
+    qr/\A夢原のぞみ does not do プリキュア・マーブル・スクリュー/,
+    'fire: the leader must be one of them, even with them as her buddies'
+);
 is([ $nozomi->super_moves ], [], 'no moves in the data yet');
 like(dies { $nozomi->super_move }, qr/\A夢原のぞみ has no finishing move/, 'no super_move');
 

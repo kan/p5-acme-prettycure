@@ -157,10 +157,7 @@ for my $name (Acme::PrettyCure::Data->super_move_names) {
         if Acme::PrettyCure::Girl->can($method);
     no strict 'refs';
     *{"Acme::PrettyCure::Girl::$method"} = sub ($self, @buddies) {
-        my $move = Acme::PrettyCure::SuperMove->new(name => $name);
-        die $self->human_name . " does not do " . $move->title . "\n"
-            unless $move->is_member($self);
-        return $move->fire($self, @buddies);
+        return Acme::PrettyCure::SuperMove->new(name => $name)->fire($self, @buddies);
     };
 }
 
