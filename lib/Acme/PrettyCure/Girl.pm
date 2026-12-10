@@ -111,17 +111,57 @@ method form ($name) {
     return $class->new(is_precure => $is_precure);
 }
 
-# Her stronger form: the first of her other forms. Transformed, she (and her fairy) says what the data
-# of the form has for it (`powerup`), unless she is in that form already.
-method powerup {
-    my (undef, $form) = $self->forms;
-    die $self->human_name . " has no other form\n" unless defined $form;
+# She in the form, saying what she says when she takes it, transformed.
+my method take_form ($form) {
     my $girl = $self->form($form);
 
     # By the names of the forms in the data, not the classes: a class of a user's own under
     # CureBright is CureBright already.
     $girl->&recite('powerup') if $is_precure && data_name(ref $self) ne $form;
     return $girl;
+}
+
+# Her stronger form (`stronger_form`): the first of her other forms that is stronger (not of `kind`
+# 'other', as CureCandy is), or the next one from a stronger form (UltraHappy from PrincessHappy). Transformed, she (and her fairy) says what the data of the form has for it (`powerup`),
+# unless she is in that form already.
+#
+# A form of the team (`team_form`: SuperSilhouette, ...) is taken by the buddies too (#49): each buddy
+# with a form of it takes hers, after the call of the team (`powerups` of the series) that the leader
+# says. In list context, she and the buddies in their forms; in scalar context, she.
+method powerup (@buddies) {
+    my $form = $self->stronger_form // die $self->human_name
+        . ((my @forms = $self->forms) > 1 ? " has no stronger form\n" : " has no other form\n");
+    my $team = Acme::PrettyCure::Data->girl($form)->{team_form};
+
+    # The buddies who take a form of the team with her, and theirs.
+    # Whatever form each is in: a buddy as first made takes UltraSunny with PrincessHappy.
+    my @pairs = !defined $team ? () : map {
+        my $buddy = $_;
+        my ($their) =
+            grep { (Acme::PrettyCure::Data->girl($_)->{team_form} // '') eq $team } $buddy->forms;
+        defined $their ? [ $buddy, $their ] : ()
+    } @buddies;
+
+    if ($is_precure && defined $team && data_name(ref $self) ne $form) {
+        my $series = Acme::PrettyCure::Data->series($data->{series} // '') // {};
+        $self->say($_) for (($series->{powerups} // {})->{$team}{call} // [])->@*;
+    }
+    my @girls = ($self->&take_form($form), map { $_->[0]->&take_form($_->[1]) } @pairs);
+    return wantarray ? @girls : $girls[0];
+}
+
+# The form she takes at `powerup`, by its name, or undef for none: of her stronger forms (not of `kind`
+# 'other'), in the order of `forms`, the one after the form she is in (UltraHappy after PrincessHappy),
+# or the first (from herself as first made, or from a form that is not stronger). In the last of them,
+# that one: she stays in it.
+method stronger_form {
+    my (undef, @forms) = $self->forms;
+    my @stronger = grep { (Acme::PrettyCure::Data->girl($_)->{kind} // '') ne 'other' } @forms;
+    my $now      = data_name(ref $self);
+    for my ($i, $form) (builtin::indexed @stronger) {
+        return $stronger[ $i + 1 ] // $form if $form eq $now;
+    }
+    return $stronger[0];
 }
 
 method series_name     { $data->{series} }
@@ -241,9 +281,18 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
 
   my @forms  = $saki->forms;                # CureBloom CureBright
   my $bright = $saki->form('CureBright');
-  my $bright = $saki->powerup;              # 最初の別の姿
+  my $bright = $saki->powerup;              # 最初の強化形態
+  my ($bright, $windy) = $saki->powerup($mai);   # ふたりそろって
+
+  my ($tsubomi, @buddies) = Acme::PrettyCure->girls('HeartCatch');
+  $tsubomi->transform(@buddies);
+  my @super = $tsubomi->powerup(@buddies);  # 鏡よ鏡、プリキュアに力を! ... スーパーシルエット!!
 
 別の姿（クラスの名前）。C<form> と C<powerup> は、その姿の彼女を返す。変身していれば変身したまま。変身していれば、C<powerup> ではその姿になるときの台詞を出す（キュアブライトの「未来を照らし!」など。妖精の台詞もデータに書ける）。
+
+C<powerup> がなるのは、強化形態のうち最初のもの（スマイルならプリンセスフォーム）。強化形態からは、その次の強化形態になる（プリンセスフォームからウルトラプリキュア）。いちばん強い姿からは、その姿のまま（何も言わない）。強化でない別の姿（キュアキャンディ、キュアアルカナ・シャドウ）には C<powerup> ではならず、C<form> でなる。強化形態が無ければ死ぬ。
+
+チームそろってなる姿（キュアエンジェル、スーパーシルエット、プリンセスフォーム、ウルトラプリキュア、ブライトとウィンディ）は、仲間を渡すと、その姿を持つ仲間も一緒になる。変身していれば、リーダーが作品の掛け声を言う。リストの文脈では、彼女と仲間の新しい姿を、スカラーの文脈では彼女を返す。オブジェクトのクラスは変えられないので、仲間の元のオブジェクトはそのまま残る。
 
 =head2 image
 

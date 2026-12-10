@@ -13,6 +13,9 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 - CureMofurun, CureSupreme and CurePuka, the girls only of the movies after CureEcho; CureSupreme and CurePuka say nothing when they transform, as what they say is not known (#45)
 - The partner fairies say their lines, with their names, when the girls transform (`say` of Acme::PrettyCure::Fairy): スタート! and エレメントレベル上昇 of Healingood, and the answers of the fairies of Delicious; `challenge` of Healingood and Delicious gives more lines (キュアタッチ!, にぎにぎ! and so on: what a girl says, with her fairy or not, but not what her fairy says alone), and `powerup` of a transformed girl says the words of the form (未来を照らし! of CureBright, 勇気を運べ! of CureWindy) (#48)
 - **Breaking:** `transform` says the lines of the data, and no longer calls `challenge`: a class of a user's own that overrides `challenge` to change what she says when she transforms says the lines of the data now (#48)
+- More other forms of the girls (#49): キュアエンジェル of Fresh, スーパーシルエット of HeartCatch, プリンセスフォーム and ウルトラプリキュア of Smile, フォーエバーラブリー, and キュアキャンディ and キュアアルカナ・シャドウ, which are not stronger forms; `forms` of these girls gives more names
+- `powerup(@buddies)` takes the form of the team with the buddies who have it, after the call of the team (スーパーシルエット, プリンセスフォーム, キュアエンジェル, and Bright and Windy), and gives them all in list context; from a stronger form, `powerup` takes the next one (ウルトラプリキュア from プリンセスフォーム); `powerup` does not take a form that is not stronger (CureCandy), and dies with "has no stronger form" for a girl who has only such forms (#49)
+- CureTender, CureMirage, CureTomorrow, CureInfini, CureOasis and CureNoble, the girls of the middle of the series, each on her own; the first four say nothing when they transform, as what they say is not known (#49)
 
 ## [2.1.0] - 2026-12-08
 

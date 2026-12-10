@@ -67,7 +67,7 @@ subtest 'girls' => sub {
         ok(
             (grep { !ref || !exists $_->{fairy} } $g->{challenge}->@*),
             "$name says something when she transforms, not only her fairy"
-        ) unless $name =~ /\ACure(?:Supreme|Puka)\z/;
+        ) unless $name =~ /\ACure(?:Supreme|Puka|Tender|Mirage|Tomorrow|Infini)\z/;
         if (my $isa = $g->{isa}) {
             ok($girl{$isa}, "$name is another form of $isa, who is a girl");
         }

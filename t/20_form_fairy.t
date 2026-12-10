@@ -42,9 +42,10 @@ is_output sub { My::Bright->new(is_precure => true)->powerup }, '',
     "a subclass of Bright is in that form already";
 
 like(dies { $saki->form('CureWindy') }, qr/\ACureWindy is not a form of 日向咲/, 'not her form');
-my ($happy) = Acme::PrettyCure->girls('Smile');
-is([ $happy->forms ], ['CureHappy'], 'a girl with no other form');
-like(dies { $happy->powerup }, qr/\A星空みゆき has no other form/, 'has no powerup');
+my ($happy)  = Acme::PrettyCure->girls('Smile');
+my ($nozomi) = Acme::PrettyCure->girls('Five');
+is([ $nozomi->forms ], ['CureDream'], 'a girl with no other form');
+like(dies { $nozomi->powerup }, qr/\A夢原のぞみ has no other form/, 'has no powerup');
 
 # Fairies.
 my $fairy = $saki->fairy;
