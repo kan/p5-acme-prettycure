@@ -123,8 +123,9 @@ my method take_form ($form) {
 }
 
 # Her stronger form (`stronger_form`): the first of her other forms that is stronger (not of `kind`
-# 'other', as CureCandy is), or the next one from a stronger form (UltraHappy from PrincessHappy). Transformed, she (and her fairy) says what the data of the form has for it (`powerup`),
-# unless she is in that form already.
+# 'other', as CureCandy is), or the next one from a stronger form (UltraHappy from PrincessHappy).
+# Transformed, she (and her fairy) says what the data of the form has for it (`powerup`), unless she
+# is in that form already.
 #
 # A form of the team (`team_form`: SuperSilhouette, ...) is taken by the buddies too (#49): each buddy
 # with a form of it takes hers, after the call of the team (`powerups` of the series) that the leader
@@ -134,14 +135,15 @@ method powerup (@buddies) {
         . ((my @forms = $self->forms) > 1 ? " has no stronger form\n" : " has no other form\n");
     my $team = Acme::PrettyCure::Data->girl($form)->{team_form};
 
-    # The buddies who take a form of the team with her, and theirs.
-    # Whatever form each is in: a buddy as first made takes UltraSunny with PrincessHappy.
+    # The buddies who take a form of the team with her, and theirs: those transformed as she is (a
+    # buddy not transformed stays as she is, with a transformed leader). Whatever form each is in: a
+    # buddy as first made takes UltraSunny with PrincessHappy.
     my @pairs = !defined $team ? () : map {
         my $buddy = $_;
         my ($their) =
             grep { (Acme::PrettyCure::Data->girl($_)->{team_form} // '') eq $team } $buddy->forms;
         defined $their ? [ $buddy, $their ] : ()
-    } @buddies;
+    } grep { !$_->is_precure == !$is_precure } @buddies;
 
     if ($is_precure && defined $team && data_name(ref $self) ne $form) {
         my $series = Acme::PrettyCure::Data->series($data->{series} // '') // {};
@@ -380,7 +382,7 @@ C<transform_calls> は、その子の掛け声（メソッドの名前から掛�
 
 C<powerup> がなるのは、強化形態のうち最初のもの（スマイルならプリンセスフォーム）。強化形態からは、その次の強化形態になる（プリンセスフォームからウルトラプリキュア）。いちばん強い姿からは、その姿のまま（何も言わない）。強化でない別の姿（キュアキャンディ、キュアアルカナ・シャドウ）には C<powerup> ではならず、C<form> でなる。強化形態が無ければ死ぬ。
 
-チームそろってなる姿（キュアエンジェル、スーパーシルエット、プリンセスフォーム、ウルトラプリキュア、ブライトとウィンディ）は、仲間を渡すと、その姿を持つ仲間も一緒になる。変身していれば、リーダーが作品の掛け声を言う。リストの文脈では、彼女と仲間の新しい姿を、スカラーの文脈では彼女を返す。オブジェクトのクラスは変えられないので、仲間の元のオブジェクトはそのまま残る。
+チームそろってなる姿（キュアエンジェル、スーパーシルエット、プリンセスフォーム、ウルトラプリキュア、ブライトとウィンディ）は、仲間を渡すと、その姿を持つ仲間も一緒になる。一緒になるのは、彼女と同じく変身している（変身していなければ、同じく変身していない）仲間だけで、変身していない仲間は変身した彼女と一緒にはならず、そのままの姿でいる（返すリストにも入らない）。変身していれば、リーダーが作品の掛け声を言う。リストの文脈では、彼女と仲間の新しい姿を、スカラーの文脈では彼女を返す。オブジェクトのクラスは変えられないので、仲間の元のオブジェクトはそのまま残る。
 
 =head2 image
 

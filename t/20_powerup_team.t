@@ -83,6 +83,18 @@ is(
     'キュアエンジェル: the four of Fresh, not CureDream'
 );
 
+# A buddy not transformed does not take the form with a transformed leader, and stays as she is.
+my ($t3, @hc4) = Acme::PrettyCure->girls('HeartCatch');
+quietly { $t3->transform };
+my @half = quietly { $t3->powerup(@hc4) };
+is([ map { $_->name } @half ], ['スーパーキュアブロッサム'], 'the buddies not transformed do not take it');
+is([ map { $_->name } @hc4 ],  [qw(来海えりか 明堂院いつき 月影ゆり)], 'and stay as they are');
+
+# Not transformed, she takes it with the buddies not transformed, as `form` does.
+my @plain = quietly { $t2->powerup(@hc2) };
+is(scalar @plain,                      4,  'not transformed: the four of them');
+is([ grep { $_->is_precure } @plain ], [], 'none transformed');
+
 # SplashStar: Bright and Windy together, each saying her words.
 my ($saki, $mai) = Acme::PrettyCure->girls('SplashStar');
 quietly { $saki->transform($mai) };
