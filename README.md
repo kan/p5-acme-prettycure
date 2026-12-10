@@ -230,6 +230,31 @@ precure help                      # サブコマンドの一覧
 
 `cpanm Acme::PrettyCure` で入る。チームを省くと `First`。終了コードは、成功が 0、実行中の失敗（いないチーム、いない子）が 1、引数の誤り（知らないサブコマンドやオプション）が 2 で、誤りは使い方を添えて標準エラーに出す。中身は [Acme::PrettyCure::CLI](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3ACLI)。
 
+## Docker で試す
+
+手元に Perl 5.44 が無くても、Docker のイメージ（`ghcr.io/kan/p5-acme-prettycure`）で `precure` を試せる。イメージの入口が `precure` なので、`docker run` の後ろにサブコマンドを書く。版ごとのタグ（`3.0.0` など）と `latest` があり、amd64 と arm64 で動く。
+
+```
+docker run --rm -it ghcr.io/kan/p5-acme-prettycure transform HeartCatch
+docker run --rm -it ghcr.io/kan/p5-acme-prettycure --lang en girls Smile
+```
+
+`image` を試すときは、次のことに気を付ける。
+
+- 端末の判定に使う環境変数（`TERM`、`TERM_PROGRAM`、`KITTY_WINDOW_ID`、`LC_TERMINAL`）は、`-e` で渡さないとコンテナに届かない。`TERM` は、`-t` を付けると Docker が `xterm` にするので、手元の値（`xterm-kitty` など）を使うには `-e TERM` が要る。判定できないと `halfblock` で描く。描き方は `--protocol` でも選べる。
+
+    ```
+    docker run --rm -it -e TERM -e TERM_PROGRAM -e KITTY_WINDOW_ID -e LC_TERMINAL \
+        ghcr.io/kan/p5-acme-prettycure image CureBlack
+    ```
+
+- Sixel が使えるかは端末に問い合わせて判定する（DA1）ので、`-it` が要る。
+- 画像は初回に公式サイトから取ってきて、コンテナの中の `~/.cache/acme-prettycure` にキャッシュする。`--rm` で消えないようにするには、そこをボリュームにする。
+
+    ```
+    docker run --rm -it -v precure-cache:/home/precure/.cache ghcr.io/kan/p5-acme-prettycure image CureBlack
+    ```
+
 # I18N
 
 誰も得をしない I18N（[Acme::PrettyCure::I18N](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AI18N)）。既定は日本語で、出力は今までと変わらない。英語（`en`）にすると、次のように出る。

@@ -26,7 +26,15 @@
      変えたいときはリリース PR に `tagpr:minor` / `tagpr:major` を付ける。`tagpr-label.yml` が
      リリース PR を draft にして作り直し、ready に戻す。ready に戻るのを待ってからマージする
 4. マージすると、tagpr がタグ（`vX.Y.Z`）を打ち、`publish.yml` が起動する。`publish.yml` は
-   テストして tarball を作り、PAUSE へアップロードしてから GitHub Release を作る
+   テストして tarball を作り、PAUSE へアップロードしてから GitHub Release を作る。続けて、Docker の
+   イメージ（`docker/Dockerfile`）を amd64 と arm64 のランナーでタグのソースからビルドし、
+   `ghcr.io/kan/p5-acme-prettycure` へ `<版>` と `latest` で push する
+   - イメージのジョブ（`image`、`image-manifest`）だけが落ちたときは、CPAN の版はもう出ているので、
+     原因を直してから publish.yml の run の失敗したジョブを再実行する。版は上げない
+   - `latest` は、いちばん新しいタグのときだけ動く。古い版のジョブを再実行しても `latest` は戻らない
+   - 公開したイメージは `image-scan.yml` が週 1 で Grype にかけ、見つかったものを Code scanning に
+     出す。イメージはリリースのときにしか作り直さないので、修正版のある high 以上が出たら、
+     リリースを出してベースイメージと Debian の修正を取り込む
 5. PAUSE から届く索引のメールを確かめる
 
 **PAUSE へのアップロードは取り消せない。** 同じファイル名は二度と受け付けられないので、壊れた版を
@@ -48,6 +56,10 @@
 - Settings → Environments に `cpan` を作り、secret `PAUSE_USER`（PAUSE の ID。今までの版は `MIKIHOSHI` で上げている）と `PAUSE_PASSWORD` を
   置く。「Deployment branches and tags」で、タグ `v*` だけに絞る
 - ブランチ保護を設定する（下の「ブランチ保護」）
+- Docker のイメージを最初に push したあと（イメージを含む最初のリリース）、GitHub の Packages で `p5-acme-prettycure` の
+  可視性を確かめる。private なら Package settings → Change visibility で public にする（private の
+  ままだと `docker run` が認証を求める）。repo との紐付けは、イメージのラベル
+  `org.opencontainers.image.source` で行われる
 
 ## Coveralls
 

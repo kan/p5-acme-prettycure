@@ -2,7 +2,8 @@
 # Checks that the Perl of the development container (the FROM line of Dockerfile) is the version named
 # everywhere else that has to move with it (AGENTS.md, "テスト"). Only the latest stable Perl is
 # supported, so all of them move together when a new one is out. Dependabot updates only the
-# Dockerfile; without this check, its pull request would pass CI on the old version.
+# Dockerfiles (Dockerfile and docker/Dockerfile); without this check, its pull request would pass CI on
+# the old version.
 #
 # Usage: perl scripts/check-perl-version.pl
 #
@@ -35,6 +36,10 @@ my $publish = slurp('.github/workflows/publish.yml');
 # Each entry: where it is, and the versions found there. An empty list is an error too, so that a
 # rewritten file does not pass by no longer matching.
 my @found = (
+    # Every FROM line (the build and the image): one not of the form is reported as it is.
+    [ 'docker/Dockerfile: every FROM line (FROM perl:<version>-slim [AS name])',
+        [ map { /\Aperl:($V)-slim(?:\s+AS\s+\w+)?\s*\z/ ? $1 : "a line not of the form: FROM $_" }
+          slurp('docker/Dockerfile') =~ /^FROM\s+(.*)$/mg ] ],
     [ 'docker-compose.yml: the volume name (perl-local-<version>)',
         [ slurp('docker-compose.yml') =~ /perl-local-($V)/g ] ],
     [ "ci.yml: the stable Perl of the test matrix (perl: '<version>')",

@@ -178,7 +178,7 @@ jobs:
         run: node scripts/tagpr/verify-subtree.mjs
 
   # The Perl of Dockerfile must be the one named everywhere else (scripts/check-perl-version.pl,
-  # AGENTS.md "テスト"). Dependabot updates only the Dockerfile.
+  # AGENTS.md "テスト"). Dependabot updates only the Dockerfiles (Dockerfile and docker/Dockerfile).
   perl-version-sync:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -208,3 +208,39 @@ jobs:
         run: docker compose run --rm -T perl cpm install --top-level-relationship requires,recommends
       - name: Test
         run: docker compose run --rm -T perl prove -lr t
+
+  # The image to try the command with (docker/Dockerfile, #47), as publish.yml builds it after the upload
+  # to CPAN: a broken one is found here, not at the release. Only amd64; publish.yml builds arm64 too.
+  #
+  # Grype scans it: a vulnerability of high or critical that has a fix fails the job, and all of them go
+  # to Code scanning (the Security tab). The image on ghcr.io is scanned every week by image-scan.yml.
+  docker-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write # upload the scan to Code scanning
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build -f docker/Dockerfile -t precure .
+      - name: Check the image
+        run: scripts/check-docker-image.sh precure
+      - name: Scan the image
+        id: scan
+        uses: anchore/scan-action@v7.4.3
+        with:
+          image: precure
+          severity-cutoff: high
+          only-fixed: true
+      # Not for a pull request from a fork: its GITHUB_TOKEN cannot write security events.
+      - name: Upload the scan to Code scanning
+        if: >-
+          ${{ !cancelled() && steps.scan.outputs.sarif != '' && (github.event_name != 'pull_request' ||
+          github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: github/codeql-action/upload-sarif@v4.39.5
+        with:
+          sarif_file: ${{ steps.scan.outputs.sarif }}
+          category: docker-image
