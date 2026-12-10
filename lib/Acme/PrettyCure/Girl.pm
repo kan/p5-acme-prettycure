@@ -59,12 +59,29 @@ method birthday {
     return Time::Piece->strptime($day, '%Y-%m-%d');
 }
 
-# What she says when she transforms, a line each. In scalar context, the last line (as the subs that
-# returned a list of strings did). Nothing (an empty string in scalar context) for a girl whose words
-# are not known (CureSupreme, CurePuka).
+# What she says when she transforms, a line each: hers, and those she says with her fairy, but not
+# what her fairy says alone. In scalar context, the last line (as the subs that returned a list of
+# strings did). Nothing (an empty string in scalar context) for a girl whose words are not known
+# (CureSupreme, CurePuka).
 method challenge {
-    my @lines = $data->{challenge}->@*;
+    my @lines = map { ref $_ ? $_->{together} // () : $_ } $data->{challenge}->@*;
     return wantarray ? @lines : $lines[-1] // '';
+}
+
+# Says the lines of `challenge` or `powerup` of the data, in order: a string is hers, `{ fairy => ... }`
+# is what her fairy says, and `{ together => ... }` is what she says with her fairy.
+my method recite ($key) {
+    for my $line (($data->{$key} // [])->@*) {
+        if (!ref $line) { $self->say($line); next }
+        die "a line of $key is a string, or fairy or together\n"
+            unless exists $line->{together} || exists $line->{fairy};
+
+        # Both need her fairy: with none, the data is wrong (t/50_data.t), and she would say a line
+        # of two alone.
+        my $fairy = $self->fairy // die $self->human_name . " has no fairy to say it\n";
+        if   (exists $line->{together}) { $self->say($line->{together}) }
+        else                            { $fairy->say($line->{fairy}) }
+    }
 }
 
 # Who she transforms with, and how.
@@ -94,11 +111,17 @@ method form ($name) {
     return $class->new(is_precure => $is_precure);
 }
 
-# Her stronger form: the first of her other forms.
+# Her stronger form: the first of her other forms. Transformed, she (and her fairy) says what the data
+# of the form has for it (`powerup`), unless she is in that form already.
 method powerup {
     my (undef, $form) = $self->forms;
     die $self->human_name . " has no other form\n" unless defined $form;
-    return $self->form($form);
+    my $girl = $self->form($form);
+
+    # By the names of the forms in the data, not the classes: a class of a user's own under
+    # CureBright is CureBright already.
+    $girl->&recite('powerup') if $is_precure && data_name(ref $self) ne $form;
+    return $girl;
 }
 
 method series_name     { $data->{series} }
@@ -132,7 +155,7 @@ method transform (@buddies) {
 method transform_alone {
     die "already transformed\n" if $is_precure;
     $is_precure = true;
-    $self->say($_) for $self->challenge;
+    $self->&recite('challenge');
     return $self;
 }
 
@@ -168,7 +191,6 @@ method image (
     return $self;
 }
 
-
 __END__
 
 =encoding utf8
@@ -203,7 +225,7 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
 
   $girl->transform(@buddies);
 
-仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ。変身済みならやはり死ぬ。
+仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。パートナーの妖精が変身の途中で言う台詞（ヒーリングっど♥の「スタート!」、デリシャスパーティの「コメコメ!」など）は、妖精の名前を付けて出す（L<Acme::PrettyCure::Fairy>）。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ（「ほのかがいないと変身できないメポ!」のように、妖精の言う台詞で）。変身済みならやはり死ぬ。
 
 =head2 is_precure
 
@@ -221,7 +243,7 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   my $bright = $saki->form('CureBright');
   my $bright = $saki->powerup;              # 最初の別の姿
 
-別の姿（クラスの名前）。C<form> と C<powerup> は、その姿の彼女を返す。変身していれば変身したまま。
+別の姿（クラスの名前）。C<form> と C<powerup> は、その姿の彼女を返す。変身していれば変身したまま。変身していれば、C<powerup> ではその姿になるときの台詞を出す（キュアブライトの「未来を照らし!」など。妖精の台詞もデータに書ける）。
 
 =head2 image
 
@@ -246,7 +268,7 @@ C<auto> は、環境変数（C<ACME_PRETTYCURE_IMAGE_PROTOCOL>、C<TERM>、C<TER
 
 =head2 その他
 
-C<human_name>、C<precure_name>、C<challenge>（名乗り。リストで。分からないキャラクター（キュアシュプリーム、キュアプーカ）は無し）、C<age>、C<birthday>（C<Time::Piece>）、C<blood_type>、C<color>（256 色の番号）、C<fairy_name>（彼女自身の妖精の姿の名前）、C<message>、C<image_url>。データに無ければ undef。
+C<human_name>、C<precure_name>、C<challenge>（名乗り。リストで。妖精と一緒に言う台詞を含み、妖精だけが言う台詞は含まない。分からないキャラクター（キュアシュプリーム、キュアプーカ）は無し）、C<age>、C<birthday>（C<Time::Piece>）、C<blood_type>、C<color>（256 色の番号）、C<fairy_name>（彼女自身の妖精の姿の名前）、C<message>、C<image_url>。データに無ければ undef。
 
 =head1 SEE ALSO
 
