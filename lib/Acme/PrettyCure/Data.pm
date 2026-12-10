@@ -33,6 +33,11 @@ use utf8;
 #                       buddies, the finale
 #               chain   the leader transforms, and each buddy transforms after her; the leader
 #                       says the finale
+#
+#             and `calls`: the calls its girls transform with (#51), the name of the method (in ASCII)
+#             to the words, as ja.wikipedia.org writes them (with "!" for "！"). A girl transforms
+#             by the method (`dual_aurora_wave`), or by the words without the marks
+#             (`デュアルオーロラウェイブ`). None for a series with no call in the sources
 my %SERIES = (
     First => {
         number    => 1,
@@ -41,7 +46,10 @@ my %SERIES = (
         on_air    => [ '2004-02-01', '2005-01-30' ],
         episodes  => 49,
         members   => [qw(CureBlack CureWhite)],
-        transform => { style => 'futari' },
+        transform => {
+            style => 'futari',
+            calls => { dual_aurora_wave => 'デュアル・オーロラ・ウェイブ!' },
+        },
     },
     MaxHeart => {
         number    => 2,
@@ -50,7 +58,10 @@ my %SERIES = (
         on_air    => [ '2005-02-06', '2006-01-29' ],
         episodes  => 47,
         members   => [qw(CureBlackMH CureWhiteMH ShinyLuminous)],
-        transform => { style => 'futari' },
+        transform => {
+            style => 'futari',
+            calls => { dual_aurora_wave => 'デュアル・オーロラ・ウェイブ!' },
+        },
     },
     SplashStar => {
         number    => 3,
@@ -59,7 +70,10 @@ my %SERIES = (
         on_air    => [ '2006-02-05', '2007-01-28' ],
         episodes  => 49,
         members   => [qw(CureBloom CureEgret)],
-        transform => { style => 'futari' },
+        transform => {
+            style => 'futari',
+            calls => { dual_spiritual_power => 'デュアル・スピリチュアル・パワー!' },
+        },
     },
     Five => {
         number    => 4,
@@ -70,6 +84,7 @@ my %SERIES = (
         fairies   => [qw(ココ ナッツ)],
         members   => [qw(CureDream CureRouge CureLemonade CureMint CureAqua)],
         transform => {
+            calls  => { metamorphose => 'プリキュア・メタモルフォーゼ!' },
             style       => 'each',
             finale_with => 4,
             finale      => [ '希望の力と、未来の光', '華麗に羽ばたく五つの心!', 'Yes! プリキュア5!' ],
@@ -84,6 +99,7 @@ my %SERIES = (
         fairies   => [qw(ココ ナッツ シロップ ミルク)],
         members   => [qw(CureDream CureRouge CureLemonade CureMint CureAqua MilkyRose)],
         transform => {
+            calls  => { metamorphose => 'プリキュア・メタモルフォーゼ!' },
             style       => 'each',
             finale_with => 4,
             finale      => [ '希望の力と、未来の光', '華麗に羽ばたく五つの心!', 'Yes! プリキュア5!' ],
@@ -99,6 +115,7 @@ my %SERIES = (
         members   => [qw(CurePeach CureBerry CurePine CurePassion)],
         powerups  => { CureAngel => { call => ['ホワイトハートはみんなの心! 羽ばたけフレッシュ キュアエンジェル!'] } },
         transform => {
+            calls  => { change_precure_beat_up => 'チェインジ・プリキュア ビートアップ!' },
             style  => 'chain',
             call   => 'チェインジ・プリキュア! ビートアップ{!}',
             finale => ['フレッシュプリキュア{!}'],
@@ -117,6 +134,7 @@ my %SERIES = (
             },
         },
         transform => {
+            calls  => { open_my_heart => 'プリキュア・オープンマイハート!' },
             style  => 'chain',
             call   => 'プリキュア・オープンマイハート{!}',
             finale => ['ハートキャッチプリキュア{!}'],
@@ -131,6 +149,7 @@ my %SERIES = (
         fairies   => [qw(ハミィ)],
         members   => [qw(CureMelody CureRhythm CureBeat CureMuse)],
         transform => {
+            calls  => { precure_modulation => 'レッツプレイ! プリキュア・モジュレーション!' },
             style  => 'chain',
             count  => [ '', 'ふたり', '三人', 'みんな' ],
             finale => [ '届け、{count}の組曲!', 'スイートプリキュア{!}' ],
@@ -146,6 +165,7 @@ my %SERIES = (
         members   => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
         powerups  => { PrincessForm => { call => [ 'ペガサスよ、私達に力を!', 'プリキュア・プリンセスフォーム!' ] } },
         transform => {
+            calls  => { smile_charge => 'プリキュア、スマイルチャージ!' },
             style       => 'each',
             finale_with => 4,
             finale      => [ '五つの心が導く未来!', '輝け! スマイルプリキュア!' ],
@@ -159,6 +179,7 @@ my %SERIES = (
         episodes  => 49,
         members   => [qw(CureHeart CureDiamond CureRosetta CureSword CureAce)],
         transform => {
+            calls  => { love_link => 'プリキュア、ラブリンク!' },
             style  => 'chain',
             call   => 'プリキュア{!} ラブリンク{!} L・O・V・E{!}',
             finale => ['響け、愛の鼓動{!} ドキドキ!プリキュア{!}'],
@@ -188,6 +209,7 @@ my %SERIES = (
         fairies   => [qw(パフ アロマ)],
         members   => [qw(CureFlora CureMermaid CureTwinkle CureScarlet)],
         transform => {
+            calls  => { princess_engage => 'プリキュア! プリンセスエンゲージ!' },
             style  => 'chain',
             call   => 'プリキュア! プリンセスエンゲージ!',
             finale => [ '強く! 優しく! 美しく!', 'Go! プリンセスプリキュア!' ],
@@ -200,7 +222,10 @@ my %SERIES = (
         on_air    => [ '2016-02-07', '2017-01-29' ],
         episodes  => 50,
         members   => [qw(CureMiracle CureMagical CureFelice)],
-        transform => { style => 'futari' },
+        transform => {
+            style => 'futari',
+            calls => { miracle_magical_jewelryle => 'ミラクル・マジカル・ジュエリーレ!' },
+        },
     },
     ALaMode => {
         number    => 14,
@@ -224,6 +249,7 @@ my %SERIES = (
         fairies   => [qw(ハリー はぐたん)],
         members   => [qw(CureYell CureAnge CureEtoile CureMacherie CureAmour)],
         transform => {
+            calls  => { mirai_crystal_heart_kiratto => 'ミライクリスタル! ハート、キラっと!' },
             style  => 'chain',
             call   => 'ミライクリスタル! ハート、キラっと!',
             finale => ['HUGっと!プリキュア!'],
@@ -238,6 +264,7 @@ my %SERIES = (
         fairies   => [qw(フワ プルンス)],
         members   => [qw(CureStar CureMilky CureSoleil CureSelene CureCosmo)],
         transform => {
+            calls  => { color_charge => 'スターカラーペンダント! カラーチャージ!' },
             style  => 'chain',
             call   => 'スターカラーペンダント! カラーチャージ!',
             finale => ['スター☆トゥインクルプリキュア!'],
@@ -251,6 +278,7 @@ my %SERIES = (
         episodes  => 45,
         members   => [qw(CureGrace CureFontaine CureSparkle CureEarth)],
         transform => {
+            calls  => { precure_operation => 'プリキュア・オペレーション!' },
             style  => 'chain',
             finale => ['地球をお手当て! ヒーリングっど♥プリキュア!'],
         },
@@ -264,6 +292,7 @@ my %SERIES = (
         fairies   => [qw(くるるん)],
         members   => [qw(CureSummer CureCoral CurePapaya CureFlamingo CureLaMer)],
         transform => {
+            calls  => { tropical_change => 'プリキュア! トロピカルチェンジ!' },
             style  => 'chain',
             finale => ['トロピカル～ジュ!プリキュア!'],
         },
@@ -276,6 +305,7 @@ my %SERIES = (
         episodes  => 45,
         members   => [qw(CurePrecious CureSpicy CureYumYum CureFinale)],
         transform => {
+            calls  => { delicious_standby_party_go => 'プリキュア! デリシャスタンバイ! パーティ・ゴー!' },
             style  => 'chain',
             finale => ['デリシャスパーティ♡プリキュア!'],
         },
@@ -301,6 +331,7 @@ my %SERIES = (
         fairies   => [qw(ニコ メエメエ)],
         members   => [qw(CureWonderful CureFriendy CureNyammy CureLillian)],
         transform => {
+            calls  => { my_evolution => 'プリキュア・マイ・エボリューション!' },
             style  => 'chain',
             finale => ['わんだふるぷりきゅあ!'],
         },
@@ -314,6 +345,7 @@ my %SERIES = (
         fairies   => [qw(プリルン メロロン タナカーン)],
         members   => [qw(CureIdol CureWink CureKyunKyun CureZukyoon CureKiss)],
         transform => {
+            calls  => { light_up => 'プリキュア! ライトアップ!' },
             style  => 'chain',
             finale => ['ウィアー! キミとアイドルプリキュア!'],
         },
@@ -325,6 +357,7 @@ my %SERIES = (
         on_air    => ['2026-02-01'],
         members   => [qw(CureAnswer CureMystic CureEclair CureArcana)],
         transform => {
+            calls  => { wake_up_time => 'プリキュア! ウェイクアップタイム!' },
             style  => 'chain',
             finale => ['名探偵プリキュア!'],
         },
@@ -597,6 +630,7 @@ my %MOVIES = (
 #   needs      the buddy she cannot transform without (that girl or another form of her), and what
 #              is said without her (by her fairy, as メップル says it, but as the message of `die`)
 #   call       what she says before her team transforms, in place of the call of the series
+#   calls      the calls she transforms with, in place of `calls` of `transform` of her series (#51)
 #   fairy      her partner fairy, who she transforms with
 #   forms      the girls of her other forms (CureBright of CureBloom): `form` and `powerup`
 #   challenge  what she says when she transforms (a line each). A line of her fairy is
@@ -670,6 +704,7 @@ my %GIRLS = (
         transform    => 'alone',
         human_name   => '九条ひかり',
         precure_name => 'シャイニー・ルミナス',
+        calls        => { luminous_shining_stream => 'ルミナス・シャイニング・ストリーム!' },
         challenge    => [ '輝く命、シャイニールミナス!', '光の心と光の意思', '全てをひとつにするために', ],
         color        => 213,
         age          => 13,
@@ -783,6 +818,7 @@ my %GIRLS = (
         transform    => 'alone',
         human_name   => '美々野くるみ',
         precure_name => 'ミルキィーローズ',
+        calls        => { sky_rose_translate => 'スカイローズ・トランスレイト!' },
         challenge    => ['青いバラは秘密の印、ミルキィローズ!'],
         color        => 93,
         age          => 14,
@@ -1136,6 +1172,7 @@ my %GIRLS = (
         series       => 'DokiDoki',
         human_name   => '円亜久里',
         precure_name => 'キュアエース',
+        calls        => { dress_up => 'プリキュア・ドレスアップ!' },
         challenge    => ['愛の切り札!キュアエース!'],
         message      => '美しさは正義の証、ウインク1つで、あなたのハートを射抜いてさしあげますわ!',
         color        => 196,
@@ -1291,6 +1328,7 @@ my %GIRLS = (
         transform    => 'alone',
         human_name   => '花海ことは',
         precure_name => 'キュアフェリーチェ',
+        calls        => { felice_fanfan_flowerle => 'フェリーチェ・ファンファン・フラワーレ!' },
         challenge    => [
             'キュアップ・ラパパ! エメラルド!', 'フェリーチェ・ファンファン・フラワーレ!',
             'あまねく生命に祝福を! キュアフェリーチェ!',
@@ -1714,6 +1752,7 @@ my %GIRLS = (
         series       => 'HirogaruSky',
         human_name   => 'ソラ・ハレワタール',
         precure_name => 'キュアスカイ',
+        calls        => { hirogaru_change_sky => 'ひろがるチェンジ・スカイ!' },
         challenge    => [
             'スカイミラージュ! トーンコネクト! ひろがるチェンジ! スカイ!',
             'きらめきHOP、さわやかSTEP、はればれJUMP',
@@ -1727,6 +1766,7 @@ my %GIRLS = (
         series       => 'HirogaruSky',
         human_name   => '虹ヶ丘ましろ',
         precure_name => 'キュアプリズム',
+        calls        => { hirogaru_change_prism => 'ひろがるチェンジ・プリズム!' },
         challenge    => [
             'スカイミラージュ! トーンコネクト! ひろがるチェンジ! プリズム!',
             'きらめきHOP、さわやかSTEP、はればれJUMP',
@@ -1740,6 +1780,7 @@ my %GIRLS = (
         series       => 'HirogaruSky',
         human_name   => '夕凪ツバサ',
         precure_name => 'キュアウィング',
+        calls        => { hirogaru_change_wing => 'ひろがるチェンジ・ウィング!' },
         challenge    => [
             'スカイミラージュ! トーンコネクト! ひろがるチェンジ! ウィング!',
             'きらめきHOP、さわやかSTEP、はればれJUMP',
@@ -1754,6 +1795,7 @@ my %GIRLS = (
         series       => 'HirogaruSky',
         human_name   => '聖あげは',
         precure_name => 'キュアバタフライ',
+        calls        => { hirogaru_change_butterfly => 'ひろがるチェンジ・バタフライ!' },
         challenge    => [
             'スカイミラージュ! トーンコネクト! ひろがるチェンジ! バタフライ!',
             'きらめきHOP、さわやかSTEP、はればれJUMP',
@@ -1768,6 +1810,7 @@ my %GIRLS = (
         series       => 'HirogaruSky',
         human_name   => 'エル',
         precure_name => 'キュアマジェスティ',
+        calls        => { hirogaru_change_majesty => 'ひろがるチェンジ・マジェスティ!' },
         challenge    => [ 'ひろがるチェンジ・マジェスティ!', '降り立つ気高き神秘! キュアマジェスティ!' ],
         color        => 135,
         image_url    => 'https://www.toei-anim.co.jp/tv/hirogaru-sky_precure/assets/img/character/p_05_style2-1_pc.png',
@@ -2045,6 +2088,14 @@ sub girl ($class, $name) {
 }
 
 sub girl_names ($class) { sort keys %GIRLS }
+
+# The calls to transform with (`calls` of the series and of the girls), as pairs of the name of the
+# method and the words, sorted by the name: each name once.
+sub transform_calls ($class) {
+    my %calls = map { %$_ }
+        grep {defined} (map { $_->{transform}{calls} } values %SERIES), (map { $_->{calls} } values %GIRLS);
+    return map { $_ => $calls{$_} } sort keys %calls;
+}
 
 # The girls of a series, a team or a movie, in order. A name of a series in the members of a team
 # stands for all the girls of that series. A movie of a series without `members` has the girls of

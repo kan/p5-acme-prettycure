@@ -190,6 +190,44 @@ method transform (@buddies) {
     return Acme::PrettyCure::Team->for_girl($self)->transform($self, @buddies);
 }
 
+# The calls she transforms with (#51): `calls` of hers, or else of `transform` of her series, unless she
+# transforms on her own (`transform` 'alone': CureFlower, who has none). A hash of the names of the
+# methods (dual_aurora_wave) to the words (デュアル・オーロラ・ウェイブ!).
+method transform_calls {
+    my $calls = $data->{calls};
+    $calls //= (Acme::PrettyCure::Data->series($data->{series} // '') // {})->{transform}{calls}
+        unless ($data->{transform} // '') eq 'alone';
+    return { ($calls // {})->%* };
+}
+
+# Transforms with the buddies, by the call of the words: what the methods of the calls do.
+method transform_by ($words, @buddies) {
+    my @hers = sort values $self->transform_calls->%*;
+    die $self->human_name . " has no call to transform with\n" unless @hers;
+    die $self->human_name . " transforms with " . (join ' / ', @hers) . ", not $words\n"
+        unless any { $_ eq $words } @hers;
+    return $self->transform(@buddies);
+}
+
+# The name of the method of the words in Japanese: the words without the marks that are not in a
+# name of Perl (・, !, the spaces): デュアルオーロラウェイブ.
+sub japanese_method_name ($words) { $words =~ s/\W+//gr }
+
+# A method for each call of the data, by its name (dual_aurora_wave) and by its words in Japanese
+# (デュアルオーロラウェイブ), on every girl: a girl of another series dies at it.
+for my ($name, $words) (Acme::PrettyCure::Data->transform_calls) {
+    for my $method ($name, japanese_method_name($words)) {
+
+        # Not over a method of this class (`transform`, say): t/20_transform_call.t checks the
+        # classes of the girls.
+        die "the call $name is a method already: $method\n" if Acme::PrettyCure::Girl->can($method);
+        no strict 'refs';
+        *{"Acme::PrettyCure::Girl::$method"} = sub ($self, @buddies) {
+            $self->transform_by($words, @buddies);
+        };
+    }
+}
+
 # Transforms her alone, without her team: what each girl says when she transforms. Called by
 # Acme::PrettyCure::Team.
 method transform_alone {
@@ -266,6 +304,21 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   $girl->transform(@buddies);
 
 仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。パートナーの妖精が変身の途中で言う台詞（ヒーリングっど♥の「スタート!」、デリシャスパーティの「コメコメ!」など）は、妖精の名前を付けて出す（L<Acme::PrettyCure::Fairy>）。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ（「ほのかがいないと変身できないメポ!」のように、妖精の言う台詞で）。変身済みならやはり死ぬ。
+
+=head2 変身の掛け声のメソッド
+
+  use utf8;
+  my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
+  $nagisa->dual_aurora_wave($honoka);           # デュアル・オーロラ・ウェイブ!
+  # または（変身済みの子がもう一度変身すると死ぬので、どちらか一方）
+  # $nagisa->デュアルオーロラウェイブ($honoka);
+
+  my ($nozomi) = Acme::PrettyCure->girls('Five');
+  $nozomi->dual_aurora_wave;   # 死ぬ: 夢原のぞみ transforms with プリキュア・メタモルフォーゼ!, ...
+
+変身の掛け声の名前のメソッドで C<transform> する。名前は、ローマ字や英語の名前（C<metamorphose>、C<smile_charge> など）と、掛け声から「・」「!」「、」や空白を外した日本語の名前（C<use utf8> のもとで C<< $nozomi->プリキュアメタモルフォーゼ >>）の 2 つ。メソッドはすべてのキャラクターにあり、違う作品の掛け声で呼ぶと、その子の掛け声を添えて死ぬ。掛け声の無い作品（ハピネスチャージ、アラモード）のキャラクターと、作品のチームと別にひとりで変身する子のうち自分の掛け声の無い子（キュアフラワー）は、どの掛け声でも死ぬ。
+
+C<transform_calls> は、その子の掛け声（メソッドの名前から掛け声へのハッシュ）。C<transform_by($words, @buddies)> は、掛け声の言葉で変身する。
 
 =head2 is_precure
 
