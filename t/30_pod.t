@@ -17,7 +17,7 @@ my ($methods) = $text =~ /^METHODS\n(.*?)^\S/ms;
 my @methods = $methods =~ /^  (\w+)\n/mg;
 is(
     \@methods,
-    [qw(girls members tv_series all_series now work works movie movies allstar)],
+    [qw(girls members tv_series all_series now work works movie movies allstar lang)],
     'each method has its own heading'
 );
 

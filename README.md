@@ -41,6 +41,11 @@ $nagisa->marble_screw($honoka);     # ブラックサンダー! ホワイトサ�
 
 # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
 $tsubomi->image;
+
+# 誰も得をしない I18N
+Acme::PrettyCure->lang('en');       # use Acme::PrettyCure lang => 'en'; でも
+say $tsubomi->name;                 # Cure Blossom
+say $work->title;                   # Heart Catch Precure
 ```
 
 # DESCRIPTION
@@ -187,6 +192,25 @@ Acme::PrettyCure->allstar;
 ```
 
 テレビシリーズの全員（`AllStar`）が、作品ごとに変身する。映画だけのプリキュア（キュアエコーなど）は入らない。
+
+## lang
+
+```perl
+use Acme::PrettyCure lang => 'en';
+Acme::PrettyCure->lang('en');
+say Acme::PrettyCure->lang;     # en
+```
+
+名前、題名、台詞の言語（下の「I18N」）。渡すと、その言語にする。
+
+# I18N
+
+誰も得をしない I18N（[Acme::PrettyCure::I18N](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AI18N)）。既定は日本語で、出力は今までと変わらない。英語（`en`）にすると、次のように出る。
+
+- キャラクターの名前、妖精の名前、作品と映画の題名は、公式の英語の表記（海外での配信の名前と題名。無ければ英語版の Wikipedia）。映画の題名は、公式サイトの書き方のまま大文字のものが多い。Netflix の吹き替え版（Glitter Force）の名前は使わない
+- 公式の訳が無い台詞と技の名前は、訳さずにヘボン式のローマ字にする（「プリキュア・マーブル・スクリュー」は「Purikyua Māburu Sukuryū」）。漢字を含む台詞は、辞書が無いと読めないので日本語のまま
+
+言語は `lang` か、環境変数 `ACME_PRETTYCURE_LANG` で決める。システムのロケール（`LANG`）は見ない。
 
 # キャラクター
 

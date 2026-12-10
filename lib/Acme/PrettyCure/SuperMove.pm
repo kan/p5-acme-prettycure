@@ -7,13 +7,14 @@ use experimental qw(class keyword_any);
 class Acme::PrettyCure::SuperMove;
 
 use Acme::PrettyCure::Data;
+use Acme::PrettyCure::I18N qw(loc);
 
 # The name of the move in Acme::PrettyCure::Data (MarbleScrew, ...).
 field $name :param :reader;
 field $data = Acme::PrettyCure::Data->super_move($name) // die "can't find $name at pretty cure\n";
 
 # Its name, as the girls call it (プリキュア・マーブルスクリュー).
-method title { $data->{title} }
+method title { loc($data->{title}) }
 
 # The series it is of.
 method series_name { $data->{series} }
@@ -32,7 +33,7 @@ method is_combined { $data->{members}->@* > 1 ? true : false }
 # the names of some of them who say it at once, or `together` for all of them) and the words, in
 # order; copies, which the caller may change. Nothing for a move whose words are not known.
 method lines {
-    map { { by => ref $_->[0] ? [ $_->[0]->@* ] : $_->[0], words => $_->[1] } }
+    map { { by => ref $_->[0] ? [ $_->[0]->@* ] : $_->[0], words => loc($_->[1]) } }
         ($data->{lines} // [])->@*;
 }
 
