@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-11
+
 - `girls` takes First only for a team left out (or undef): `girls(0)` and `girls('')` die as teams that are not there, as `precure girls 0` does (#69)
 - `transform` with the girls of other series as buddies (the teams of the movies): after her own team, those of each other series transform as their series does, and a girl of no series on her own (#68)
   - DreamStars, ALaModeMovie, HealingoodMovie and WonderfulMovie died before; now they transform
@@ -139,6 +141,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 - Original version
 
+[3.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v3.0.0
 [2.1.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v2.1.0
 [2.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v2.0.0
 [1.0.0]: https://github.com/kan/p5-acme-prettycure/releases/tag/v1.0.0
