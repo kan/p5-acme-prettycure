@@ -6,16 +6,21 @@ use experimental qw(class);
 # team (`fairies` of the series).
 class Acme::PrettyCure::Fairy;
 
-use Encode qw(encode_utf8);
+use Encode                 qw(encode_utf8);
+use Acme::PrettyCure::I18N qw(loc);
 
-field $name :param :reader;
+field $name :param;
+
+# Her name, in the language of Acme::PrettyCure::I18N.
+method name { loc($name) }
 
 # The name of the girl she is the partner of (Acme::PrettyCure::Girl::<name>), or undef.
 field $partner :param :reader = undef;
 
-# Prints a line of hers, with her name, in the color of the terminal: a fairy has no color of her own.
+# Prints a line of hers as it is given, with her name in the language (ラビリン「スタート!」), in the
+# color of the terminal: a fairy has no color of her own.
 method say ($text) {
-    print encode_utf8("$name「$text」\n");
+    print encode_utf8(loc('[_1]「[_2]」', $self->name, $text) . "\n");
 }
 
 1;

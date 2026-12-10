@@ -7,6 +7,19 @@ our $VERSION = '2.1.0';
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Work;
 use Acme::PrettyCure::Movie;
+use Acme::PrettyCure::I18N;
+
+# `use Acme::PrettyCure lang => 'en'`: the language of the names and the words (#53).
+sub import ($class, @args) {
+    die "Acme::PrettyCure takes lang => \$lang only: @args\n" if @args % 2;
+    my %args = @args;
+    die "Acme::PrettyCure takes lang => \$lang only: " . join(', ', sort keys %args) . "\n"
+        if grep { $_ ne 'lang' } keys %args;
+    $class->lang($args{lang}) if exists $args{lang};
+}
+
+# The language of the names and the words (Acme::PrettyCure::I18N); given one, sets it.
+sub lang ($class, @value) { Acme::PrettyCure::I18N->lang(@value) }
 
 # The girls of a team: a series (First, Smile, ...) or a team of the movies (AllStar, ...).
 sub girls ($class, $team = undef) {
@@ -101,6 +114,11 @@ Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
 
   # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
   $tsubomi->image;
+
+  # 誰も得をしない I18N
+  Acme::PrettyCure->lang('en');       # use Acme::PrettyCure lang => 'en'; でも
+  say $tsubomi->name;                 # Cure Blossom
+  say $work->title;                   # Heart Catch Precure
 
 =head1 DESCRIPTION
 
@@ -248,6 +266,32 @@ C<girls> と同じ。
   Acme::PrettyCure->allstar;
 
 テレビシリーズの全員（C<AllStar>）が、作品ごとに変身する。映画だけのプリキュア（キュアエコーなど）は入らない。
+
+=head2 lang
+
+  use Acme::PrettyCure lang => 'en';
+  Acme::PrettyCure->lang('en');
+  say Acme::PrettyCure->lang;     # en
+
+名前、題名、台詞の言語（下の「I18N」）。渡すと、その言語にする。
+
+=head1 I18N
+
+誰も得をしない I18N（L<Acme::PrettyCure::I18N>）。既定は日本語で、出力は今までと変わらない。英語（C<en>）にすると、次のように出る。
+
+=over 4
+
+=item *
+
+キャラクターの名前、妖精の名前、作品と映画の題名は、公式の英語の表記（海外での配信の名前と題名。無ければ英語版の Wikipedia）。映画の題名は、公式サイトの書き方のまま大文字のものが多い。Netflix の吹き替え版（Glitter Force）の名前は使わない
+
+=item *
+
+公式の訳が無い台詞と技の名前は、訳さずにヘボン式のローマ字にする（「プリキュア・マーブル・スクリュー」は「Purikyua Māburu Sukuryū」）。漢字を含む台詞は、辞書が無いと読めないので日本語のまま
+
+=back
+
+言語は C<lang> か、環境変数 C<ACME_PRETTYCURE_LANG> で決める。システムのロケール（C<LANG>）は見ない。
 
 =head1 キャラクター
 

@@ -14,6 +14,7 @@ use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Team;
 use Acme::PrettyCure::Fairy;
 use Acme::PrettyCure::SuperMove;
+use Acme::PrettyCure::I18N qw(loc);
 
 # The data of the girl of this class: the girl of the nearest class under Acme::PrettyCure::Girl:: that
 # is in the data. __CLASS__ is the class of the object being made, so this is also right for a subclass
@@ -46,13 +47,14 @@ sub to_boolean ($v) {
     return $v ? true : false;
 }
 
-method human_name   { $data->{human_name} }
-method precure_name { $data->{precure_name} }
+# The names and the words are in the language of Acme::PrettyCure::I18N (Japanese, unless set).
+method human_name   { loc($data->{human_name}) }
+method precure_name { loc($data->{precure_name}) }
 method age          { $data->{age} }
 method blood_type   { $data->{blood_type} }
 method color        { $data->{color} }
-method fairy_name   { $data->{fairy_name} }
-method message      { $data->{message} }
+method fairy_name   { loc($data->{fairy_name}) }
+method message      { loc($data->{message}) }
 method image_url    { $data->{image_url} // '' }
 
 method birthday {
@@ -65,7 +67,7 @@ method birthday {
 # strings did). Nothing (an empty string in scalar context) for a girl whose words are not known
 # (CureSupreme, CurePuka).
 method challenge {
-    my @lines = map { ref $_ ? $_->{together} // () : $_ } $data->{challenge}->@*;
+    my @lines = map { loc($_) } map { ref $_ ? $_->{together} // () : $_ } $data->{challenge}->@*;
     return wantarray ? @lines : $lines[-1] // '';
 }
 
@@ -73,15 +75,15 @@ method challenge {
 # is what her fairy says, and `{ together => ... }` is what she says with her fairy.
 my method recite ($key) {
     for my $line (($data->{$key} // [])->@*) {
-        if (!ref $line) { $self->say($line); next }
+        if (!ref $line) { $self->say(loc($line)); next }
         die "a line of $key is a string, or fairy or together\n"
             unless exists $line->{together} || exists $line->{fairy};
 
         # Both need her fairy: with none, the data is wrong (t/50_data.t), and she would say a line
         # of two alone.
         my $fairy = $self->fairy // die $self->human_name . " has no fairy to say it\n";
-        if   (exists $line->{together}) { $self->say($line->{together}) }
-        else                            { $fairy->say($line->{fairy}) }
+        if   (exists $line->{together}) { $self->say(loc($line->{together})) }
+        else                            { $fairy->say(loc($line->{fairy})) }
     }
 }
 
@@ -147,7 +149,7 @@ method powerup (@buddies) {
 
     if ($is_precure && defined $team && data_name(ref $self) ne $form) {
         my $series = Acme::PrettyCure::Data->series($data->{series} // '') // {};
-        $self->say($_) for (($series->{powerups} // {})->{$team}{call} // [])->@*;
+        $self->say(loc($_)) for (($series->{powerups} // {})->{$team}{call} // [])->@*;
     }
     my @girls = ($self->&take_form($form), map { $_->[0]->&take_form($_->[1]) } @pairs);
     return wantarray ? @girls : $girls[0];
@@ -180,7 +182,8 @@ method is_precure (@value) {
 
 method name { $is_precure ? $self->precure_name : $self->human_name }
 
-# Prints a line in her color.
+# Prints a line in her color, as it is given: those who give the words of the data give them in the
+# language (`loc`).
 method say ($text) {
     my $color = $self->color;
     print "\e[38;5;${color}m" if defined $color;
@@ -319,6 +322,8 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
 =head1 DESCRIPTION
 
 全部のキャラクターの基底クラスです。キャラクターごとのクラス（C<Acme::PrettyCure::Girl::CureXxx>）は、これを C<:isa> で継いだ 1 行のクラスで、名前や台詞などのデータは L<Acme::PrettyCure::Data> にあります。どう変身するかは L<Acme::PrettyCure::Team> が決めます。
+
+名前と台詞は、L<Acme::PrettyCure::I18N> の言語で返し、出す（既定は日本語で、データのまま）。
 
 =head1 METHODS
 

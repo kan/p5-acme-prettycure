@@ -11,13 +11,6 @@ use Acme::PrettyCure;
 use Acme::PrettyCure::SuperMove;
 use Acme::PrettyCure::Girl::CureFlower;
 
-# Runs the code without what it prints, and returns what it returns.
-sub quietly :prototype(&) ($code) {
-    open my $out, '>', \my $output or die $!;
-    local *STDOUT = $out;
-    return $code->();
-}
-
 my $move = Acme::PrettyCure::SuperMove->new(name => 'MarbleScrew');
 isa_ok($move, ['Acme::PrettyCure::SuperMove'], 'new');
 is($move->title,            'プリキュア・マーブル・スクリュー',        'title');

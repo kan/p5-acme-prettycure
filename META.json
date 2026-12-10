@@ -52,6 +52,7 @@
          "requires" : {
             "IO::Socket::SSL" : "1.968",
             "Imager" : "0",
+            "Locale::Maketext" : "0",
             "Time::Piece" : "0",
             "perl" : "v5.44.0"
          }

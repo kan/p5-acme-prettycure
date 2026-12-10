@@ -9,13 +9,6 @@ use Test::PrettyCure;
 
 use Acme::PrettyCure;
 
-# Runs the code without what it prints, and returns what it returns, in list context.
-sub quietly :prototype(&) ($code) {
-    open my $out, '>', \my $output or die $!;
-    local *STDOUT = $out;
-    return $code->();
-}
-
 # HeartCatch: スーパーシルエット, the four of them, after the call the leader says.
 my ($tsubomi, @hc) = Acme::PrettyCure->girls('HeartCatch');
 quietly { $tsubomi->transform(@hc) };

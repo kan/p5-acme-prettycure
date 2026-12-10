@@ -9,12 +9,13 @@ class Acme::PrettyCure::Work;
 use Time::Piece ();
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Fairy;
+use Acme::PrettyCure::I18N qw(loc);
 
 # The name of the series in Acme::PrettyCure::Data (First, Smile, ...).
 field $name :param :reader;
 field $data = Acme::PrettyCure::Data->series($name) // die "can't find $name at pretty cure\n";
 
-method title  { $data->{title} }
+method title  { loc($data->{title}) }
 method number { $data->{number} }
 
 # The title of its article in ja.wikipedia.org, as Wikipedia writes it: not always its title (the

@@ -8,13 +8,14 @@ class Acme::PrettyCure::Movie;
 
 use Time::Piece ();
 use Acme::PrettyCure::Data;
+use Acme::PrettyCure::I18N qw(loc);
 use Acme::PrettyCure::Work;
 
 # The name of the movie in Acme::PrettyCure::Data (HappinessChargeMovie, AllStarF, ...).
 field $name :param :reader;
 field $data = Acme::PrettyCure::Data->movie($name) // die "can't find $name at pretty cure\n";
 
-method title { $data->{title} }
+method title { loc($data->{title}) }
 
 # The day it was released, as Time::Piece.
 method released { Time::Piece->strptime($data->{released}, '%Y-%m-%d') }
