@@ -6,10 +6,17 @@ use experimental qw(class);
 # team (`fairies` of the series).
 class Acme::PrettyCure::Fairy;
 
+use Encode qw(encode_utf8);
+
 field $name :param :reader;
 
 # The name of the girl she is the partner of (Acme::PrettyCure::Girl::<name>), or undef.
 field $partner :param :reader = undef;
+
+# Prints a line of hers, with her name, in the color of the terminal: a fairy has no color of her own.
+method say ($text) {
+    print encode_utf8("$name「$text」\n");
+}
 
 1;
 
@@ -27,8 +34,12 @@ Acme::PrettyCure::Fairy - プリキュアの妖精
   say $fairy->name;       # フラッピ
   say $fairy->partner;    # CureBloom
 
+  $nodoka->fairy->say('スタート!');    # ラビリン「スタート!」
+
 =head1 DESCRIPTION
 
 キャラクターのパートナーの妖精（C<partner> はそのキャラクターの名前）、またはチーム全体の妖精（C<partner> は undef）。C<< Acme::PrettyCure::Girl->fairy >> と C<< Acme::PrettyCure::Work->fairies >> が返す。
+
+C<< $fairy->say($text) >> は、妖精の台詞を「ラビリン「スタート!」」のように名前を付けて、端末の既定の色で出す。パートナーの妖精は、キャラクターの変身（C<transform>）と C<powerup> の中で台詞を言う。
 
 =cut
