@@ -191,9 +191,33 @@ method say ($text) {
     print "\e[0m" if defined $color;
 }
 
-# Transforms with the buddies, as her series does (Acme::PrettyCure::Team).
+# Whether two girls are of one team: of one series (CureBloom and CureWindy, of SplashStar), or both
+# among the members of a TV series (CureDream and MilkyRose of FiveGoGo, though their series are Yes and
+# FiveGoGo). A girl of no series (CureSupreme) is of none.
+my sub one_team ($girl, $other) {
+    my $series = $girl->series_name;
+    return true if defined $series && $series eq ($other->series_name // '');
+    my ($a, $b) = map { data_name(ref $_) } $girl, $other;
+    any {
+        my @members = Acme::PrettyCure::Data->members($_);
+        (any { $_ eq $a } @members) && (any { $_ eq $b } @members)
+    } Acme::PrettyCure::Data->series_names;
+}
+
+# Transforms with the buddies, as her series does (Acme::PrettyCure::Team). The buddies of other teams
+# (a team of a movie: DreamStars) transform after her, each team with its own girls as its data says,
+# led by the first of them; a girl of no team (CureSupreme) transforms on her own (#68). Those of other
+# teams transformed already are passed over, as the teams pass over their own.
 method transform (@buddies) {
-    return Acme::PrettyCure::Team->for_girl($self)->transform($self, @buddies);
+    my @mine = grep { one_team($self,  $_) } @buddies;
+    my @rest = grep { !one_team($self, $_) && !$_->is_precure } @buddies;
+    Acme::PrettyCure::Team->for_girl($self)->transform($self, @mine);
+    while (my $leader = shift @rest) {
+        my @theirs = grep { one_team($leader, $_) } @rest;
+        @rest = grep { !one_team($leader, $_) } @rest;
+        $leader->transform(@theirs);
+    }
+    return $self;
 }
 
 # The calls she transforms with (#51): `calls` of hers, or else of `transform` of her series, unless she
@@ -336,6 +360,8 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
   $girl->transform(@buddies);
 
 仲間と一緒に、作品のとおりに変身して、名乗りと決め台詞を出す。パートナーの妖精が変身の途中で言う台詞（ヒーリングっど♥の「スタート!」、デリシャスパーティの「コメコメ!」など）は、妖精の名前を付けて出す（L<Acme::PrettyCure::Fairy>）。相方がいないと変身できないキャラクター（キュアブラックなど）は、相方がいなければ死ぬ（「ほのかがいないと変身できないメポ!」のように、妖精の言う台詞で）。変身済みならやはり死ぬ。
+
+仲間にほかの作品の子がいる（映画のチーム。C<DreamStars> など）と、まず自分の作品の子と変身し、続けてほかの作品の子が、作品ごとに、その作品の最初の子を先頭にして、その作品のとおりに変身する。作品の無い子（キュアシュプリームなど）は、ひとりで変身する。ほかの作品の子で変身済みの子は飛ばす。
 
 =head2 変身の掛け声のメソッド
 

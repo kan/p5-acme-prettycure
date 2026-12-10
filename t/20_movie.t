@@ -3,6 +3,7 @@ use utf8;
 use Test2::V0;
 use lib 't/lib';
 use Test::PrettyCure;
+use Encode qw(decode_utf8);
 
 # The movies (Acme::PrettyCure::Movie), and the girls only of the movies (#45).
 
@@ -86,5 +87,51 @@ for my $name (qw(CureSupreme CurePuka)) {
     is([ $girl->challenge ],    [], "$name has no challenge");
     is(scalar $girl->challenge, '', "$name: an empty string in scalar context");
 }
+
+# The girls of a movie of more than one series transform, each series with its own girls (#68).
+subtest 'the girls of a movie transform' => sub {
+    for my $name (map { $_->name } Acme::PrettyCure->movies) {
+        my ($leader, @buddies) = Acme::PrettyCure->girls($name);
+        ok(
+            lives {
+                quietly { $leader->transform(@buddies) }
+            },
+            $name
+        ) or note $@;
+    }
+
+    my ($flora, @buddies) = Acme::PrettyCure->girls('DreamStars');
+    my $output = '';
+    {
+        open my $out, '>', \$output or die $!;
+        local *STDOUT = $out;
+        $flora->transform(@buddies);
+    }
+    $output = decode_utf8($output) =~ s/\e\[[0-9;]*m//gr;
+    like(
+        $output,
+        qr/^Go! プリンセスプリキュア!\n.*^魔法つかいプリキュア!\n.*^キラキラ☆プリキュアアラモード!\n\z/ms,
+        'DreamStars: each series after the other, with its finale'
+    );
+
+  # Every girl but CureFelice: the third girl of a pair does not transform with it, in the TV series
+  # either (MaxHeart and ShinyLuminous, as t/data/golden.json records).
+    for my $girl ($flora, @buddies) {
+        my $name = ref($girl) =~ s/.*:://r;
+        next if $name eq 'CureFelice';
+        ok($girl->is_precure, "$name is transformed");
+    }
+
+    # A girl of another series who has transformed already is passed over.
+    my ($miracle, $magical) = Acme::PrettyCure->girls('MahoGirls');
+    quietly { $miracle->transform($magical) };
+    my ($princess, @princesses) = Acme::PrettyCure->girls('GoPrincess');
+    ok(
+        lives {
+            quietly { $princess->transform(@princesses, $miracle, $magical) }
+        },
+        'with buddies of another series transformed already'
+    ) or note $@;
+};
 
 done_testing;
