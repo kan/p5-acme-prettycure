@@ -1494,6 +1494,531 @@ my @SUPER_MOVES = (
             [ together => 'プリキュア・オール・フォー・ユー!' ],
         ],
     },
+
+    # StarTwinkle: the moves of the constellations, which are stronger, are left out.
+    StarPunch => {
+        title   => 'プリキュア・スター・パンチ',
+        series  => 'StarTwinkle',
+        method  => 'star_punch',
+        members => [qw(CureStar)],
+        lines   => [
+            [ CureStar => 'プリキュア! スター・パンチ!' ],
+        ],
+    },
+    MilkyShock => {
+        title   => 'プリキュア・ミルキー・ショック',
+        series  => 'StarTwinkle',
+        method  => 'milky_shock',
+        members => [qw(CureMilky)],
+        lines   => [
+            [ CureMilky => 'プリキュア! ミルキー・ショック!' ],
+        ],
+    },
+    SoleilShoot => {
+        title   => 'プリキュア・ソレイユ・シュート',
+        series  => 'StarTwinkle',
+        method  => 'soleil_shoot',
+        members => [qw(CureSoleil)],
+        lines   => [
+            [ CureSoleil => 'プリキュア! ソレイユ・シュート!' ],
+        ],
+    },
+    SeleneArrow => {
+        title   => 'プリキュア・セレーネ・アロー',
+        series  => 'StarTwinkle',
+        method  => 'selene_arrow',
+        members => [qw(CureSelene)],
+        lines   => [
+            [ CureSelene => 'プリキュア! セレーネ・アロー!' ],
+        ],
+    },
+    CosmoShining => {
+        title   => 'プリキュア・コスモ・シャイニング',
+        series  => 'StarTwinkle',
+        method  => 'cosmo_shining',
+        members => [qw(CureCosmo)],
+        lines   => [
+            [ CureCosmo => 'レインボーパフューム! 行くニャン♡' ],
+            [ CureCosmo => 'プリキュア! コスモシャイニング!' ],
+        ],
+    },
+    RainbowSplash => {
+        title   => 'プリキュア・レインボー・スプラッシュ',
+        series  => 'StarTwinkle',
+        method  => 'rainbow_splash',
+        members => [qw(CureCosmo)],
+        lines   => [
+            [ CureCosmo => 'レインボーパフューム! 行くニャン♡' ],
+            [ CureCosmo => 'クルクルチャージ!' ],
+            [ CureCosmo => 'プリキュア! レインボースプラッシュ!' ],
+        ],
+    },
+    SouthernCrossShot => {
+        title   => 'プリキュア・サザンクロス・ショット',
+        series  => 'StarTwinkle',
+        method  => 'southern_cross_shot',
+        members => [qw(CureStar CureMilky CureSoleil CureSelene)],
+        lines   => [
+            [ together   => '宇宙に輝け! イマジネーションの力! トゥインクルステッキ!' ],
+            [ CureStar   => 'スター☆トゥインクル!' ],
+            [ CureMilky  => 'ミルキー☆トゥインクル!' ],
+            [ CureSoleil => 'ソレイユ☆トゥインクル!' ],
+            [ CureSelene => 'セレーネ☆トゥインクル!' ],
+            [ together   => 'プリキュア・サザンクロス・ショット!' ],
+        ],
+    },
+    StarTwinkleImagination => {
+        title   => 'プリキュア・スタートゥインクル・イマジネーション',
+        series  => 'StarTwinkle',
+        method  => 'star_twinkle_imagination',
+        members => [qw(CureStar CureMilky CureSoleil CureSelene CureCosmo)],
+        lines   => [
+            [ CureStar => 'シャイニートゥインクルペン!' ],
+            [ together => 'トゥインクル!' ],
+            [ together => 'トゥインクル!' ],
+            [ together => 'イマジネーションの輝き! なりたい自分に!' ],
+            [ together => 'プリキュア・スタートゥインクル・イマジネーション!' ],
+        ],
+    },
+
+    # Healingood.
+    HealingFlower => {
+        title   => 'プリキュア・ヒーリング・フラワー',
+        series  => 'Healingood',
+        method  => 'healing_flower',
+        members => [qw(CureGrace)],
+        lines   => [
+            [ CureGrace => 'エレメントチャージ!' ],
+            [ CureGrace => 'ヒーリングゲージ上昇!' ],
+            [ CureGrace => 'プリキュア! ヒーリング・フラワー!' ],
+        ],
+    },
+    HealingStream => {
+        title   => 'プリキュア・ヒーリング・ストリーム',
+        series  => 'Healingood',
+        method  => 'healing_stream',
+        members => [qw(CureFontaine)],
+        lines   => [
+            [ CureFontaine => 'エレメントチャージ!' ],
+            [ CureFontaine => 'ヒーリングゲージ上昇!' ],
+            [ CureFontaine => 'プリキュア! ヒーリング・ストリーム!' ],
+        ],
+    },
+    HealingFlash => {
+        title   => 'プリキュア・ヒーリング・フラッシュ',
+        series  => 'Healingood',
+        method  => 'healing_flash',
+        members => [qw(CureSparkle)],
+        lines   => [
+            [ CureSparkle => 'エレメントチャージ!' ],
+            [ CureSparkle => 'ヒーリングゲージ上昇!' ],
+            [ CureSparkle => 'プリキュア! ヒーリング・フラッシュ!' ],
+        ],
+    },
+    HealingHurricane => {
+        title   => 'プリキュア・ヒーリング・ハリケーン',
+        series  => 'Healingood',
+        method  => 'healing_hurricane',
+        members => [qw(CureEarth)],
+        lines   => [
+            [ CureEarth => 'エレメントチャージ!' ],
+            [ CureEarth => '舞い上がれ、癒やしの風! プリキュア! ヒーリング・ハリケーン!' ],
+        ],
+    },
+    HealingOasis => {
+        title   => 'プリキュア・ヒーリング・オアシス',
+        series  => 'Healingood',
+        method  => 'healing_oasis',
+        members => [qw(CureGrace CureFontaine CureSparkle)],
+        lines   => [
+            [ together     => 'トリプルハートチャージ!' ],
+            [ CureGrace    => '届け!' ],
+            [ CureFontaine => '癒しの!' ],
+            [ CureSparkle  => 'パワー!' ],
+        ],
+    },
+    FinalHealingoodShower => {
+        title   => 'プリキュア・ファイナル・ヒーリングっどシャワー',
+        series  => 'Healingood',
+        method  => 'final_healingood_shower',
+        members => [qw(CureGrace CureFontaine CureSparkle CureEarth)],
+        lines   => [
+            [ together => 'アメイジングお手当て! 準備OK♥' ],
+            [ together => 'プリキュア! ファイナル! ヒーリングっど♥シャワー!' ],
+        ],
+    },
+
+    # Tropical.
+    OtentoSummerStrike => {
+        title   => 'プリキュア・おてんとサマーストライク',
+        series  => 'Tropical',
+        method  => 'otento_summer_strike',
+        members => [qw(CureSummer)],
+        lines   => [
+            [ CureSummer => 'プリキュア! おてんとサマーストライク!' ],
+        ],
+    },
+    MokomokoCoralDiffusion => {
+        title   => 'プリキュア・もこもこコーラルディフュージョン',
+        series  => 'Tropical',
+        method  => 'mokomoko_coral_diffusion',
+        members => [qw(CureCoral)],
+        lines   => [
+            [ CureCoral => 'プリキュア! もこもこコーラルディフュージョン!' ],
+        ],
+    },
+    PanpakaPapayaShot => {
+        title   => 'プリキュア・ぱんぱかパパイアショット',
+        series  => 'Tropical',
+        method  => 'panpaka_papaya_shot',
+        members => [qw(CurePapaya)],
+        lines   => [
+            [ CurePapaya => 'プリキュア! ぱんぱかパパイアショット!' ],
+        ],
+    },
+    ButtobiFlamingoSmash => {
+        title   => 'プリキュア・ぶっとびフラミンゴスマッシュ',
+        series  => 'Tropical',
+        method  => 'buttobi_flamingo_smash',
+        members => [qw(CureFlamingo)],
+        lines   => [
+            [ CureFlamingo => 'プリキュア! ぶっとびフラミンゴスマッシュ!' ],
+        ],
+    },
+    KurukuruLaMerStream => {
+        title   => 'プリキュア・くるくるラメールストリーム',
+        series  => 'Tropical',
+        method  => 'kurukuru_la_mer_stream',
+        members => [qw(CureLaMer)],
+        lines   => [
+            [ CureLaMer => 'プリキュア! くるくるラメールストリーム!' ],
+        ],
+    },
+    MixTropical => {
+        title   => 'プリキュア・ミックストロピカル',
+        series  => 'Tropical',
+        method  => 'mix_tropical',
+        members => [qw(CureSummer CureCoral CurePapaya CureFlamingo)],
+        lines   => [
+            [ CureSummer   => '飛び出せ元気なハート!' ],
+            [ CureCoral    => 'やさしいハート!' ],
+            [ CurePapaya   => 'かしこいハート!' ],
+            [ CureFlamingo => '燃え立つハート!' ],
+            [ together     => 'ハートドキドキドッキング!' ],
+            [ together     => 'プリキュア・ミックストロピカル!' ],
+        ],
+    },
+    LandBeatDynamic => {
+        title   => 'プリキュア・ランドビートダイナミック',
+        series  => 'Tropical',
+        method  => 'land_beat_dynamic',
+        members => [qw(CureSummer CureCoral CurePapaya CureFlamingo CureLaMer)],
+        lines   => [
+            [ together => '5つの力! 大地を照らせ!' ],
+            [ together => 'プリキュア・ランドビート・ダイナミック!' ],
+        ],
+    },
+    MarineBeatDynamic => {
+        title   => 'プリキュア・マリンビートダイナミック',
+        series  => 'Tropical',
+        method  => 'marine_beat_dynamic',
+        members => [qw(CureSummer CureCoral CurePapaya CureFlamingo CureLaMer)],
+        lines   => [
+            [ together => '5つの力! 海に轟け!!' ],
+            [ together => 'プリキュア・マリンビート・ダイナミック!' ],
+        ],
+    },
+    SuperTropicalParadise => {
+        title   => 'プリキュア・スーパートロピカルパラダイス',
+        series  => 'Tropical',
+        method  => 'super_tropical_paradise',
+        members => [qw(CureSummer CureCoral CurePapaya CureFlamingo CureLaMer)],
+        lines   => [
+            [ together => '5つの力! 世界にドカンとトロピカれ!!' ],
+            [ together => 'プリキュア・スーパートロピカルパラダイス!' ],
+        ],
+    },
+
+    # Delicious.
+    PreciousTriangle => {
+        title   => 'プリキュア・プレシャストライアングル',
+        series  => 'Delicious',
+        method  => 'precious_triangle',
+        members => [qw(CurePrecious)],
+        lines   => [
+            [ CurePrecious => 'プリキュア! プレシャストライアングル!' ],
+        ],
+    },
+    SpicyCircle => {
+        title   => 'プリキュア・スパイシーサークル',
+        series  => 'Delicious',
+        method  => 'spicy_circle',
+        members => [qw(CureSpicy)],
+        lines   => [
+            [ CureSpicy => 'プリキュア! スパイシーサークル!' ],
+        ],
+    },
+    YumYumLines => {
+        title   => 'プリキュア・ヤムヤムラインズ',
+        series  => 'Delicious',
+        method  => 'yum_yum_lines',
+        members => [qw(CureYumYum)],
+        lines   => [
+            [ CureYumYum => 'プリキュア! ヤムヤムラインズ!' ],
+        ],
+    },
+    FinaleBouquet => {
+        title   => 'プリキュア・フィナーレ・ブーケ',
+        series  => 'Delicious',
+        method  => 'finale_bouquet',
+        members => [qw(CureFinale)],
+        lines   => [
+            [ CureFinale => 'プリキュア! フィナーレ・ブーケ!' ],
+        ],
+    },
+    DeliciousFinaleFanfare => {
+        title   => 'プリキュア・デリシャスフィナーレ・ファンファーレ',
+        series  => 'Delicious',
+        method  => 'delicious_finale_fanfare',
+        members => [qw(CureFinale)],
+        lines   => [
+            [ CureFinale => 'ブルーミン・ダンシンフルーツ!' ],
+        ],
+    },
+    MixHeartAttack => {
+        title   => 'プリキュア・ミックスハートアタック',
+        series  => 'Delicious',
+        method  => 'mix_heart_attack',
+        members => [qw(CurePrecious CureSpicy CureYumYum)],
+        lines   => [
+            [ together     => 'トリプルミックス!' ],
+            [ together     => 'デリシャスチャージ!' ],
+            [ CurePrecious => 'プレシャスフレイバー!' ],
+            [ CureSpicy    => 'スパイシーフレイバー!' ],
+            [ CureYumYum   => 'ヤムヤムフレイバー!' ],
+        ],
+    },
+    LightMyDelicious => {
+        title   => 'プリキュア・ライト・マイ・デリシャス',
+        series  => 'Delicious',
+        method  => 'light_my_delicious',
+        members => [qw(CurePrecious CureSpicy CureYumYum CureFinale)],
+        lines   => [
+            [ together => '心をひとつに!' ],
+            [ together => 'プリキュア! ライト・マイ・デリシャス!' ],
+        ],
+    },
+
+    # HirogaruSky: the words of the moves of their own are not given as such (ja.wikipedia.org).
+    HeroGirlSkyPunch => {
+        title   => 'ヒーローガールスカイパンチ',
+        series  => 'HirogaruSky',
+        method  => 'hero_girl_sky_punch',
+        members => [qw(CureSky)],
+    },
+    HeroGirlPrismShot => {
+        title   => 'ヒーローガールプリズムショット',
+        series  => 'HirogaruSky',
+        method  => 'hero_girl_prism_shot',
+        members => [qw(CurePrism)],
+    },
+    HirogaruWingAttack => {
+        title   => 'ひろがるウィングアタック',
+        series  => 'HirogaruSky',
+        method  => 'hirogaru_wing_attack',
+        members => [qw(CureWing)],
+    },
+    HirogaruButterflyPress => {
+        title   => 'ひろがるバタフライプレス',
+        series  => 'HirogaruSky',
+        method  => 'hirogaru_butterfly_press',
+        members => [qw(CureButterfly)],
+    },
+    HirogaruMagicAwardsEnd => {
+        title   => 'ひろがるマジックアワーズエンド',
+        series  => 'HirogaruSky',
+        method  => 'hirogaru_magic_awards_end',
+        members => [qw(CureMajesty)],
+    },
+    UpdraftShining => {
+        title   => 'プリキュア・アップドラフト・シャイニング',
+        series  => 'HirogaruSky',
+        method  => 'updraft_shining',
+        members => [qw(CureSky CurePrism)],
+        lines   => [
+            [ CureSky   => 'スカイブルー!' ],
+            [ CurePrism => 'プリズムホワイト!' ],
+            [ together  => 'プリキュア・アップドラフト・シャイニング!' ],
+        ],
+    },
+    TitanicRainbowAttack => {
+        title   => 'プリキュア・タイタニック・レインボーアタック',
+        series  => 'HirogaruSky',
+        method  => 'titanic_rainbow_attack',
+        members => [qw(CureWing CureButterfly)],
+        lines   => [
+            [ CureButterfly => 'すべての色を1つに! ミックスパレット!' ],
+            [ CureButterfly => 'レッド! イエロー! ブルー! ホワイト!' ],
+            [ CureButterfly => 'まぜまぜカラーチャージ!' ],
+            [ CureButterfly => 'プリキュア・タイタニック・レインボー!' ],
+            [ CureButterfly => 'アタック!' ],
+        ],
+    },
+    MajesticHalation => {
+        title   => 'プリキュア・マジェスティック・ハレーション',
+        series  => 'HirogaruSky',
+        method  => 'majestic_halation',
+        members => [qw(CureSky CurePrism CureWing CureButterfly CureMajesty)],
+        lines   => [
+            [ together => 'マジェスティクルニクルン!' ],
+            [ together => 'ひろがる世界にテイクオフ!' ],
+            [ together => 'プリキュア・マジェスティック・ハレーション!' ],
+        ],
+    },
+
+    # Wonderful: no move of her own to purify; the moves of two, and of the four of them.
+    FriendLiberare => {
+        title   => 'プリキュア・フレンドリベラーレ',
+        series  => 'Wonderful',
+        method  => 'friend_liberare',
+        members => [qw(CureWonderful CureFriendy)],
+        lines   => [
+            [ together => 'ワンダフルをきみに!' ],
+            [ together => 'ワン! ワン! わーん!' ],
+            [ together => 'ガルガルなこころ、とんでけー!' ],
+        ],
+    },
+    AmitieLumiere => {
+        title   => 'プリキュア・アミティールミエール',
+        series  => 'Wonderful',
+        method  => 'amitie_lumiere',
+        members => [qw(CureNyammy CureLillian)],
+        lines   => [
+            [ together => 'ニャンダフルをあなたに!' ],
+            [ together => 'ニャン! ドゥ! トロワ! ガルガルなこころ、さようなら!' ],
+        ],
+    },
+    EternalKizunaShower => {
+        title   => 'プリキュア・エターナルキズナシャワー',
+        series  => 'Wonderful',
+        method  => 'eternal_kizuna_shower',
+        members => [qw(CureWonderful CureFriendy CureNyammy CureLillian)],
+        lines   => [
+            [ [qw(CureWonderful CureFriendy)] => 'も～っと友達!' ],
+        ],
+    },
+
+    # YouAndIdol: only the words before they sing, never the song.
+    IdolSmiling => {
+        title   => 'プリキュア・アイドルスマイリング',
+        series  => 'YouAndIdol',
+        method  => 'idol_smiling',
+        members => [qw(CureIdol)],
+        lines   => [
+            [ CureIdol => 'クライマックスはわたし! もり上がっていくよー!' ],
+        ],
+    },
+    WinkCrescendo => {
+        title   => 'プリキュア・ウインククレッシェンド',
+        series  => 'YouAndIdol',
+        method  => 'wink_crescendo',
+        members => [qw(CureWink)],
+        lines   => [
+            [ CureWink => 'クライマックスはわたし! 聴いてください' ],
+        ],
+    },
+    KyunKyunBeat => {
+        title   => 'プリキュア・キュンキュンビート',
+        series  => 'YouAndIdol',
+        method  => 'kyun_kyun_beat',
+        members => [qw(CureKyunKyun)],
+        lines   => [
+            [ CureKyunKyun => 'クライマックスはわたし! 準備はOKー!?' ],
+        ],
+    },
+    HighEmotion => {
+        title   => 'プリキュア・ハイエモーション',
+        series  => 'YouAndIdol',
+        method  => 'high_emotion',
+        members => [qw(CureIdol CureWink CureKyunKyun)],
+    },
+    ZukyoonKissDestiny => {
+        title   => 'プリキュア・ズキューンキッスディスティニー',
+        series  => 'YouAndIdol',
+        method  => 'zukyoon_kiss_destiny',
+        members => [qw(CureZukyoon CureKiss)],
+        lines   => [
+            [ together => 'ふたりの誓い、いま輝け!' ],
+        ],
+    },
+    KirakkiranForYou => {
+        title   => 'プリキュア・キラッキラン・フォー・ユー',
+        series  => 'YouAndIdol',
+        method  => 'kirakkiran_for_you',
+        members => [qw(CureIdol CureWink CureKyunKyun CureZukyoon CureKiss)],
+        lines   => [
+            [ together => '感じてYou and Iキズナリボン、クライマックスはわたしたち!' ],
+        ],
+    },
+
+    # StarDetective.
+    AnswerHanamaruSword => {
+        title   => 'プリキュア・アンサーはなまるソード',
+        series  => 'StarDetective',
+        method  => 'answer_hanamaru_sword',
+        members => [qw(CureAnswer)],
+    },
+    MysticStrike => {
+        title   => 'プリキュア・ミスティックストライク',
+        series  => 'StarDetective',
+        method  => 'mystic_strike',
+        members => [qw(CureMystic)],
+    },
+    FlyingInfinity => {
+        title   => 'プリキュアフライングインフィニティ',
+        series  => 'StarDetective',
+        method  => 'flying_infinity',
+        members => [qw(CureEclair)],
+        lines   => [
+            [ CureEclair => '優雅に、羽ばたき、謎を解く。これが私のアンサーよ。' ],
+            [ CureEclair => 'プリキュア、フライングインフィニティ!' ],
+            [ CureEclair => 'キュアット解決!!' ],
+        ],
+    },
+    ArcanaWhiteLily => {
+        title   => 'プリキュア・アルカナホワイトリリー',
+        series  => 'StarDetective',
+        method  => 'arcana_white_lily',
+        members => [qw(CureArcana)],
+        lines   => [
+            [ CureArcana => 'これが私のアンサー!' ],
+            [ CureArcana => 'キュアット解決!!' ],
+        ],
+    },
+    FlyingSpectrum => {
+        title   => 'プリキュア・フライング・スペクトル',
+        series  => 'StarDetective',
+        method  => 'flying_spectrum',
+        members => [qw(CureAnswer CureMystic)],
+        lines   => [
+            [ together => '見て!' ],
+            [ together => '感じて!' ],
+            [ together => '謎を解く!!' ],
+            [ together => 'これが私たちのアンサーだ!!' ],
+            [ together => 'キュアット解決!!' ],
+        ],
+    },
+    StarDetectiveMove => {
+        title   => 'プリキュア・スターディテクティブ',
+        series  => 'StarDetective',
+        method  => 'star_detective',
+        members => [qw(CureAnswer CureMystic CureEclair CureArcana)],
+        lines   => [
+            [ [qw(CureAnswer CureMystic CureEclair)] => 'オープン!' ],
+            [ together                               => 'これが私たちのアンサー!!' ],
+            [ together                               => 'キュアット解決!!' ],
+        ],
+    },
 );
 my %SUPER_MOVES = @SUPER_MOVES;
 

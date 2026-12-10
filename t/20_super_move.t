@@ -183,4 +183,11 @@ like(
     'rainbow_burst: the line of four, by the first of them'
 );
 
+# Every girl of the TV series has a move.
+for my $series (Acme::PrettyCure::Data->series_names) {
+    for my $girl (Acme::PrettyCure->girls($series)) {
+        ok(scalar $girl->super_moves, $girl->precure_name . ' has a move');
+    }
+}
+
 done_testing;

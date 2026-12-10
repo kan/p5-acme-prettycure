@@ -353,7 +353,7 @@ C<transform_calls> は、その子の掛け声（メソッドの名前から掛�
   $nagisa->super_move($honoka);       # 最初の技（同じ）
   my @moves = $nagisa->super_moves;   # MarbleScrew RainbowStorm
 
-必殺技（L<Acme::PrettyCure::SuperMove>）。C<super_moves> はその子の技（ひとりの技と、仲間との技）を、作品の中で出た順に返す。C<super_move(@buddies)> は最初の技を出す。技の名前のメソッドは、すべてのキャラクターにあり、その技を出さない子が呼ぶと死ぬ。技を出す仲間がそろっていないとき、変身していないときも死ぬ。技のデータは作品ごとに足していく（今はふたりはプリキュアからHUGっと!プリキュアまで）。
+必殺技（L<Acme::PrettyCure::SuperMove>）。C<super_moves> はその子の技（ひとりの技と、仲間との技）を、作品の中で出た順に返す。C<super_move(@buddies)> は最初の技を出す。技の名前のメソッドは、すべてのキャラクターにあり、その技を出さない子が呼ぶと死ぬ。技を出す仲間がそろっていないとき、変身していないときも死ぬ。技のデータは、テレビシリーズのすべての作品にある（口上が分からない技は、何も言わない）。
 
 =head2 is_precure
 
