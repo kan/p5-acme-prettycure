@@ -26,6 +26,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `lib/Acme/PrettyCure/Girl/*.pm` | キャラクターごとの 1 行のクラス（`author/generate-girls.pl` が作る）。個別のネタはここに書き足す |
 | `lib/Acme/PrettyCure/Team.pm` | 変身の流れ（futari / each / chain） |
 | `lib/Acme/PrettyCure/Work.pm`、`Movie.pm`、`Fairy.pm` | 作品、映画、妖精 |
+| `script/precure`、`lib/Acme/PrettyCure/CLI.pm` | `precure` コマンド。`script/precure` は `CLI` を呼ぶだけで、サブコマンドは `CLI` のメソッド。`t/80_cli.t` が `CLI->run` を呼んで確かめる |
 | `lib/Acme/PrettyCure/I18N.pm`、`I18N/*.pm` | 誰も得をしない I18N（Locale::Maketext）。`I18N/en.pm` が英語の Lexicon（データの日本語 → 公式の英語の名前と題名）。新しい作品を足すときは、公式の英語の表記があれば足す。訳の無い言葉はローマ字になるので、推測で訳を足さない。`t/70_i18n.t` が、データに無い言葉が残っていないかを確かめる |
 | `lib/Acme/PrettyCure/Image.pm`、`Image/*.pm` | 画像の取得とキャッシュ、端末への出力（Kitty / iTerm2 / Sixel / 半ブロック） |
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |

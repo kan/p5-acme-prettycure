@@ -11,8 +11,15 @@ use Acme::PrettyCure;
 
 like(
     dies { Acme::PrettyCure->girls('NoSuchTeam') },
-    qr/\Acan't find NoSuchTeam at pretty cure at /,
-    'the message names the team',
+    qr/\Acan't find NoSuchTeam at pretty cure\n\z/,
+    'the message names the team, without the place in the code',
+);
+
+is(Acme::PrettyCure->girl('CureBlack')->name, '美墨なぎさ', 'a girl by the name of her class');
+like(
+    dies { Acme::PrettyCure->girl('NoSuchGirl') },
+    qr/\Acan't find NoSuchGirl at pretty cure\n\z/,
+    'a girl who is not there'
 );
 
 ok(lives { Acme::PrettyCure->girls }, 'no team is First');
