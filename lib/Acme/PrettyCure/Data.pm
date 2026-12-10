@@ -996,6 +996,504 @@ my @SUPER_MOVES = (
             [ together => 'フィナーレ!' ],
         ],
     },
+
+    # Smile: the moves of their own have no words (ja.wikipedia.org).
+    HappyShower => {
+        title   => 'プリキュア・ハッピーシャワー',
+        series  => 'Smile',
+        method  => 'happy_shower',
+        members => [qw(CureHappy)],
+    },
+    SunnyFire => {
+        title   => 'プリキュア・サニーファイヤー',
+        series  => 'Smile',
+        method  => 'sunny_fire',
+        members => [qw(CureSunny)],
+    },
+    PeaceThunder => {
+        title   => 'プリキュア・ピースサンダー',
+        series  => 'Smile',
+        method  => 'peace_thunder',
+        members => [qw(CurePeace)],
+    },
+    MarchShoot => {
+        title   => 'プリキュア・マーチシュート',
+        series  => 'Smile',
+        method  => 'march_shoot',
+        members => [qw(CureMarch)],
+    },
+    BeautyBlizzard => {
+        title   => 'プリキュア・ビューティブリザード',
+        series  => 'Smile',
+        method  => 'beauty_blizzard',
+        members => [qw(CureBeauty)],
+    },
+    FireShoot => {
+        title   => 'プリキュア・ファイヤーシュート',
+        series  => 'Smile',
+        method  => 'fire_shoot',
+        members => [qw(CureSunny CureMarch)],
+    },
+    ThunderBlizzard => {
+        title   => 'プリキュア・サンダーブリザード',
+        series  => 'Smile',
+        method  => 'thunder_blizzard',
+        members => [qw(CurePeace CureBeauty)],
+    },
+    RainbowHealing => {
+        title   => 'プリキュア・レインボーヒーリング',
+        series  => 'Smile',
+        method  => 'rainbow_healing',
+        members => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
+    },
+    RainbowBurst => {
+        title   => 'プリキュア・レインボーバースト',
+        series  => 'Smile',
+        method  => 'rainbow_burst',
+        members => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
+        lines   => [
+            [ CureHappy                                      => '届け! 希望の光!' ],
+            [ [qw(CureSunny CurePeace CureMarch CureBeauty)] => 'はばたけ! 未来へ!' ],
+            [ together                                       => '輝け! ハッピースマイル!' ],
+        ],
+    },
+    RoyalRainbowBurst => {
+        title   => 'プリキュア・ロイヤルレインボーバースト',
+        series  => 'Smile',
+        method  => 'royal_rainbow_burst',
+        members => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
+        lines   => [
+            [ CureHappy                                      => '開け、ロイヤルクロック!' ],
+            [ [qw(CureSunny CurePeace CureMarch CureBeauty)] => 'はばたけ! 光輝く未来へ!' ],
+            [ together                                       => '輝け! ハッピースマイル!' ],
+        ],
+    },
+
+    # DokiDoki.
+    MySweetHeart => {
+        title   => 'マイ・スイートハート',
+        series  => 'DokiDoki',
+        method  => 'my_sweet_heart',
+        members => [qw(CureHeart)],
+        lines   => [
+            [ CureHeart => 'あなたに届け! マイ・スイートハート!' ],
+        ],
+    },
+    TwinkleDiamond => {
+        title   => 'トゥインクルダイヤモンド',
+        series  => 'DokiDoki',
+        method  => 'twinkle_diamond',
+        members => [qw(CureDiamond)],
+        lines   => [
+            [ CureDiamond => '煌めきなさい! トゥインクルダイヤモンド!' ],
+        ],
+    },
+    RosettaWall => {
+        title   => 'ロゼッタウォール',
+        series  => 'DokiDoki',
+        method  => 'rosetta_wall',
+        members => [qw(CureRosetta)],
+        lines   => [
+            [ CureRosetta => 'カッチカチのロゼッタウォール!' ],
+        ],
+    },
+    HolySword => {
+        title   => 'ホーリーソード',
+        series  => 'DokiDoki',
+        method  => 'holy_sword',
+        members => [qw(CureSword)],
+        lines   => [
+            [ CureSword => '閃け! ホーリーソード!' ],
+        ],
+    },
+    AceShot => {
+        title   => 'エースショット',
+        series  => 'DokiDoki',
+        method  => 'ace_shot',
+        members => [qw(CureAce)],
+        lines   => [
+            [ CureAce => 'ときめきなさい! エースショット! ばきゅ〜ん!' ],
+        ],
+    },
+    LovelyForceArrow => {
+        title   => 'プリキュア・ラブリーフォースアロー',
+        series  => 'DokiDoki',
+        method  => 'lovely_force_arrow',
+        members => [qw(CureHeart CureDiamond CureRosetta CureSword)],
+    },
+    LovelyStraightFlash => {
+        title   => 'プリキュア・ラブリーストレートフラッシュ',
+        series  => 'DokiDoki',
+        method  => 'lovely_straight_flash',
+        members => [qw(CureHeart CureDiamond CureRosetta CureSword CureAce)],
+        lines   => [
+            [ [qw(CureDiamond CureRosetta CureSword CureAce)] => '私たちの力をキュアハートの元へ!' ],
+        ],
+    },
+    RoyalLovelyStraightFlash => {
+        title   => 'プリキュア・ロイヤルラブリーストレートフラッシュ',
+        series  => 'DokiDoki',
+        method  => 'royal_lovely_straight_flash',
+        members => [qw(CureHeart CureDiamond CureRosetta CureSword CureAce)],
+    },
+
+    # HappinessCharge.
+    PinkyLoveShoot => {
+        title   => 'プリキュア・ピンキーラブシュート',
+        series  => 'HappinessCharge',
+        method  => 'pinky_love_shoot',
+        members => [qw(CureLovely)],
+        lines   => [
+            [ CureLovely => '愛の光を聖なる力に ラブプリブレス!' ],
+            [ CureLovely => '愛よ 天に帰れ!' ],
+        ],
+    },
+    BlueHappyShoot => {
+        title   => 'プリキュア・ブルーハッピーシュート',
+        series  => 'HappinessCharge',
+        method  => 'blue_happy_shoot',
+        members => [qw(CurePrincess)],
+        lines   => [
+            [ CurePrincess => '勇気の光を聖なる力へ ラブプリブレス!' ],
+            [ CurePrincess => '勇気よ 天に帰れ!' ],
+        ],
+    },
+    SparklingBatonAttack => {
+        title   => 'プリキュア・スパークリングバトンアタック',
+        series  => 'HappinessCharge',
+        method  => 'sparkling_baton_attack',
+        members => [qw(CureHoney)],
+        lines   => [
+            [ CureHoney => '命の光を聖なる力へ ハニーバトン!' ],
+            [ CureHoney => 'イエーイ!' ],
+            [ CureHoney => '命よ 天に帰れ!' ],
+        ],
+    },
+    StardustShoot => {
+        title   => 'プリキュア・スターダストシュート',
+        series  => 'HappinessCharge',
+        method  => 'stardust_shoot',
+        members => [qw(CureFortune)],
+        lines   => [
+            [ CureFortune => '星の光を聖なる力に ラブプリブレス!' ],
+            [ CureFortune => '星よ 天に帰れ!' ],
+        ],
+    },
+    TwinMiraclePowerShoot => {
+        title   => 'プリキュア・ツインミラクルパワーシュート',
+        series  => 'HappinessCharge',
+        method  => 'twin_miracle_power_shoot',
+        members => [qw(CureLovely CurePrincess)],
+        lines   => [
+            [ together => 'あなたにハッピーお届けデリバリー!' ],
+            [ together => 'ハッピー!' ],
+            [ together => 'ハピネスチャージ!' ],
+        ],
+    },
+    HappinessBigBurn => {
+        title   => 'プリキュア・ハピネスビッグバーン',
+        series  => 'HappinessCharge',
+        method  => 'happiness_big_burn',
+        members => [qw(CureLovely CurePrincess CureHoney CureFortune)],
+        lines   => [
+            [ CureLovely => '輝け!' ],
+            [ together   => 'シャイニングメイクドレッサー!' ],
+        ],
+    },
+
+    # GoPrincess: the words have the name of the move in them.
+    FloralTourbillon => {
+        title   => 'プリキュア・フローラル・トルビヨン',
+        series  => 'GoPrincess',
+        method  => 'floral_tourbillon',
+        members => [qw(CureFlora)],
+        lines   => [
+            [ CureFlora => '舞え、花よ! プリキュア・フローラル・トルビヨン!' ],
+        ],
+    },
+    MermaidRipple => {
+        title   => 'プリキュア・マーメイド・リップル',
+        series  => 'GoPrincess',
+        method  => 'mermaid_ripple',
+        members => [qw(CureMermaid)],
+        lines   => [
+            [ CureMermaid => '高鳴れ、海よ! プリキュア・マーメイド・リップル!' ],
+        ],
+    },
+    TwinkleHumming => {
+        title   => 'プリキュア・トゥインクル・ハミング',
+        series  => 'GoPrincess',
+        method  => 'twinkle_humming',
+        members => [qw(CureTwinkle)],
+        lines   => [
+            [ CureTwinkle => 'キラキラ、星よ! プリキュア・トゥインクル・ハミング!' ],
+        ],
+    },
+    PhoenixBlaze => {
+        title   => 'プリキュア・フェニックス・ブレイズ',
+        series  => 'GoPrincess',
+        method  => 'phoenix_blaze',
+        members => [qw(CureScarlet)],
+        lines   => [
+            [ CureScarlet => '羽ばたけ、炎の翼! プリキュア・フェニックス・ブレイズ!' ],
+        ],
+    },
+    TrinityLumiere => {
+        title   => 'プリキュア・トリニティ・リュミエール',
+        series  => 'GoPrincess',
+        method  => 'trinity_lumiere',
+        members => [qw(CureFlora CureMermaid CureTwinkle)],
+        lines   => [
+            [ together => '輝け! 3つの力! プリキュア・トリニティ・リュミエール!' ],
+        ],
+    },
+    EclatEspoir => {
+        title   => 'プリキュア・エクラ・エスポワール',
+        series  => 'GoPrincess',
+        method  => 'eclat_espoir',
+        members => [qw(CureFlora CureMermaid CureTwinkle CureScarlet)],
+        lines   => [
+            [ together => '響け! 全ての力! プリキュア・エクラ・エスポワール!' ],
+        ],
+    },
+    GrandPrintemps => {
+        title   => 'プリキュア・グラン・プランタン',
+        series  => 'GoPrincess',
+        method  => 'grand_printemps',
+        members => [qw(CureFlora CureMermaid CureTwinkle CureScarlet)],
+        lines   => [
+            [ together => '響け! はるか彼方へ! プリキュア・グラン・プランタン!' ],
+        ],
+    },
+
+    # MahoGirls.
+    DiamondEternal => {
+        title   => 'プリキュア・ダイヤモンド・エターナル',
+        series  => 'MahoGirls',
+        method  => 'diamond_eternal',
+        members => [qw(CureMiracle CureMagical)],
+        lines   => [
+            [ together => '永遠の輝きよ! 私たちの手に!' ],
+            [ together => 'フルフルリンクル!' ],
+            [ together => 'プリキュア・ダイヤモンド・エターナル!' ],
+        ],
+    },
+    EmeraldReincarnation => {
+        title   => 'プリキュア・エメラルド・リンカネーション',
+        series  => 'MahoGirls',
+        method  => 'emerald_reincarnation',
+        members => [qw(CureFelice)],
+        lines   => [
+            [ CureFelice => 'キュアー・アップ!' ],
+            [ CureFelice => 'プリキュア・エメラルド・リンカネーション!' ],
+        ],
+    },
+    ExtremeRainbow => {
+        title   => 'プリキュア・エクストリーム・レインボー',
+        series  => 'MahoGirls',
+        method  => 'extreme_rainbow',
+        members => [qw(CureMiracle CureMagical CureFelice)],
+        lines   => [
+            [ together => '巡り会う奇跡よ! 繋がる魔法よ! 育まれし幸福よ! 今私たちの手に!' ],
+            [ together => 'フル・フル・フルフルリンクル! プリキュア・エクストリーム・レインボー!' ],
+            [ together => 'キュアップ・ラパパ! 虹の彼方に!' ],
+        ],
+    },
+
+    # ALaMode: Parfait purifies with Kiracle Rainbow, the others with their moves of their own.
+    WhipDecoration => {
+        title   => 'ホイップ・デコレーション',
+        series  => 'ALaMode',
+        method  => 'whip_decoration',
+        members => [qw(CureWhip)],
+        lines   => [
+            [ CureWhip => 'キラキラキラルン! ホイップ・デコレーション!' ],
+        ],
+    },
+    CustardIllusion => {
+        title   => 'カスタード・イリュージョン',
+        series  => 'ALaMode',
+        method  => 'custard_illusion',
+        members => [qw(CureCustard)],
+        lines   => [
+            [ CureCustard => 'キラキラキラルン! カスタード・イリュージョン!' ],
+        ],
+    },
+    GelatoShake => {
+        title   => 'ジェラート・シェイク',
+        series  => 'ALaMode',
+        method  => 'gelato_shake',
+        members => [qw(CureGelato)],
+        lines   => [
+            [ CureGelato => 'キラキラキラルン! ジェラート・シェイク!' ],
+        ],
+    },
+    MacaronJulienne => {
+        title   => 'マカロン・ジュリエンヌ',
+        series  => 'ALaMode',
+        method  => 'macaron_julienne',
+        members => [qw(CureMacaron)],
+        lines   => [
+            [ CureMacaron => 'キラキラキラルン! マカロン・ジュリエンヌ!' ],
+        ],
+    },
+    ChocolatAromase => {
+        title   => 'ショコラ・アロマーゼ',
+        series  => 'ALaMode',
+        method  => 'chocolat_aromase',
+        members => [qw(CureChocolat)],
+        lines   => [
+            [ CureChocolat => 'キラキラキラルン! ショコラ・アロマーゼ!' ],
+        ],
+    },
+    KiracleRainbow => {
+        title   => 'キラクル・レインボー',
+        series  => 'ALaMode',
+        method  => 'kiracle_rainbow',
+        members => [qw(CureParfait)],
+        lines   => [
+            [ CureParfait => '行くよ! アン・ドゥ・トレビアン!' ],
+            [ CureParfait => 'キラクル・レインボー!' ],
+        ],
+    },
+    ParfaitEtoile => {
+        title   => 'パルフェ・エトワール',
+        series  => 'ALaMode',
+        method  => 'parfait_etoile',
+        members => [qw(CureParfait)],
+        lines   => [
+            [ CureParfait => 'キラキラキラリン! パルフェ・エトワール!' ],
+        ],
+    },
+    SweetToWonderfulALaMode => {
+        title   => 'スイー・ツー・ワンダフル・アラモード',
+        series  => 'ALaMode',
+        method  => 'sweet_to_wonderful_a_la_mode',
+        members => [qw(CureWhip CureCustard CureGelato CureMacaron CureChocolat)],
+        lines   => [
+            [ together => 'キラキラキラルン、フルチャージ!' ],
+            [ together => 'スイー、ツー、ワンダフルアラモード!' ],
+        ],
+    },
+    AnimalGoRound => {
+        title   => 'プリキュア・アニマルゴーランド',
+        series  => 'ALaMode',
+        method  => 'animal_go_round',
+        members => [qw(CureWhip CureCustard CureGelato CureMacaron CureChocolat CureParfait)],
+        lines   => [
+            [ together => 'キラッと輝け! クリスタルアニマル!' ],
+            [ together => 'プリキュア・アニマルゴーランド!' ],
+        ],
+    },
+    FantasticAnimale => {
+        title   => 'プリキュア・ファンタスティックアニマーレ',
+        series  => 'ALaMode',
+        method  => 'fantastic_animale',
+        members => [qw(CureWhip CureCustard CureGelato CureMacaron CureChocolat CureParfait)],
+        lines   => [
+            [ together => 'キラッと輝け! クリスタルアニマル!' ],
+            [ together => 'プリキュア・ファンタスティックアニマーレ!' ],
+        ],
+    },
+
+    # Hugtto.
+    HeartForYou => {
+        title   => 'ハート・フォー・ユー',
+        series  => 'Hugtto',
+        method  => 'heart_for_you',
+        members => [qw(CureYell)],
+        lines   => [
+            [ CureYell => 'フレフレ! ハート・フォー・ユー!' ],
+        ],
+    },
+    FlowerShoot => {
+        title   => 'フラワーシュート',
+        series  => 'Hugtto',
+        method  => 'flower_shoot',
+        members => [qw(CureYell)],
+        lines   => [
+            [ CureYell => 'フラワーシュート!' ],
+        ],
+    },
+    FeatherBlast => {
+        title   => 'フェザーブラスト',
+        series  => 'Hugtto',
+        method  => 'feather_blast',
+        members => [qw(CureAnge)],
+        lines   => [
+            [ CureAnge => 'フェザーブラスト!' ],
+        ],
+    },
+    StarSlash => {
+        title   => 'スタースラッシュ',
+        series  => 'Hugtto',
+        method  => 'star_slash',
+        members => [qw(CureEtoile)],
+        lines   => [
+            [ CureEtoile => 'スタースラッシュ!' ],
+        ],
+    },
+    MacheriPoppin => {
+        title   => 'マシェリポップン',
+        series  => 'Hugtto',
+        method  => 'macheri_poppin',
+        members => [qw(CureMacherie)],
+        lines   => [
+            [ CureMacherie => 'マシェリポップン!' ],
+        ],
+    },
+    AmourRockNRoll => {
+        title   => 'アムールロックンロール',
+        series  => 'Hugtto',
+        method  => 'amour_rock_n_roll',
+        members => [qw(CureAmour)],
+        lines   => [
+            [ CureAmour => 'アムールロックンロール!' ],
+        ],
+    },
+    TrinityConcert => {
+        title   => 'プリキュア・トリニティ・コンサート',
+        series  => 'Hugtto',
+        method  => 'trinity_concert',
+        members => [qw(CureYell CureAnge CureEtoile)],
+        lines   => [
+            [ together   => 'ミライクリスタル!' ],
+            [ CureYell   => 'エールタクト!' ],
+            [ CureAnge   => 'アンジュハープ!' ],
+            [ CureEtoile => 'エトワールフルート!' ],
+            [ together   => '心のトゲトゲ飛んでいけ〜!' ],
+            [ together   => 'プリキュア・トリニティコンサート!' ],
+        ],
+    },
+    TwinLoveRockBeat => {
+        title   => 'ツインラブ・ロックビート',
+        series  => 'Hugtto',
+        method  => 'twin_love_rock_beat',
+        members => [qw(CureMacherie CureAmour)],
+        lines   => [
+            [ together     => 'ツインラブギター! ミライクリスタル!' ],
+            [ CureAmour    => 'Are you ready?' ],
+            [ CureMacherie => '行くのです!' ],
+        ],
+    },
+    CheerfulAttack => {
+        title   => 'プリキュア・チアフル・アタック',
+        series  => 'Hugtto',
+        method  => 'cheerful_attack',
+        members => [qw(CureYell CureAnge CureEtoile CureMacherie CureAmour)],
+        lines   => [
+            [ together => 'メモリアルキュアクロック! チアフル!' ],
+        ],
+    },
+    AllForYou => {
+        title   => 'プリキュア・オール・フォー・ユー',
+        series  => 'Hugtto',
+        method  => 'all_for_you',
+        members => [qw(CureYell CureAnge CureEtoile CureMacherie CureAmour)],
+        lines   => [
+            [ together => 'プリキュア・オール・フォー・ユー!' ],
+        ],
+    },
 );
 my %SUPER_MOVES = @SUPER_MOVES;
 

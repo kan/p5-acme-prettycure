@@ -172,4 +172,15 @@ is(
     'a method each'
 );
 
+# A line four of them say at once.
+is([ Acme::PrettyCure::SuperMove->new(name => 'RainbowBurst')->words ],
+    [ '届け! 希望の光!', 'はばたけ! 未来へ!', '輝け! ハッピースマイル!' ], 'words');
+my @smile = Acme::PrettyCure->girls('Smile');
+quietly { $smile[0]->transform(@smile[ 1 .. 4 ]) };
+like(
+    raw_output(sub { $smile[0]->rainbow_burst(@smile[ 1 .. 4 ]) }),
+    qr/\Q${\ $in->($smile[1], 'はばたけ! 未来へ!')}\E/,
+    'rainbow_burst: the line of four, by the first of them'
+);
+
 done_testing;
