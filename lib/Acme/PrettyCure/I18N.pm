@@ -163,10 +163,16 @@ sub romanize ($class, $text) {
     return $out;
 }
 
-# The handle of a language: the words without a translation in it, in Latin letters.
+# The handle of a language: the words without a translation in it, in Latin letters, with the values
+# of a format put in after that ([_1] of `loc($text, @values)`, as Locale::Maketext does).
 sub init ($self) {
     $self->SUPER::init;
-    $self->fail_with(sub ($handle, $text, @values) { Acme::PrettyCure::I18N->romanize($text) });
+    $self->fail_with(
+        sub ($handle, $text, @values) {
+            Acme::PrettyCure::I18N->romanize($text) =~
+                s/\[_([1-9][0-9]*)\]/$values[$1 - 1] \/\/ ''/ger;
+        }
+    );
     return;
 }
 

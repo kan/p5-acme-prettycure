@@ -60,12 +60,13 @@ method after  ($leader, @buddies) { return }
 # Whether the leader starts the transform of her team: the first buddy has not transformed yet.
 method is_first (@buddies) { !($buddies[0] && $buddies[0]->is_precure) }
 
-# Says the lines with the placeholders filled in for this many buddies ({!}, {count}).
+# Says the lines with the placeholders filled in for this many buddies ({!}, {count}), in the language:
+# the whole line, filled in, as one (届けふたりの組曲! has a kanji, and is in Japanese as a whole).
 method say_lines ($leader, $lines, @buddies) {
     my $excla = '!' x (@buddies + 1);
-    my $count = loc(($how->{count} // [])->[ scalar @buddies ] // '');
-    for my $line (map { loc($_) } @$lines) {
-        $leader->say($line =~ s/\{!\}/$excla/gr =~ s/\{count\}/$count/gr);
+    my $count = ($how->{count} // [])->[ scalar @buddies ] // '';
+    for my $line (@$lines) {
+        $leader->say(loc($line =~ s/\{!\}/$excla/gr =~ s/\{count\}/$count/gr));
     }
 }
 

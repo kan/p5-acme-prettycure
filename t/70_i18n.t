@@ -130,6 +130,26 @@ subtest 'English' => sub {
     my $move = Acme::PrettyCure::SuperMove->new(name => 'MarbleScrew');
     is($move->title, 'Purikyua Māburu Sukuryū', 'the title of a finishing move');
 
+ # A line with its placeholders is in the language as a whole, filled in: with a kanji, in Japanese.
+    my ($hibiki, $kanade) = Acme::PrettyCure->girls('Suite');
+    my $finale = '';
+    {
+        open my $out, '>', \$finale or die $!;
+        local *STDOUT = $out;
+        $hibiki->transform($kanade);
+    }
+    utf8::decode($finale);
+    $finale =~ s/\e\[[0-9;]*m//g;    # without the colors
+    like($finale, qr/^届け、ふたりの組曲!$/m, 'the finale of Suite with a kanji: in Japanese as a whole');
+    like($finale, qr/^Suītopurikyua!!$/m, 'and without one: in Latin letters, filled in');
+
+    # The values of a format without a translation are put in, as in Japanese.
+    is(
+        Acme::PrettyCure::I18N::loc('こんにちは、[_1]!', 'Alice'),
+        'Konnichiha, Alice!',
+        'a format in Latin letters, with its values'
+    );
+
     my ($miyuki) = Acme::PrettyCure->girls('Smile');
     like(
         ($miyuki->challenge)[0],
