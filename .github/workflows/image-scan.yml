@@ -1,0 +1,62 @@
+name: image-scan
+
+# Scans the Docker image on ghcr.io (`latest`, #47) with Grype every week, and puts what it finds in Code
+# scanning (the Security tab). The image is built only at a release (publish.yml), so a vulnerability
+# found after it stays in the image until the next one; this is how it is seen. The image of a pull
+# request is scanned by the docker-image job of ci.yml.
+#
+# It does not fail on what it finds: the alerts are in Code scanning. A fix is a release (a new image on
+# the base image of the day).
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Mondays, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read         # read the image, private or not
+      security-events: write # upload the scan to Code scanning
+    env:
+      IMAGE: ghcr.io/kan/p5-acme-prettycure:latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$ACTOR" --password-stdin
+      # Before the first release with the image, there is none to scan: only "not found" skips the scan.
+      # Any other error (ghcr.io down, no access) fails the job, so that the scan does not stop unseen.
+      - name: Is the image there
+        id: image
+        run: |
+          if out="$(docker manifest inspect "$IMAGE" 2>&1)"; then
+            echo "there=true" >> "$GITHUB_OUTPUT"
+          elif grep -qiE 'manifest unknown|not found' <<< "$out"; then
+            echo "::notice::$IMAGE is not there yet"
+          else
+            echo "$out" >&2
+            exit 1
+          fi
+      - name: Scan the image
+        id: scan
+        if: steps.image.outputs.there == 'true'
+        uses: anchore/scan-action@v7.4.3
+        with:
+          image: ${{ env.IMAGE }}
+          fail-build: false
+      - name: Upload the scan to Code scanning
+        if: steps.image.outputs.there == 'true'
+        uses: github/codeql-action/upload-sarif@v4.39.5
+        with:
+          sarif_file: ${{ steps.scan.outputs.sarif }}
+          category: docker-image-latest

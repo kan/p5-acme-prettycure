@@ -1,0 +1,10 @@
+# What goes in the build of docker/Dockerfile (BuildKit reads this file for it, instead of a .dockerignore
+# at the root): only what `cpanm` installs the module from. Everything else is left out, so that no
+# secret of the work tree (.pause, .env) nor a leftover of a build (blib, local) gets in.
+*
+!cpanfile
+!Build.PL
+!META.json
+!LICENSE
+!lib
+!script
