@@ -258,6 +258,37 @@ subtest 'no name twice in Data.pm' => sub {
     is(\@twice, [], 'each series, team and girl once');
 };
 
+# The finishing moves (#52): of a series, by girls of it, each line said by one of them or all, and a
+# method of their own.
+subtest 'super moves' => sub {
+    my %method;
+    for my $name ($data->super_move_names) {
+        my $m = $data->super_move($name);
+        ok(!$data->series($name) && !$girl{$name}, "$name is not also a series or a girl");
+        ok(length $m->{title},                     "$name has a title");
+        ok($data->series($m->{series}),            "$name: its series is a series");
+        like($m->{method}, qr/\A[a-z][a-z0-9_]*\z/, "$name: method is a name in ASCII");
+        ok(!$method{ $m->{method} }++, "$name: method $m->{method} is its own");
+        ok(scalar $m->{members}->@*,   "$name has members");
+        my %member = map { $_ => 1 } $m->{members}->@*;
+
+        for my $member ($m->{members}->@*) {
+            ok($girl{$member}, "$name: $member is a girl");
+            ok((grep { root($_) eq root($member) } $data->members($m->{series})),
+                "$name: $member is of $m->{series}");
+        }
+        for my $line (($m->{lines} // [])->@*) {
+            ok(
+                ref $line eq 'ARRAY'
+                    && @$line == 2
+                    && ($member{ $line->[0] } || $line->[0] eq 'together')
+                    && length $line->[1],
+                "$name: a line is said by a member, or together"
+            );
+        }
+    }
+};
+
 # A name of a call is of one call: the same words in each series and girl that has it (#51).
 subtest 'calls' => sub {
     my %words;

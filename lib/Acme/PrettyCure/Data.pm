@@ -622,6 +622,46 @@ my %MOVIES = (
     },
 );
 
+# The finishing moves (Acme::PrettyCure::SuperMove) (#52), in the order of the series, and in a series
+# in the order they came in it: the first move of a girl is her `super_move`. A list of pairs, not a
+# hash, to keep the order.
+#
+#   title    its name, as the girls call it
+#   series   the series it is of
+#   method   the name of the method of the girls that does it (`marble_screw`)
+#   members  the girls who do it, in the order they say their lines: one girl, or all of them
+#            together
+#   lines    what they say when they do it, a line each: [ who, words ], where who is a name of
+#            `members`, or `together` for a line all of them say. Only the short words of the official
+#            site or of ja.wikipedia.org, never the words of a song; none when they are not known
+my @SUPER_MOVES = (
+
+    # First: the moves of the two of them; neither has a move of her own.
+    MarbleScrew => {
+        title   => 'プリキュア・マーブル・スクリュー',
+        series  => 'First',
+        method  => 'marble_screw',
+        members => [qw(CureBlack CureWhite)],
+        lines   => [
+            [ CureBlack => 'ブラックサンダー!' ],
+            [ CureWhite => 'ホワイトサンダー!' ],
+            [ CureWhite => 'プリキュアの美しき魂が!' ],
+            [ CureBlack => '邪悪な心を打ち砕く!' ],
+        ],
+    },
+    RainbowStorm => {
+        title   => 'プリキュア・レインボー・ストーム',
+        series  => 'First',
+        method  => 'rainbow_storm',
+        members => [qw(CureBlack CureWhite)],
+        lines   => [
+            [ CureWhite => '希望の力よ! 光の意志よ!' ],
+            [ CureBlack => '未来へ向かって、突き進め!' ],
+        ],
+    },
+);
+my %SUPER_MOVES = @SUPER_MOVES;
+
 # The girls, by the last part of their package name (Acme::PrettyCure::Girl::<name>). A girl with
 # `isa` is another form of that girl: she has all her data, but what she gives here.
 #
@@ -2089,6 +2129,16 @@ sub girl ($class, $name) {
 
 sub girl_names ($class) { sort keys %GIRLS }
 
+# The data of a finishing move by its name, or undef.
+sub super_move ($class, $name) { $SUPER_MOVES{$name} }
+
+# The names of the finishing moves, in order (`@SUPER_MOVES`).
+sub super_move_names ($class) {
+    my @names;
+    for my ($name, $move) (@SUPER_MOVES) { push @names, $name }
+    return @names;
+}
+
 # The calls to transform with (`calls` of the series and of the girls), as pairs of the name of the
 # method and the words, sorted by the name: each name once.
 sub transform_calls ($class) {
@@ -2127,6 +2177,6 @@ Acme::PrettyCure::Data - プリキュアの作品、チーム、キャラクタ�
 
 =head1 FUNCTIONS
 
-C<series($name)>、C<series_names>（放送の順）、C<team($name)>、C<team_names>（C<AllStar> と、作品をまたぐ映画）、C<movie($name)>、C<movie_names>（公開の順）、C<girl($name)>（別の姿は元の子のデータと合わせて）、C<girl_names>、C<members($name)>（作品、チーム、映画のキャラクターの名前）。
+C<series($name)>、C<series_names>（放送の順）、C<team($name)>、C<team_names>（C<AllStar> と、作品をまたぐ映画）、C<movie($name)>、C<movie_names>（公開の順）、C<girl($name)>（別の姿は元の子のデータと合わせて）、C<girl_names>、C<super_move($name)>、C<super_move_names>（作品の順、作品の中では出た順）、C<members($name)>（作品、チーム、映画のキャラクターの名前）。
 
 =cut

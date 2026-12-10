@@ -13,6 +13,7 @@ use Time::Piece ();
 use Acme::PrettyCure::Data;
 use Acme::PrettyCure::Team;
 use Acme::PrettyCure::Fairy;
+use Acme::PrettyCure::SuperMove;
 
 # The data of the girl of this class: the girl of the nearest class under Acme::PrettyCure::Girl:: that
 # is in the data. __CLASS__ is the class of the object being made, so this is also right for a subclass
@@ -237,6 +238,30 @@ method transform_alone {
     return $self;
 }
 
+# Her finishing moves (Acme::PrettyCure::SuperMove), those she does alone and those she does with her
+# buddies, in order (#52).
+method super_moves {
+    grep { $_->is_member($self) } Acme::PrettyCure::SuperMove->all;
+}
+
+# Does her first finishing move with the buddies.
+method super_move (@buddies) {
+    my ($move) = $self->super_moves or die $self->human_name . " has no finishing move\n";
+    return $move->fire($self, @buddies);
+}
+
+# A method for each finishing move, by its name (`marble_screw`), on every girl: a girl who does not
+# do it dies at it.
+for my $name (Acme::PrettyCure::Data->super_move_names) {
+    my $method = Acme::PrettyCure::Data->super_move($name)->{method};
+    die "the finishing move $name is a method already: $method\n"
+        if Acme::PrettyCure::Girl->can($method);
+    no strict 'refs';
+    *{"Acme::PrettyCure::Girl::$method"} = sub ($self, @buddies) {
+        return Acme::PrettyCure::SuperMove->new(name => $name)->fire($self, @buddies);
+    };
+}
+
 # Shows her image in the terminal (Acme::PrettyCure::Image::Terminal), fetched from the official site
 # the first time and kept in the cache after that (Acme::PrettyCure::Image).
 #
@@ -319,6 +344,16 @@ Acme::PrettyCure::Girl - プリキュアのキャラクター
 変身の掛け声の名前のメソッドで C<transform> する。名前は、ローマ字や英語の名前（C<metamorphose>、C<smile_charge> など）と、掛け声から「・」「!」「、」や空白を外した日本語の名前（C<use utf8> のもとで C<< $nozomi->プリキュアメタモルフォーゼ >>）の 2 つ。メソッドはすべてのキャラクターにあり、違う作品の掛け声で呼ぶと、その子の掛け声を添えて死ぬ。掛け声の無い作品（ハピネスチャージ、アラモード）のキャラクターと、作品のチームと別にひとりで変身する子のうち自分の掛け声の無い子（キュアフラワー）は、どの掛け声でも死ぬ。
 
 C<transform_calls> は、その子の掛け声（メソッドの名前から掛け声へのハッシュ）。C<transform_by($words, @buddies)> は、掛け声の言葉で変身する。
+
+=head2 super_moves, super_move, 必殺技の名前のメソッド
+
+  my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
+  $nagisa->transform($honoka);
+  $nagisa->marble_screw($honoka);     # プリキュア・マーブル・スクリュー
+  $nagisa->super_move($honoka);       # 最初の技（同じ）
+  my @moves = $nagisa->super_moves;   # MarbleScrew RainbowStorm
+
+必殺技（L<Acme::PrettyCure::SuperMove>）。C<super_moves> はその子の技（ひとりの技と、仲間との技）を、作品の中で出た順に返す。C<super_move(@buddies)> は最初の技を出す。技の名前のメソッドは、すべてのキャラクターにあり、その技を出さない子が呼ぶと死ぬ。技を出す仲間がそろっていないとき、変身していないときも死ぬ。技のデータは作品ごとに足していく（今はふたりはプリキュアだけ）。
 
 =head2 is_precure
 
