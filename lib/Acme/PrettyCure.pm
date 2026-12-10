@@ -23,7 +23,7 @@ sub lang ($class, @value) { Acme::PrettyCure::I18N->lang(@value) }
 
 # The girls of a team: a series (First, Smile, ...) or a team of the movies (AllStar, ...).
 sub girls ($class, $team = undef) {
-    $team ||= 'First';
+    $team //= 'First';    # only left out: 0 and '' are names of no team (#69)
     my @names = Acme::PrettyCure::Data->members($team) or die "can't find $team at pretty cure\n";
     return $class->_get(@names);
 }

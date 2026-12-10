@@ -23,5 +23,17 @@ like(
 );
 
 ok(lives { Acme::PrettyCure->girls }, 'no team is First');
+is(
+    [ map { ref } Acme::PrettyCure->girls(undef) ],
+    [ map { ref } Acme::PrettyCure->girls('First') ],
+    'undef is First too'
+);
+for my $false (0, '') {
+    like(
+        dies { Acme::PrettyCure->girls($false) },
+        qr/\Acan't find \Q$false\E at pretty cure\n\z/,
+        "'$false' is a team that is not there, not First"
+    );
+}
 
 done_testing;
