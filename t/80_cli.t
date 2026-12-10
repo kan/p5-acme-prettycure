@@ -95,6 +95,7 @@ subtest errors => sub {
     is($err,    "precure: can't find Nope at pretty cure\n", 'without the place in the code');
 
     is([ precure(qw(girls First extra)) ]->[0], 2, 'an argument too many');
+    is([ precure(qw(girls 0)) ]->[0],           1, 'a team of 0: not First');
     is([ precure('--bogus') ]->[0],             2, 'an unknown option');
     is([ precure(qw(--lang fr girls)) ]->[0],   2, 'a language that is not there');
     is([ precure(qw(girls --lang en)) ]->[0],   2, 'an option after girls: not the name of a team');

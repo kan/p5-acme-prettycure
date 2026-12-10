@@ -7,6 +7,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- `girls` takes First only for a team left out (or undef): `girls(0)` and `girls('')` die as teams that are not there, as `precure girls 0` does (#69)
 - `transform` with the girls of other series as buddies (the teams of the movies): after her own team, those of each other series transform as their series does, and a girl of no series on her own (#68)
   - DreamStars, ALaModeMovie, HealingoodMovie and WonderfulMovie died before; now they transform
   - In the other movies of more than one series (AllStarDX, NewStage, AllStarF and so on), the girls of the other series were silent and not transformed; now they say their lines and are transformed
