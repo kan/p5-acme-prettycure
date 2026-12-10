@@ -7,6 +7,9 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- `transform` with the girls of other series as buddies (the teams of the movies): after her own team, those of each other series transform as their series does, and a girl of no series on her own (#68)
+  - DreamStars, ALaModeMovie, HealingoodMovie and WonderfulMovie died before; now they transform
+  - In the other movies of more than one series (AllStarDX, NewStage, AllStarF and so on), the girls of the other series were silent and not transformed; now they say their lines and are transformed
 - The Docker image `ghcr.io/kan/p5-acme-prettycure` (amd64 and arm64), to try the command without a Perl 5.44: `docker run --rm -it ghcr.io/kan/p5-acme-prettycure transform HeartCatch` (#47)
 - The command `precure` (Acme::PrettyCure::CLI): `now`, `works`, `girls`, `transform`, `move` (they transform, and do their first finishing move), `allstar` and `image` from the terminal, with `--lang en` (#46)
 - `Acme::PrettyCure->girl($name)`: a girl by the name of her class (CureBlack, ...). The message of `girls` for an unknown team is without the place in the code (#46)
