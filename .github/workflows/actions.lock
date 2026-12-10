@@ -5,10 +5,10 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'anchore/scan-action@v7.4.3'
         - 'github/codeql-action@v4.39.5'
-        - 'shogo82148/actions-setup-perl@v1.44.5'
+        - 'shogo82148/actions-setup-perl@v1.44.6'
     '.github/workflows/image-scan.yml':
         - 'actions/checkout@v7.0.1'
         - 'anchore/scan-action@v7.4.3'
@@ -25,9 +25,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'anchore/scan-action@v7.4.3':
@@ -40,8 +40,8 @@ dependencies:
         commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
-    'shogo82148/actions-setup-perl@v1.44.5':
-        ref: 'v1.44.5'
-        commit: 'sha1-eebc5c886de14ebbfcd2493d49a12007d2c30477'
+    'shogo82148/actions-setup-perl@v1.44.6':
+        ref: 'v1.44.6'
+        commit: 'sha1-5ea674d4659deeadfc66a192e90a239404c012f2'
         owner_id: 1157344
         repo_id: 205511355
