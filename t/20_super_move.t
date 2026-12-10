@@ -9,6 +9,7 @@ use experimental qw(class);
 
 use Acme::PrettyCure;
 use Acme::PrettyCure::SuperMove;
+use Acme::PrettyCure::Girl::CureFlower;
 
 # Runs the code without what it prints, and returns what it returns.
 sub quietly :prototype(&) ($code) {
@@ -42,8 +43,13 @@ like(
 );
 is(
     [ map { $_->name } Acme::PrettyCure::SuperMove->all ],
+    [ Acme::PrettyCure::Data->super_move_names ],
+    'all, in the order of the data'
+);
+is(
+    [ map { $_->name } (Acme::PrettyCure::SuperMove->all)[ 0, 1 ] ],
     [qw(MarbleScrew RainbowStorm)],
-    'all, in order'
+    'from the first series'
 );
 
 my ($nagisa, $honoka) = Acme::PrettyCure->girls('First');
@@ -110,7 +116,60 @@ like(
     qr/\A夢原のぞみ does not do プリキュア・マーブル・スクリュー/,
     'fire: the leader must be one of them, even with them as her buddies'
 );
-is([ $nozomi->super_moves ], [], 'no moves in the data yet');
-like(dies { $nozomi->super_move }, qr/\A夢原のぞみ has no finishing move/, 'no super_move');
+my $kaoruko = Acme::PrettyCure::Girl::CureFlower->new;
+is([ $kaoruko->super_moves ], [], 'no moves in the data');
+like(dies { $kaoruko->super_move }, qr/\A花咲薫子 has no finishing move/, 'no super_move');
+
+# Her own moves, and the moves of her team, in the order of the data; her first move is her own.
+is(
+    [ map { $_->name } $nozomi->super_moves ],
+    [qw(DreamAttack FiveExplosion ShootingStar RainbowRoseExplosion MilkyRoseFloralExplosion)],
+    'the moves of Yes! 5 and of GoGo!'
+);
+my @five = Acme::PrettyCure->girls('Five');
+quietly { $nozomi->transform(@five[ 1 .. 4 ]) };
+is_output sub { $nozomi->super_move },    "夢見る乙女の底力、受けてみなさい!\n", 'super_move: alone';
+is_output sub { $nozomi->shooting_star }, '', 'a move whose words are not known says nothing';
+like(
+    dies { $nozomi->five_explosion(@five[ 1 .. 3 ]) },
+    qr/needs CureAqua/,
+    'the move of five needs all five'
+);
+
+# A line some of them say at once: by the first of them, in her color.
+my ($rin, $urara, $komachi, $karen) = @five[ 1 .. 4 ];
+my $in = sub ($girl, $words) {
+    my $color = $girl->color;
+    return defined $color ? "\e[38;5;${color}m$words\n\e[0m" : "$words\n";
+};
+is(
+    raw_output(sub { $nozomi->five_explosion($rin, $urara, $komachi, $karen) }),
+    $in->($nozomi, '夢と希望の力とともに!') . $in->($karen, '5つの光よ!') . $in->($rin, '今ここに!'),
+    'five_explosion: the lines of two, by the first of the two'
+);
+is(
+    [
+        map { ref $_->{by} ? [ $_->{by}->@* ] : $_->{by} }
+            Acme::PrettyCure::SuperMove->new(name => 'FiveExplosion')->lines
+    ],
+    [ 'CureDream', [qw(CureAqua CureMint)], [qw(CureRouge CureLemonade)] ],
+    'lines: who says each'
+);
+my $explosion = Acme::PrettyCure::SuperMove->new(name => 'FiveExplosion');
+($explosion->lines)[1]{by}[0] = 'CureDream';
+is((Acme::PrettyCure::SuperMove->new(name => 'FiveExplosion')->lines)[1]{by},
+    [qw(CureAqua CureMint)], 'lines: a copy; changing it changes no other move');
+
+# Two moves of the same name.
+my ($hibiki, $kanade) = Acme::PrettyCure->girls('Suite');
+my ($melody_rondo) = $hibiki->super_moves;
+my ($rhythm_rondo) = $kanade->super_moves;
+is([ map { $_->title } $melody_rondo, $rhythm_rondo ], [ ('プリキュア・ミュージックロンド') x 2 ],
+    'the same name');
+is(
+    [ map { $_->method_name } $melody_rondo, $rhythm_rondo ],
+    [qw(music_rondo_melody music_rondo_rhythm)],
+    'a method each'
+);
 
 done_testing;

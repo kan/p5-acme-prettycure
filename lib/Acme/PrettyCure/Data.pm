@@ -632,7 +632,8 @@ my %MOVIES = (
 #   members  the girls who do it, in the order they say their lines: one girl, or all of them
 #            together
 #   lines    what they say when they do it, a line each: [ who, words ], where who is a name of
-#            `members`, or `together` for a line all of them say. Only the short words of the official
+#            `members`, an array ref of the names of some of them who say it at once, or `together`
+#            for a line all of them say. Only the short words of the official
 #            site or of ja.wikipedia.org, never the words of a song; none when they are not known
 my @SUPER_MOVES = (
 
@@ -657,6 +658,342 @@ my @SUPER_MOVES = (
         lines   => [
             [ CureWhite => '希望の力よ! 光の意志よ!' ],
             [ CureBlack => '未来へ向かって、突き進め!' ],
+        ],
+    },
+    # Max Heart: the moves of the first series are not used (ja.wikipedia.org). The words of Marble
+    # Screw Max are those of Marble Screw; who says "Max!" after them is not known.
+    MarbleScrewMax => {
+        title   => 'プリキュア・マーブル・スクリュー・マックス',
+        series  => 'MaxHeart',
+        method  => 'marble_screw_max',
+        members => [qw(CureBlackMH CureWhiteMH)],
+        lines   => [
+            [ CureBlackMH => 'ブラックサンダー!' ],
+            [ CureWhiteMH => 'ホワイトサンダー!' ],
+            [ CureWhiteMH => 'プリキュアの美しき魂が!' ],
+            [ CureBlackMH => '邪悪な心を打ち砕く!' ],
+        ],
+    },
+    ExtremeLuminario => {
+        title   => 'エキストリーム・ルミナリオ',
+        series  => 'MaxHeart',
+        method  => 'extreme_luminario',
+        members => [qw(CureBlackMH CureWhiteMH ShinyLuminous)],
+        lines   => [
+            [ CureBlackMH   => '漲る勇気!' ],
+            [ CureWhiteMH   => '溢れる希望!' ],
+            [ ShinyLuminous => '光輝く絆とともに!' ],
+        ],
+    },
+
+    # Splash Star: every move needs the two of them.
+    TwinStreamSplash => {
+        title   => 'プリキュア・ツイン・ストリーム・スプラッシュ',
+        series  => 'SplashStar',
+        method  => 'twin_stream_splash',
+        members => [qw(CureBloom CureEgret)],
+        lines   => [
+            [ CureBloom => '大地の精霊よ!' ],
+            [ CureEgret => '大空の精霊よ!' ],
+            [ CureEgret => '今、プリキュアとともに!' ],
+            [ CureBloom => '奇跡の力を解き放て!' ],
+        ],
+    },
+    SpiralHeartSplash => {
+        title   => 'プリキュア・スパイラル・ハート・スプラッシュ',
+        series  => 'SplashStar',
+        method  => 'spiral_heart_splash',
+        members => [qw(CureBloom CureEgret)],
+        lines   => [ [ CureEgret => '精霊の光よ! 命の輝きよ!' ], [ CureBloom => '希望へ導け! 二つの心!' ] ],
+    },
+    SpiralStarSplash => {
+        title   => 'プリキュア・スパイラル・スター・スプラッシュ',
+        series  => 'SplashStar',
+        method  => 'spiral_star_splash',
+        members => [qw(CureBright CureWindy)],
+        lines   => [ [ CureWindy => '精霊の光よ! 命の輝きよ!' ], [ CureBright => '希望へ導け! 二つの心!' ] ],
+    },
+
+    # Yes! 5: a move of her own each, with her words, and the move of the five of them.
+    DreamAttack => {
+        title   => 'プリキュア・ドリーム・アタック',
+        series  => 'Five',
+        method  => 'dream_attack',
+        members => [qw(CureDream)],
+        lines   => [ [ CureDream => '夢見る乙女の底力、受けてみなさい!' ] ],
+    },
+    RougeFire => {
+        title   => 'プリキュア・ルージュ・ファイヤー',
+        series  => 'Five',
+        method  => 'rouge_fire',
+        members => [qw(CureRouge)],
+        lines   => [ [ CureRouge => '純情乙女の炎の力、受けてみなさい!' ] ],
+    },
+    LemonadeFlash => {
+        title   => 'プリキュア・レモネード・フラッシュ',
+        series  => 'Five',
+        method  => 'lemonade_flash',
+        members => [qw(CureLemonade)],
+        lines   => [ [ CureLemonade => '輝く乙女のはじける力、受けてみなさい!' ] ],
+    },
+    MintProtection => {
+        title   => 'プリキュア・ミント・プロテクション',
+        series  => 'Five',
+        method  => 'mint_protection',
+        members => [qw(CureMint)],
+        lines   => [ [ CureMint => '大地を揺るがす乙女の怒り、受けてみなさい!' ] ],
+    },
+    AquaStream => {
+        title   => 'プリキュア・アクア・ストリーム',
+        series  => 'Five',
+        method  => 'aqua_stream',
+        members => [qw(CureAqua)],
+        lines   => [ [ CureAqua => '岩をも砕く乙女の激流、受けてみなさい!' ] ],
+    },
+    FiveExplosion => {
+        title   => 'プリキュア・ファイブ・エクスプロージョン',
+        series  => 'Five',
+        method  => 'five_explosion',
+        members => [qw(CureDream CureRouge CureLemonade CureMint CureAqua)],
+        lines   => [
+            [ CureDream                     => '夢と希望の力とともに!' ],
+            [ [qw(CureAqua CureMint)]       => '5つの光よ!' ],
+            [ [qw(CureRouge CureLemonade)] => '今ここに!' ],
+        ],
+    },
+
+    # GoGo!: the moves of their own have no words (ja.wikipedia.org).
+    ShootingStar => {
+        title   => 'プリキュア・シューティング・スター',
+        series  => 'FiveGoGo',
+        method  => 'shooting_star',
+        members => [qw(CureDream)],
+    },
+    FireStrike => {
+        title   => 'プリキュア・ファイヤー・ストライク',
+        series  => 'FiveGoGo',
+        method  => 'fire_strike',
+        members => [qw(CureRouge)],
+    },
+    PrismChain => {
+        title   => 'プリキュア・プリズム・チェーン',
+        series  => 'FiveGoGo',
+        method  => 'prism_chain',
+        members => [qw(CureLemonade)],
+    },
+    EmeraldSaucer => {
+        title   => 'プリキュア・エメラルド・ソーサー',
+        series  => 'FiveGoGo',
+        method  => 'emerald_saucer',
+        members => [qw(CureMint)],
+    },
+    SapphireArrow => {
+        title   => 'プリキュア・サファイア・アロー',
+        series  => 'FiveGoGo',
+        method  => 'sapphire_arrow',
+        members => [qw(CureAqua)],
+    },
+    MilkyRoseBlizzard => {
+        title   => 'ミルキィローズ・ブリザード',
+        series  => 'FiveGoGo',
+        method  => 'milky_rose_blizzard',
+        members => [qw(MilkyRose)],
+        lines   => [
+            [ MilkyRose => '邪悪な力を包み込む、バラの吹雪を咲かせましょう!' ],
+            [ MilkyRose => 'ミルキィローズ・ブリザード!' ],
+        ],
+    },
+    RainbowRoseExplosion => {
+        title   => 'プリキュア・レインボー・ローズ・エクスプロージョン',
+        series  => 'FiveGoGo',
+        method  => 'rainbow_rose_explosion',
+        members => [qw(CureDream CureRouge CureLemonade CureMint CureAqua)],
+        lines   => [
+            [ CureDream                                       => '5つの光に!' ],
+            [ [qw(CureRouge CureLemonade CureMint CureAqua)] => '勇気をのせて!' ],
+        ],
+    },
+    MilkyRoseFloralExplosion => {
+        title   => 'プリキュア・ミルキィローズ・フローラル・エクスプロージョン',
+        series  => 'FiveGoGo',
+        method  => 'milky_rose_floral_explosion',
+        members => [qw(CureDream CureRouge CureLemonade CureMint CureAqua MilkyRose)],
+    },
+
+    # Fresh: the moves with the Cure Sticks, which have words; the first moves have none.
+    LoveSunshineFresh => {
+        title   => 'プリキュア・ラブサンシャイン・フレッシュ',
+        series  => 'Fresh',
+        method  => 'love_sunshine_fresh',
+        members => [qw(CurePeach)],
+        lines   => [ [ CurePeach => '届け! 愛のメロディ!' ] ],
+    },
+    EspoirShowerFresh => {
+        title   => 'プリキュア・エスポワールシャワー・フレッシュ',
+        series  => 'Fresh',
+        method  => 'espoir_shower_fresh',
+        members => [qw(CureBerry)],
+        lines   => [ [ CureBerry => '響け! 希望のリズム!' ] ],
+    },
+    HealingPrayerFresh => {
+        title   => 'プリキュア・ヒーリングプレアー・フレッシュ',
+        series  => 'Fresh',
+        method  => 'healing_prayer_fresh',
+        members => [qw(CurePine)],
+        lines   => [ [ CurePine => '癒せ! 祈りのハーモニー!' ] ],
+    },
+    HappinessHurricane => {
+        title   => 'プリキュア・ハピネス・ハリケーン',
+        series  => 'Fresh',
+        method  => 'happiness_hurricane',
+        members => [qw(CurePassion)],
+        lines   => [
+            [ CurePassion => '歌え! 幸せのラプソディ! パッションハープ!' ],
+            [ CurePassion => '吹き荒れよ! 幸せの嵐!' ],
+        ],
+    },
+    LuckyCloverGrandFinale => {
+        title   => 'ラッキークローバー・グランドフィナーレ',
+        series  => 'Fresh',
+        method  => 'lucky_clover_grand_finale',
+        members => [qw(CurePeach CureBerry CurePine CurePassion)],
+        lines   => [
+            [ CurePeach   => 'クローバーボックスよ、私達に力を貸して!' ],
+            [ CurePeach   => 'プリキュア・フォーメーション・レディーゴー!' ],
+            [ CurePassion => 'ハピネスリーフ' ],
+            [ CurePine    => 'プレアーリーフ' ],
+            [ CureBerry   => 'エスポワールリーフ' ],
+            [ CurePeach   => 'ラブリーリーフ' ],
+        ],
+    },
+
+    # HeartCatch!
+    PinkForteWave => {
+        title   => 'プリキュア・ピンクフォルテウェイブ',
+        series  => 'HeartCatch',
+        method  => 'pink_forte_wave',
+        members => [qw(CureBlossom)],
+        lines   => [ [ CureBlossom => '花よ輝け!' ] ],
+    },
+    BlueForteWave => {
+        title   => 'プリキュア・ブルーフォルテウェイブ',
+        series  => 'HeartCatch',
+        method  => 'blue_forte_wave',
+        members => [qw(CureMarine)],
+        lines   => [ [ CureMarine => '花よ煌け!' ] ],
+    },
+    GoldForteBurst => {
+        title   => 'プリキュア・ゴールドフォルテバースト',
+        series  => 'HeartCatch',
+        method  => 'gold_forte_burst',
+        members => [qw(CureSunshine)],
+        lines   => [ [ CureSunshine => '花よ舞い踊れ!' ] ],
+    },
+    SilverForteWave => {
+        title   => 'プリキュア・シルバーフォルテウェイブ',
+        series  => 'HeartCatch',
+        method  => 'silver_forte_wave',
+        members => [qw(CureMoonlight)],
+        lines   => [ [ CureMoonlight => '花よ輝け!' ] ],
+    },
+    FloralPowerFortissimo => {
+        title   => 'プリキュア・フローラルパワー・フォルティシモ',
+        series  => 'HeartCatch',
+        method  => 'floral_power_fortissimo',
+        members => [qw(CureBlossom CureMarine)],
+    },
+    ShiningFortissimo => {
+        title   => 'プリキュア・シャイニング・フォルティシモ',
+        series  => 'HeartCatch',
+        method  => 'shining_fortissimo',
+        members => [qw(CureBlossom CureMarine CureSunshine)],
+    },
+    HeartCatchOrchestra => {
+        title   => 'プリキュア・ハートキャッチ・オーケストラ',
+        series  => 'HeartCatch',
+        method  => 'heartcatch_orchestra',
+        members => [qw(CureBlossom CureMarine CureSunshine CureMoonlight)],
+        lines   => [ [ together => '花よ咲き誇れ!' ] ],
+    },
+
+    # Suite: Melody and Rhythm call their moves by the same name.
+    MusicRondoMelody => {
+        title   => 'プリキュア・ミュージックロンド',
+        series  => 'Suite',
+        method  => 'music_rondo_melody',
+        members => [qw(CureMelody)],
+        lines   => [
+            [ CureMelody => '翔けめぐれ、トーンのリング!' ],
+            [ CureMelody => '三拍子! 1・2・3!' ],
+            [ CureMelody => 'フィナーレ!' ],
+        ],
+    },
+    MusicRondoRhythm => {
+        title   => 'プリキュア・ミュージックロンド',
+        series  => 'Suite',
+        method  => 'music_rondo_rhythm',
+        members => [qw(CureRhythm)],
+        lines   => [ [ CureRhythm => 'フィナーレ!' ] ],
+    },
+    HeartfulBeatRock => {
+        title   => 'プリキュア・ハートフルビートロック',
+        series  => 'Suite',
+        method  => 'heartful_beat_rock',
+        members => [qw(CureBeat)],
+        lines   => [ [ CureBeat => '三拍子! 1・2・3!' ], [ CureBeat => 'フィナーレ!' ] ],
+    },
+    SparklingShower => {
+        title   => 'プリキュア・スパークリングシャワー',
+        series  => 'Suite',
+        method  => 'sparkling_shower',
+        members => [qw(CureMuse)],
+        lines   => [ [ CureMuse => '三拍子! 1・2・3!' ], [ CureMuse => 'フィナーレ!' ] ],
+    },
+    MiracleHeartArpeggio => {
+        title   => 'プリキュア・ミラクルハート・アルペジオ',
+        series  => 'Suite',
+        method  => 'miracle_heart_arpeggio',
+        members => [qw(CureMelody)],
+        lines   => [ [ CureMelody => '溢れるメロディの、ミラクルセッション!' ] ],
+    },
+    FantasticPiacere => {
+        title   => 'プリキュア・ファンタスティック・ピアチェーレ',
+        series  => 'Suite',
+        method  => 'fantastic_piacere',
+        members => [qw(CureRhythm)],
+        lines   => [ [ CureRhythm => '弾けるリズムの、ファンタスティックセッション!' ] ],
+    },
+    MusicRondoSuperQuartet => {
+        title   => 'プリキュア・ミュージックロンド・スーパーカルテット',
+        series  => 'Suite',
+        method  => 'music_rondo_super_quartet',
+        members => [qw(CureMelody CureRhythm)],
+        lines   => [
+            [ together => '駆け巡れ、トーンのリング!' ],
+            [ together => 'プリキュア! ミュージックロンド! スーパーカルテット!' ],
+            [ together => 'せーの、フィナーレ!' ],
+        ],
+    },
+    SweetSessionEnsemble => {
+        title   => 'プリキュア・スイートセッション・アンサンブル',
+        series  => 'Suite',
+        method  => 'sweet_session_ensemble',
+        members => [qw(CureMelody CureRhythm CureBeat)],
+        lines   => [
+            [ together => '出でよ、全ての音の源よ!' ],
+            [ together => '届けましょう、希望のシンフォニー!' ],
+            [ together => 'フィナーレ!' ],
+        ],
+    },
+    SweetSessionEnsembleCrescendo => {
+        title   => 'プリキュア・スイートセッション・アンサンブル・クレッシェンド',
+        series  => 'Suite',
+        method  => 'sweet_session_ensemble_crescendo',
+        members => [qw(CureMelody CureRhythm CureBeat CureMuse)],
+        lines   => [
+            [ together => '出でよ、全ての音の源よ!' ],
+            [ together => '届けましょう、希望のシンフォニー!' ],
+            [ together => 'フィナーレ!' ],
         ],
     },
 );

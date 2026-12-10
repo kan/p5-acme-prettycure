@@ -28,10 +28,12 @@ method member_names { $data->{members}->@* }
 # Whether more than one girl does it together.
 method is_combined { $data->{members}->@* > 1 ? true : false }
 
-# What they say, a line each: hash refs of who says it (a name of `member_names`, or `together`) and
-# the words, in order. Nothing for a move whose words are not known.
+# What they say, a line each: hash refs of who says it (a name of `member_names`, an array ref of
+# the names of some of them who say it at once, or `together` for all of them) and the words, in
+# order; copies, which the caller may change. Nothing for a move whose words are not known.
 method lines {
-    map { { by => $_->[0], words => $_->[1] } } ($data->{lines} // [])->@*;
+    map { { by => ref $_->[0] ? [ $_->[0]->@* ] : $_->[0], words => $_->[1] } }
+        ($data->{lines} // [])->@*;
 }
 
 # The words, a line each, as `challenge` of a girl gives them.
@@ -47,7 +49,8 @@ method is_member ($girl) {
 }
 
 # The leader and her buddies do the move: the leader must be one of `member_names`, and each of them
-# must be one of the leader and the buddies, and be transformed. Each says her lines in her color; the leader says the lines said `together`.
+# must be one of the leader and the buddies, and be transformed. Each says her lines in her color; the first of them says a line some of them say at once, and the
+# leader the lines said `together`.
 method fire ($leader, @buddies) {
     die $leader->human_name . " does not do " . $self->title . "\n"
         unless $self->is_member($leader);
@@ -59,7 +62,8 @@ method fire ($leader, @buddies) {
         $by{$member} = $girl;
     }
     for my $line ($self->lines) {
-        my $girl = $line->{by} eq 'together' ? $leader : $by{ $line->{by} };
+        my $by   = $line->{by};
+        my $girl = ref $by ? $by{ $by->[0] } : $by eq 'together' ? $leader : $by{$by};
         $girl->say($line->{words});
     }
     return $leader;
