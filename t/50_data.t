@@ -44,9 +44,30 @@ subtest 'girls' => sub {
 
         ok(ref $g->{challenge} eq 'ARRAY', "$name has a challenge");
 
+        # A line is hers (a string), her fairy's (`fairy`) or of both (`together`): a girl with a
+        # line of her fairy has a fairy.
+        for my $key (qw(challenge powerup)) {
+            for my $line (($g->{$key} // [])->@*) {
+                my ($by) = ref $line eq 'HASH' ? keys %$line : ();
+                ok(
+                    !ref $line || (ref $line eq 'HASH'
+                        && keys %$line == 1
+                        && $by =~ /\A(?:fairy|together)\z/
+                        && length $line->{$by}),
+                    "$name: a line of $key is a string, or fairy or together"
+                );
+                ok(length $g->{fairy}, "$name: she has a fairy to say a line of $key with")
+                    if defined $by;
+            }
+        }
+        ok(ref $g->{powerup} eq 'ARRAY' && $g->{isa}, "$name: powerup is of another form")
+            if exists $g->{powerup};
+
         # Empty only for a girl whose words are not known, written so in the data.
-        ok(scalar $g->{challenge}->@*, "$name says something when she transforms")
-            unless $name =~ /\ACure(?:Supreme|Puka)\z/;
+        ok(
+            (grep { !ref || !exists $_->{fairy} } $g->{challenge}->@*),
+            "$name says something when she transforms, not only her fairy"
+        ) unless $name =~ /\ACure(?:Supreme|Puka|Tender|Mirage|Tomorrow|Infini)\z/;
         if (my $isa = $g->{isa}) {
             ok($girl{$isa}, "$name is another form of $isa, who is a girl");
         }
@@ -109,7 +130,12 @@ subtest 'series' => sub {
     my ($last) = reverse $data->series_names;
     for my $name ($data->series_names) {
         my $s = $data->series($name);
-        ok(length $s->{title},         "$name has a title");
+        ok(length $s->{title}, "$name has a title");
+
+        # The title of an article, not a URL: Work->wikipedia_url makes the URL. Checked by hand
+        # in ja.wikipedia.org, as the images are (AGENTS.md).
+        ok(length $s->{wikipedia} && $s->{wikipedia} !~ m{\A\w+://|[_#%\[\]{}|<>]},
+            "$name: wikipedia is the title of an article");
         ok(!$number{ $s->{number} }++, "$name: number $s->{number} is its own");
         ok($girl{$_},                  "$name: $_ is a girl") for $s->{members}->@*;
         like($s->{transform}{style}, qr/\A(?:futari|each|chain)\z/, "$name: transform style");
@@ -260,6 +286,24 @@ subtest 'super moves' => sub {
                 "$name: a line is said by a member, or together"
             );
         }
+    }
+};
+
+# A name of a call is of one call: the same words in each series and girl that has it (#51).
+subtest 'calls' => sub {
+    my %words;
+    for my $name ($data->series_names) {
+        my $calls = $data->series($name)->{transform}{calls} // next;
+        push $words{$_}->@*, $calls->{$_} for keys %$calls;
+    }
+    for my $name (keys %girl) {
+        my $calls = $data->girl($name)->{calls} // next;
+        push $words{$_}->@*, $calls->{$_} for keys %$calls;
+    }
+    ok(scalar(keys %words) > 20, 'the calls are read');
+    for my $call (sort keys %words) {
+        my %same = map { $_ => 1 } $words{$call}->@*;
+        is(scalar(keys %same), 1, "$call is of one call");
     }
 };
 
