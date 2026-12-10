@@ -117,10 +117,12 @@ subtest image => sub {
         if $ENV{ACME_PRETTYCURE_SKIP_IMAGER};
     require Imager;
 
-    # A PNG of 2x2 pixels, as the official site would give it.
+# An image of 2x2 pixels, as the official site would give it. PNM, which Imager reads and writes
+# without a library: PNG needs libpng, which is not everywhere the tests run (the job of publish.yml
+# that tests before the upload has none). Imager reads it by its bytes, whatever the URL says.
     my $img = Imager->new(xsize => 2, ysize => 2, channels => 3);
     $img->box(filled => 1, color => Imager::Color->new(255, 0, 0));
-    $img->write(data => \my $png, type => 'png') or die $img->errstr;
+    $img->write(data => \my $pnm, type => 'pnm') or die $img->errstr;
 
     package MockHTTP {
         sub new ($class, $content) { bless { content => $content }, $class }
@@ -131,7 +133,7 @@ subtest image => sub {
     }
 
     my ($status, $out) =
-        precure({ http => MockHTTP->new($png), cache_dir => tempdir(CLEANUP => 1) },
+        precure({ http => MockHTTP->new($pnm), cache_dir => tempdir(CLEANUP => 1) },
         qw(image CureBlack --protocol halfblock --width 2));
     is($status, 0, 'image CureBlack');
     like($out, qr/▀/, 'in half blocks');
