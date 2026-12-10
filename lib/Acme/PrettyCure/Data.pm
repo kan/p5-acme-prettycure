@@ -24,6 +24,8 @@ use utf8;
 #             still: then only the first day is given
 #   episodes  the number of episodes (none for the series on air)
 #   fairies   the fairies of the whole team, besides the partner of each girl (`fairy` of the girl)
+#   powerups  the forms its girls take together (`team_form` of the forms), and what the leader says
+#             then (`call`), when they `powerup` together (#49)
 #   transform how its girls transform together (Acme::PrettyCure::Team):
 #
 #               futari  the leader says the call of the pair, and the buddy transforms with her
@@ -95,6 +97,7 @@ my %SERIES = (
         episodes  => 50,
         fairies   => [qw(タルト シフォン)],
         members   => [qw(CurePeach CureBerry CurePine CurePassion)],
+        powerups  => { CureAngel => { call => ['ホワイトハートはみんなの心! 羽ばたけフレッシュ キュアエンジェル!'] } },
         transform => {
             style  => 'chain',
             call   => 'チェインジ・プリキュア! ビートアップ{!}',
@@ -108,6 +111,11 @@ my %SERIES = (
         on_air    => [ '2010-02-07', '2011-01-30' ],
         episodes  => 49,
         members   => [qw(CureBlossom CureMarine CureSunshine CureMoonlight)],
+        powerups  => {
+            SuperSilhouette => {
+                call => ['鏡よ鏡、プリキュアに力を! 世界に輝く一面の花、ハートキャッチプリキュア! スーパーシルエット!!'],
+            },
+        },
         transform => {
             style  => 'chain',
             call   => 'プリキュア・オープンマイハート{!}',
@@ -136,6 +144,7 @@ my %SERIES = (
         episodes  => 48,
         fairies   => [qw(キャンディ)],
         members   => [qw(CureHappy CureSunny CurePeace CureMarch CureBeauty)],
+        powerups  => { PrincessForm => { call => [ 'ペガサスよ、私達に力を!', 'プリキュア・プリンセスフォーム!' ] } },
         transform => {
             style       => 'each',
             finale_with => 4,
@@ -586,11 +595,18 @@ my %MOVIES = (
 #   series     the series she transforms with (how: `transform` of the series)
 #   transform  'alone' for a girl who transforms on her own even in her series
 #   needs      the buddy she cannot transform without (that girl or another form of her), and what
-#              she says without her
+#              is said without her (by her fairy, as メップル says it, but as the message of `die`)
 #   call       what she says before her team transforms, in place of the call of the series
 #   fairy      her partner fairy, who she transforms with
 #   forms      the girls of her other forms (CureBright of CureBloom): `form` and `powerup`
-#   challenge  what she says when she transforms (a line each)
+#   challenge  what she says when she transforms (a line each). A line of her fairy is
+#              `{ fairy => ... }`, and one she says with her fairy `{ together => ... }`
+#   powerup    of another form: what she says, as `challenge`, when she takes this form as `powerup`
+#              transformed
+#   kind       of another form: 'other' for a form that is not a stronger one (CureCandy), which
+#              `powerup` does not take
+#   team_form  of another form: the name of the form her team takes together (`powerups` of the
+#              series), so that `powerup` with the buddies takes theirs too
 #   color      the color of what she says, of the 256 colors of the terminal
 #   birthday   as YYYY-MM-DD
 #   image_url  her image on the official site, of Toei Animation or of ABC TV (t/50_data.t)
@@ -697,7 +713,9 @@ my %GIRLS = (
     },
     CureBright => {
         isa          => 'CureBloom',
+        team_form    => 'BrightWindy',
         precure_name => 'キュアブライト',
+        powerup      => ['未来を照らし!'],
         challenge    => [
             "\e[38;5;227m天空に満ちる月、キュアブライト!\e[0m", "\e[38;5;195m大地に薫る風、キュアウィンディ!\e[0m",
             "\e[38;5;201mふたりはプリキュア!\e[0m",       "\e[38;5;195m聖なる泉を汚す者よ!\e[0m",
@@ -706,7 +724,9 @@ my %GIRLS = (
     },
     CureWindy => {
         isa          => 'CureEgret',
+        team_form    => 'BrightWindy',
         precure_name => 'キュアウィンディ',
+        powerup      => ['勇気を運べ!'],
         challenge    => [
             "\e[38;5;229m天空に満ちる月、キュアブライト!\e[0m", "\e[38;5;45m大地に薫る風、キュアウィンディ!\e[0m",
             "\e[38;5;201mふたりはプリキュア!\e[0m",       "\e[38;5;45m聖なる泉を汚す者よ!\e[0m",
@@ -769,6 +789,7 @@ my %GIRLS = (
         fairy_name   => 'ミルク',
     },
     CurePeach => {
+        forms => [qw(AngelPeach)],
         series       => 'Fresh',
         human_name   => '桃園ラブ',
         precure_name => 'キュアピーチ',
@@ -778,7 +799,15 @@ my %GIRLS = (
         image_url    =>
             'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepeach_l.jpg',
     },
+
+    # Fresh: キュアエンジェル, the four of them together (#49)
+    AngelPeach => {
+        isa          => 'CurePeach',
+        precure_name => 'エンジェルピーチ',
+        team_form    => 'CureAngel',
+    },
     CureBerry => {
+        forms => [qw(AngelBerry)],
         series       => 'Fresh',
         human_name   => '蒼乃美希',
         precure_name => 'キュアベリー',
@@ -788,7 +817,13 @@ my %GIRLS = (
         image_url    =>
             'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/cureberry_l.jpg',
     },
+    AngelBerry => {
+        isa          => 'CureBerry',
+        precure_name => 'エンジェルベリー',
+        team_form    => 'CureAngel',
+    },
     CurePine => {
+        forms => [qw(AngelPine)],
         series       => 'Fresh',
         human_name   => '山吹祈里',
         precure_name => 'キュアパイン',
@@ -798,7 +833,13 @@ my %GIRLS = (
         image_url    =>
             'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepain_l.jpg',
     },
+    AngelPine => {
+        isa          => 'CurePine',
+        precure_name => 'エンジェルパイン',
+        team_form    => 'CureAngel',
+    },
     CurePassion => {
+        forms => [qw(AngelPassion)],
         series       => 'Fresh',
         human_name   => '東せつな',
         precure_name => 'キュアパッション',
@@ -808,7 +849,13 @@ my %GIRLS = (
         image_url    =>
             'https://www.toei-anim.co.jp/tv/fresh_precure/character/img/main/curepassion_l.jpg',
     },
+    AngelPassion => {
+        isa          => 'CurePassion',
+        precure_name => 'エンジェルパッション',
+        team_form    => 'CureAngel',
+    },
     CureBlossom => {
+        forms => [qw(SuperCureBlossom)],
         fairy => 'シプレ',
         series       => 'HeartCatch',
         human_name   => '花咲つぼみ',
@@ -818,7 +865,15 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara01.jpg',
     },
+
+    # HeartCatch: スーパーシルエット, the four of them together (#49)
+    SuperCureBlossom => {
+        isa          => 'CureBlossom',
+        precure_name => 'スーパーキュアブロッサム',
+        team_form    => 'SuperSilhouette',
+    },
     CureMarine => {
+        forms => [qw(SuperCureMarine)],
         fairy => 'コフレ',
         series       => 'HeartCatch',
         human_name   => '来海えりか',
@@ -828,7 +883,13 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara02.jpg',
     },
+    SuperCureMarine => {
+        isa          => 'CureMarine',
+        precure_name => 'スーパーキュアマリン',
+        team_form    => 'SuperSilhouette',
+    },
     CureSunshine => {
+        forms => [qw(SuperCureSunshine)],
         fairy => 'ポプリ',
         series       => 'HeartCatch',
         human_name   => '明堂院いつき',
@@ -838,7 +899,13 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara14.jpg',
     },
+    SuperCureSunshine => {
+        isa          => 'CureSunshine',
+        precure_name => 'スーパーキュアサンシャイン',
+        team_form    => 'SuperSilhouette',
+    },
     CureMoonlight => {
+        forms => [qw(SuperCureMoonlight)],
         fairy => 'コロン',
         series       => 'HeartCatch',
         human_name   => '月影ゆり',
@@ -847,6 +914,11 @@ my %GIRLS = (
         color        => 141,
         age          => 17,
         image_url    => 'https://www.toei-anim.co.jp/tv/hc_precure/images/chara/chara05.jpg',
+    },
+    SuperCureMoonlight => {
+        isa          => 'CureMoonlight',
+        precure_name => 'スーパーキュアムーンライト',
+        team_form    => 'SuperSilhouette',
     },
     CureFlower => {
         series       => 'HeartCatch',
@@ -896,6 +968,7 @@ my %GIRLS = (
         image_url    => 'https://www.toei-anim.co.jp/tv/suite_precure/character/35_01/01.jpg',
     },
     CureHappy => {
+        forms => [qw(PrincessHappy UltraHappy CureCandy)],
         series       => 'Smile',
         human_name   => '星空みゆき',
         precure_name => 'キュアハッピー',
@@ -904,7 +977,29 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c1_1.jpg',
     },
+
+    # Smile: プリンセスフォーム, and ウルトラプリキュア after it, the five of them together (#49)
+    PrincessHappy => {
+        isa          => 'CureHappy',
+        precure_name => 'プリンセスハッピー',
+        team_form    => 'PrincessForm',
+    },
+    UltraHappy => {
+        isa          => 'CureHappy',
+        precure_name => 'ウルトラハッピー',
+        team_form    => 'UltraPrecure',
+    },
+
+    # キュアキャンディ: みゆき, transformed in the body of キャンディ (episode 8). Another form of hers, not a
+    # stronger one (`kind`)
+    CureCandy => {
+        isa          => 'CureHappy',
+        kind         => 'other',
+        precure_name => 'キュアキャンディ',
+        challenge    => ['クルクルきらめく未来の光! キュアキャンディ!'],
+    },
     CureSunny => {
+        forms => [qw(PrincessSunny UltraSunny)],
         series       => 'Smile',
         human_name   => '日野あかね',
         precure_name => 'キュアサニー',
@@ -913,7 +1008,18 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c2_1.jpg',
     },
+    PrincessSunny => {
+        isa          => 'CureSunny',
+        precure_name => 'プリンセスサニー',
+        team_form    => 'PrincessForm',
+    },
+    UltraSunny => {
+        isa          => 'CureSunny',
+        precure_name => 'ウルトラサニー',
+        team_form    => 'UltraPrecure',
+    },
     CurePeace => {
+        forms => [qw(PrincessPeace UltraPeace)],
         series       => 'Smile',
         human_name   => '黄瀬やよい',
         precure_name => 'キュアピース',
@@ -922,7 +1028,18 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c3_1.jpg',
     },
+    PrincessPeace => {
+        isa          => 'CurePeace',
+        precure_name => 'プリンセスピース',
+        team_form    => 'PrincessForm',
+    },
+    UltraPeace => {
+        isa          => 'CurePeace',
+        precure_name => 'ウルトラピース',
+        team_form    => 'UltraPrecure',
+    },
     CureMarch => {
+        forms => [qw(PrincessMarch UltraMarch)],
         series       => 'Smile',
         human_name   => '緑川なお',
         precure_name => 'キュアマーチ',
@@ -931,7 +1048,18 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c4_1.jpg',
     },
+    PrincessMarch => {
+        isa          => 'CureMarch',
+        precure_name => 'プリンセスマーチ',
+        team_form    => 'PrincessForm',
+    },
+    UltraMarch => {
+        isa          => 'CureMarch',
+        precure_name => 'ウルトラマーチ',
+        team_form    => 'UltraPrecure',
+    },
     CureBeauty => {
+        forms => [qw(PrincessBeauty UltraBeauty)],
         series       => 'Smile',
         human_name   => '青木れいか',
         precure_name => 'キュアビューティ',
@@ -939,6 +1067,16 @@ my %GIRLS = (
         color        => 27,
         age          => 14,
         image_url    => 'https://www.toei-anim.co.jp/tv/smile_precure/images/character/c5_1.jpg',
+    },
+    PrincessBeauty => {
+        isa          => 'CureBeauty',
+        precure_name => 'プリンセスビューティ',
+        team_form    => 'PrincessForm',
+    },
+    UltraBeauty => {
+        isa          => 'CureBeauty',
+        precure_name => 'ウルトラビューティ',
+        team_form    => 'UltraPrecure',
     },
     CureEcho => {
         transform    => 'alone',
@@ -1009,6 +1147,7 @@ my %GIRLS = (
     # her; image_crop cuts out her transformed figure. No birthday: set after the series, at the 10th
     # anniversary fan meeting, without a year.
     CureLovely => {
+        forms => [qw(ForeverLovely)],
         fairy => 'リボン',
         series       => 'HappinessCharge',
         human_name   => '愛乃めぐみ',
@@ -1018,6 +1157,14 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_lovely.jpg',
         image_crop   => { width => 238 },
+    },
+
+    # The last form of CureLovely, of episode 48 (#49)
+    ForeverLovely => {
+        isa          => 'CureLovely',
+        precure_name => 'フォーエバーラブリー',
+        challenge    => ['世界を照らす永遠の愛! フォーエバーラブリー!'],
+        powerup      => ['世界を照らす永遠の愛! フォーエバーラブリー!'],
     },
     CurePrincess => {
         fairy => 'リボン',
@@ -1050,6 +1197,23 @@ my %GIRLS = (
         age          => 14,
         image_url    => 'https://www.asahi.co.jp/precure/happiness/img/character/img_fortune_aft_hjgd.jpg',
         image_crop   => { left => 598 },
+    },
+
+    # The girls of HappinessCharge besides the team, each on her own (#49): the sister of 氷川いおな, and
+    # the queen of the 幻影帝国 as she was 300 years ago. What they say is not known
+    CureTender => {
+        series       => 'HappinessCharge',
+        transform    => 'alone',
+        human_name   => '氷川まりあ',
+        precure_name => 'キュアテンダー',
+        challenge    => [],
+    },
+    CureMirage => {
+        series       => 'HappinessCharge',
+        transform    => 'alone',
+        human_name   => 'ミラージュ',
+        precure_name => 'キュアミラージュ',
+        challenge    => [],
     },
     # GoPrincess: the images are of ABC TV (#30), each her transformed figure alone. No birthday: the
     # official site gives the month and the day, not the year.
@@ -1278,6 +1442,23 @@ my %GIRLS = (
         image_url  => 'https://www.asahi.co.jp/precure/hugtto/character/img/cureamour/pict_precure.png',
         image_crop => { left => 251, width => 413 },
     },
+
+    # Of Hugtto besides the team, each on her own (#49): はぐたん as a Pretty Cure of the future, and
+    # 若宮アンリ, who became one for a while in episode 42. What they say is not known
+    CureTomorrow => {
+        series       => 'Hugtto',
+        transform    => 'alone',
+        human_name   => 'はぐたん',
+        precure_name => 'キュアトゥモロー',
+        challenge    => [],
+    },
+    CureInfini => {
+        series       => 'Hugtto',
+        transform    => 'alone',
+        human_name   => '若宮アンリ',
+        precure_name => 'キュアアンフィニ',
+        challenge    => [],
+    },
     # StarTwinkle: the images are of ABC TV (#30), of her transformed figure with her items at the lower
     # left; image_crop cuts out her figure, and a part of the items is left beside her feet. No
     # birthday: the official site gives the month and the day, not the year. ユニ has no age.
@@ -1330,7 +1511,8 @@ my %GIRLS = (
         image_url    => 'https://www.asahi.co.jp/precure/twinkle/character/img/curecosmo/pict_precure.png',
         image_crop   => { left => 270, width => 562 },
     },
-    # Healingood: the images are of ABC TV (#30). Each transforms with her partner, who says the end of
+    # Healingood: the images are of ABC TV (#30). Each transforms with her partner, who says スタート! and
+    # エレメントレベル上昇 with the end of her words (ラビ, ペエ, ニャ: ja.wikipedia.org), and the end of
     # her name. No age: the official site says 中学2年生 of the three, and of アスミ that she looks 20
     # years old, born just now. No birthday: the official site gives the month and the day.
     CureGrace => {
@@ -1338,7 +1520,13 @@ my %GIRLS = (
         series       => 'Healingood',
         human_name   => '花寺のどか',
         precure_name => 'キュアグレース',
-        challenge    => [ 'プリキュア・オペレーション!', '重なる二つの花! キュアグレース! ラビ!' ],
+        challenge    => [
+            { fairy => 'スタート!' },
+            'プリキュア・オペレーション!',
+            { fairy    => 'エレメントレベル上昇ラビ!' },
+            { together => 'キュアタッチ!' },
+            '重なる二つの花! キュアグレース! ラビ!',
+        ],
         color        => 218,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curegrace/pict_precure.png',
     },
@@ -1347,7 +1535,13 @@ my %GIRLS = (
         series       => 'Healingood',
         human_name   => '沢泉ちゆ',
         precure_name => 'キュアフォンテーヌ',
-        challenge    => [ 'プリキュア・オペレーション!', '交わる二つの流れ! キュアフォンテーヌ! ペエ!' ],
+        challenge    => [
+            { fairy => 'スタート!' },
+            'プリキュア・オペレーション!',
+            { fairy    => 'エレメントレベル上昇ペエ!' },
+            { together => 'キュアタッチ!' },
+            '交わる二つの流れ! キュアフォンテーヌ! ペエ!',
+        ],
         color        => 45,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curefontaine/pict_precure.png',
     },
@@ -1356,7 +1550,13 @@ my %GIRLS = (
         series       => 'Healingood',
         human_name   => '平光ひなた',
         precure_name => 'キュアスパークル',
-        challenge    => [ 'プリキュア・オペレーション!', '溶け合う二つの光! キュアスパークル! ニャ!' ],
+        challenge    => [
+            { fairy => 'スタート!' },
+            'プリキュア・オペレーション!',
+            { fairy    => 'エレメントレベル上昇ニャ!' },
+            { together => 'キュアタッチ!' },
+            '溶け合う二つの光! キュアスパークル! ニャ!',
+        ],
         color        => 220,
         image_url    => 'https://www.asahi.co.jp/precure/healingood/character/img/curesparkle/pict_precure.png',
     },
@@ -1417,10 +1617,21 @@ my %GIRLS = (
         image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_05_style3_pc.png',
         image_crop   => { left => 280, width => 483 },
     },
+
+    # The legendary Pretty Cure of long ago, on her own (#49)
+    CureOasis => {
+        series       => 'Tropical',
+        transform    => 'alone',
+        human_name   => 'アウネーテ',
+        precure_name => 'キュアオアシス',
+        challenge    => ['乾いた心に! キュアオアシス!'],
+        image_url    => 'https://www.toei-anim.co.jp/tv/tropical-rouge_precure/assets/img/character/p_08_style1_pc.png',
+    },
     # Delicious: the images are of the top page of ABC TV (#30), of キュアプレシャス on the left and of
     # キュアスパイシー above キュアヤムヤム on the right; image_crop cuts out each. That of キュアフィナーレ
     # is of Toei Animation, of her alone. No age: the official site gives the grades. No birthday: the
-    # month and the day only.
+    # month and the day only. The partners of the three answer each of her words (in parentheses in
+    # ja.wikipedia.org: にぎにぎ!(コメコメ!)); キュアフィナーレ has no partner.
     CurePrecious => {
         fairy        => 'コメコメ',
         series       => 'Delicious',
@@ -1428,6 +1639,12 @@ my %GIRLS = (
         precure_name => 'キュアプレシャス',
         challenge    => [
             'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'にぎにぎ!',
+            { fairy => 'コメコメ!' },
+            'ハートを!',
+            { fairy => 'コメコメ!' },
+            'シェアリンエナジー!',
+            { fairy => 'コメー!' },
             'あつあつごはんで、みなぎるパワー! キュアプレシャス!',
             'おいしい笑顔で満たしてあげる!',
         ],
@@ -1442,6 +1659,12 @@ my %GIRLS = (
         precure_name => 'キュアスパイシー',
         challenge    => [
             'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'オープン!',
+            { fairy => 'パムパム!' },
+            'サンド!',
+            { fairy => 'パムパム!' },
+            'シェアリンエナジー!',
+            { fairy => 'テイスティー!' },
             'ふわふわサンドde心にスパイス! キュアスパイシー!',
             '分け合うおいしさ、焼きつけるわ!',
         ],
@@ -1456,6 +1679,12 @@ my %GIRLS = (
         precure_name => 'キュアヤムヤム',
         challenge    => [
             'プリキュア! デリシャスタンバイ! パーティ・ゴー!',
+            'くるくる!',
+            { fairy => 'メンメン!' },
+            'ミラクル!',
+            { fairy => 'メンメン!' },
+            'シェアリンエナジー!',
+            { fairy => 'ワンターン!' },
             'きらめくヌードル・エモーション! キュアヤムヤム!',
             'おいしいの独り占め、ゆるさないよ!',
         ],
@@ -1543,6 +1772,15 @@ my %GIRLS = (
         color        => 135,
         image_url    => 'https://www.toei-anim.co.jp/tv/hirogaru-sky_precure/assets/img/character/p_05_style2-1_pc.png',
         image_crop   => { left => 318, width => 392 },
+    },
+
+    # The legendary Pretty Cure of Skyland 300 years ago, on her own (#49)
+    CureNoble => {
+        series       => 'HirogaruSky',
+        transform    => 'alone',
+        human_name   => 'エルレイン',
+        precure_name => 'キュアノーブル',
+        challenge    => ['降り立つ気高き神秘! キュアノーブル!'],
     },
     # Wonderful: the image is of the top page of ABC TV (#30), of the four side by side; image_crop
     # cuts out each. こむぎ is a dog and ユキ a cat, so they have no age; いろは and まゆ have grades
@@ -1724,6 +1962,7 @@ my %GIRLS = (
         image_crop   => { width => 410 },
     },
     CureArcana => {
+        forms => [qw(CureArcanaShadow)],
         fairy        => 'マシュタン',
         series       => 'StarDetective',
         human_name   => '森亜るるか',
@@ -1736,6 +1975,15 @@ my %GIRLS = (
         color        => 255,
         age          => 16,
         birthday     => '1983-11-01',
+    },
+
+    # キュアアルカナ・シャドウ: るるか, transformed by the power of the shadow, before she became
+    # CureArcana (#49). Another form of hers, not a stronger one (`kind`)
+    CureArcanaShadow => {
+        isa          => 'CureArcana',
+        kind         => 'other',
+        precure_name => 'キュアアルカナ・シャドウ',
+        challenge    => ['神秘と秘密で包み込む キュアアルカナ・シャドウ!'],
     },
 
     # The girls only of the movies, after CureEcho (%MOVIES): of no series, each on her own.

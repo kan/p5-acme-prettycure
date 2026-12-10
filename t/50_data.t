@@ -44,9 +44,30 @@ subtest 'girls' => sub {
 
         ok(ref $g->{challenge} eq 'ARRAY', "$name has a challenge");
 
+        # A line is hers (a string), her fairy's (`fairy`) or of both (`together`): a girl with a
+        # line of her fairy has a fairy.
+        for my $key (qw(challenge powerup)) {
+            for my $line (($g->{$key} // [])->@*) {
+                my ($by) = ref $line eq 'HASH' ? keys %$line : ();
+                ok(
+                    !ref $line || (ref $line eq 'HASH'
+                        && keys %$line == 1
+                        && $by =~ /\A(?:fairy|together)\z/
+                        && length $line->{$by}),
+                    "$name: a line of $key is a string, or fairy or together"
+                );
+                ok(length $g->{fairy}, "$name: she has a fairy to say a line of $key with")
+                    if defined $by;
+            }
+        }
+        ok(ref $g->{powerup} eq 'ARRAY' && $g->{isa}, "$name: powerup is of another form")
+            if exists $g->{powerup};
+
         # Empty only for a girl whose words are not known, written so in the data.
-        ok(scalar $g->{challenge}->@*, "$name says something when she transforms")
-            unless $name =~ /\ACure(?:Supreme|Puka)\z/;
+        ok(
+            (grep { !ref || !exists $_->{fairy} } $g->{challenge}->@*),
+            "$name says something when she transforms, not only her fairy"
+        ) unless $name =~ /\ACure(?:Supreme|Puka|Tender|Mirage|Tomorrow|Infini)\z/;
         if (my $isa = $g->{isa}) {
             ok($girl{$isa}, "$name is another form of $isa, who is a girl");
         }
