@@ -24,8 +24,14 @@ sub lang ($class, @value) { Acme::PrettyCure::I18N->lang(@value) }
 # The girls of a team: a series (First, Smile, ...) or a team of the movies (AllStar, ...).
 sub girls ($class, $team = undef) {
     $team ||= 'First';
-    my @names = Acme::PrettyCure::Data->members($team) or die "can't find $team at pretty cure";
+    my @names = Acme::PrettyCure::Data->members($team) or die "can't find $team at pretty cure\n";
     return $class->_get(@names);
+}
+
+# A girl by the name of her class (CureBlack, ...).
+sub girl ($class, $name) {
+    Acme::PrettyCure::Data->girl($name) or die "can't find $name at pretty cure\n";
+    return ($class->_get($name))[0];
 }
 
 sub members ($class, @args) { $class->girls(@args) }
@@ -114,6 +120,9 @@ Acme::PrettyCure - All about Japanese battle heroine "Pretty Cure"
 
   # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
   $tsubomi->image;
+
+  # 端末から（下の「precure コマンド」）
+  #   $ precure transform HeartCatch
 
   # 誰も得をしない I18N
   Acme::PrettyCure->lang('en');       # use Acme::PrettyCure lang => 'en'; でも
@@ -208,6 +217,12 @@ C<is_precure> の真偽値、クラスの読み込み（UNIVERSAL::require の�
 
 チーム（作品、テレビシリーズの全員の C<AllStar>、またはオールスターズなどの作品をまたぐ映画）のメンバーを、L<Acme::PrettyCure::Girl> のオブジェクトで返す。チームを省くと C<First>（ふたりはプリキュア）。チームの名前は C<all_series> で分かる。作品の映画の名前（C<HappinessChargeMovie> など。C<movies> で分かる）も渡せる。
 
+=head2 girl
+
+  my $nagisa = Acme::PrettyCure->girl('CureBlack');
+
+キャラクターをひとり、クラスの名前（C<Acme::PrettyCure::Girl::> の後ろ）で返す。いない名前は死ぬ。
+
 =head2 members
 
 C<girls> と同じ。
@@ -274,6 +289,20 @@ C<girls> と同じ。
   say Acme::PrettyCure->lang;     # en
 
 名前、題名、台詞の言語（下の「I18N」）。渡すと、その言語にする。
+
+=head1 precure コマンド
+
+  precure now                       # 今放送中の作品のメンバー（--on YYYY-MM-DD でその日）
+  precure works                     # テレビシリーズの一覧
+  precure girls Smile               # 作品やチームのメンバー（名前と、プリキュアの名前）
+  precure transform HeartCatch      # 変身
+  precure move First                # 変身して、最初の必殺技
+  precure allstar                   # テレビシリーズの全員が変身
+  precure image CureBlack           # 端末に画像を出す（--protocol、--width）
+  precure --lang en girls           # 英語で（下の「I18N」）
+  precure help                      # サブコマンドの一覧
+
+C<cpanm Acme::PrettyCure> で入る。チームを省くと C<First>。終了コードは、成功が 0、実行中の失敗（いないチーム、いない子）が 1、引数の誤り（知らないサブコマンドやオプション）が 2 で、誤りは使い方を添えて標準エラーに出す。中身は L<Acme::PrettyCure::CLI>。
 
 =head1 I18N
 

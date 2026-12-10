@@ -42,6 +42,9 @@ $nagisa->marble_screw($honoka);     # ブラックサンダー! ホワイトサ�
 # 端末に画像を出す（Kitty / iTerm2 / Sixel / 半ブロック）
 $tsubomi->image;
 
+# 端末から（下の「precure コマンド」）
+#   $ precure transform HeartCatch
+
 # 誰も得をしない I18N
 Acme::PrettyCure->lang('en');       # use Acme::PrettyCure lang => 'en'; でも
 say $tsubomi->name;                 # Cure Blossom
@@ -117,6 +120,14 @@ my @girls = Acme::PrettyCure->girls('AllStar');
 ```
 
 チーム（作品、テレビシリーズの全員の `AllStar`、またはオールスターズなどの作品をまたぐ映画）のメンバーを、[Acme::PrettyCure::Girl](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AGirl) のオブジェクトで返す。チームを省くと `First`（ふたりはプリキュア）。チームの名前は `all_series` で分かる。作品の映画の名前（`HappinessChargeMovie` など。`movies` で分かる）も渡せる。
+
+## girl
+
+```perl
+my $nagisa = Acme::PrettyCure->girl('CureBlack');
+```
+
+キャラクターをひとり、クラスの名前（`Acme::PrettyCure::Girl::` の後ろ）で返す。いない名前は死ぬ。
 
 ## members
 
@@ -202,6 +213,22 @@ say Acme::PrettyCure->lang;     # en
 ```
 
 名前、題名、台詞の言語（下の「I18N」）。渡すと、その言語にする。
+
+# precure コマンド
+
+```
+precure now                       # 今放送中の作品のメンバー（--on YYYY-MM-DD でその日）
+precure works                     # テレビシリーズの一覧
+precure girls Smile               # 作品やチームのメンバー（名前と、プリキュアの名前）
+precure transform HeartCatch      # 変身
+precure move First                # 変身して、最初の必殺技
+precure allstar                   # テレビシリーズの全員が変身
+precure image CureBlack           # 端末に画像を出す（--protocol、--width）
+precure --lang en girls           # 英語で（下の「I18N」）
+precure help                      # サブコマンドの一覧
+```
+
+`cpanm Acme::PrettyCure` で入る。チームを省くと `First`。終了コードは、成功が 0、実行中の失敗（いないチーム、いない子）が 1、引数の誤り（知らないサブコマンドやオプション）が 2 で、誤りは使い方を添えて標準エラーに出す。中身は [Acme::PrettyCure::CLI](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3ACLI)。
 
 # I18N
 

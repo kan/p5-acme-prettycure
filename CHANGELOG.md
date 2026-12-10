@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- The command `precure` (Acme::PrettyCure::CLI): `now`, `works`, `girls`, `transform`, `move` (they transform, and do their first finishing move), `allstar` and `image` from the terminal, with `--lang en` (#46)
+- `Acme::PrettyCure->girl($name)`: a girl by the name of her class (CureBlack, ...). The message of `girls` for an unknown team is without the place in the code (#46)
 - The names, the titles and the words in English (Acme::PrettyCure::I18N, with Locale::Maketext), for nobody's good: `use Acme::PrettyCure lang => 'en'`, `Acme::PrettyCure->lang('en')` or ACME_PRETTYCURE_LANG=en (en_US.UTF-8 too; a language that is not there warns and is Japanese; not LANG: Japanese stays the default). The names of the girls and the fairies and the titles are of the official English (and else of en.wikipedia.org); the words without a translation are in Hepburn (Purikyua Māburu Sukuryū), and those with a kanji in Japanese. `name` of Acme::PrettyCure::Fairy is a method now, not a reader of the field, and `use Acme::PrettyCure` dies with an argument but `lang` (#53)
 - `AllStar` has all the girls of the TV series up to StarDetective (91 girls, from 33), and `allstar` transforms them after the girls it transformed before (#45)
 - `movie` and `movies` give the movies (Acme::PrettyCure::Movie), with their titles and the days they were released: the 21 movies of the series and the 14 movies across the series; `movies` of a series (Acme::PrettyCure::Work) gives its movies (#45)
