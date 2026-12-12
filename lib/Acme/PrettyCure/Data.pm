@@ -28,7 +28,8 @@ use utf8;
 #             then (`call`), when they `powerup` together (#49)
 #   transform how its girls transform together (Acme::PrettyCure::Team):
 #
-#               futari  the leader says the call of the pair, and the buddy transforms with her
+#               futari  the leader says the call of the pair, and the buddy transforms with her;
+#                       then the other girls, each on her own
 #               each    the leader transforms, then each buddy on her own; with `finale_with`
 #                       buddies (but those who transform 'alone', who come after it), the finale
 #               chain  the leader transforms, and each buddy transforms after her; the leader
@@ -378,15 +379,15 @@ my %TEAMS = (
 
         # How Acme::PrettyCure->allstar transforms them: each group is a leader and her buddies.
         # The groups of 1.0.0 come first, as they were (t/40_golden.t).
-        # A pair (futari) transforms only the two of them: the other girls of its series transform
-        # on their own after it (ShinyLuminous, CureFelice).
+        # ShinyLuminous and MilkyRose are groups of their own, as the pair of First and the girls of
+        # Five come without them.
         allstar => [
             'First',       ['ShinyLuminous'], 'SplashStar',      'Five',
             ['MilkyRose'], 'Fresh',           'HeartCatch',      'Suite',
             'Smile',       'DokiDoki',        'HappinessCharge', 'GoPrincess',
-            'MahoGirls',   ['CureFelice'],    'ALaMode',         'Hugtto',
-            'StarTwinkle', 'Healingood',      'Tropical',        'Delicious',
-            'HirogaruSky', 'Wonderful',       'YouAndIdol',      'StarDetective',
+            'MahoGirls',   'ALaMode',         'Hugtto',          'StarTwinkle',
+            'Healingood',  'Tropical',        'Delicious',       'HirogaruSky',
+            'Wonderful',   'YouAndIdol',      'StarDetective',
         ],
     },
 );
