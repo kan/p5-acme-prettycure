@@ -76,7 +76,7 @@
          "web" : "https://github.com/kan/p5-acme-prettycure"
       }
    },
-   "version" : "3.0.0",
+   "version" : "3.0.1",
    "x_contributors" : [
       "Claude <noreply@anthropic.com>",
       "Kan Fushihara <kan.fushihara@gmail.com>",
