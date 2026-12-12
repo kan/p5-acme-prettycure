@@ -31,8 +31,8 @@ use utf8;
 #               futari  the leader says the call of the pair, and the buddy transforms with her;
 #                       then the other girls, each on her own
 #               each    the leader transforms, then each buddy on her own; with `finale_with`
-#                       buddies, the finale
-#               chain   the leader transforms, and each buddy transforms after her; the leader
+#                       buddies (but those who transform 'alone', who come after it), the finale
+#               chain  the leader transforms, and each buddy transforms after her; the leader
 #                       says the finale
 #
 #             and `calls`: the calls its girls transform with (#51), the name of the method (in ASCII)

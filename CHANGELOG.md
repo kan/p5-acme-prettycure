@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- The five of FiveGoGo say their finale (Yes! プリキュア5!) when they transform with MilkyRose, who transforms after it; before, there was no finale with her among them. In the movies with the girls of FiveGoGo too (#76)
+  - MilkyRose no longer counts as one of the five: CureDream with three of the others and MilkyRose says no finale
 - The third girl of a series of a pair transforms with her team: after the pair, ShinyLuminous of MaxHeart and CureFelice of MahoGirls say their lines and are transformed, in the teams of the movies too; before, they were silent and not transformed. To `transform` her again after the team now dies with "already transformed" (#75)
 
 ## [3.0.0] - 2026-12-11
