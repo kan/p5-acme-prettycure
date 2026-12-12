@@ -56,10 +56,6 @@
 - Settings → Environments に `cpan` を作り、secret `PAUSE_USER`（PAUSE の ID。今までの版は `MIKIHOSHI` で上げている）と `PAUSE_PASSWORD` を
   置く。「Deployment branches and tags」で、タグ `v*` だけに絞る
 - ブランチ保護を設定する（下の「ブランチ保護」）
-- Docker のイメージを最初に push したあと（イメージを含む最初のリリース）、GitHub の Packages で `p5-acme-prettycure` の
-  可視性を確かめる。private なら Package settings → Change visibility で public にする（private の
-  ままだと `docker run` が認証を求める）。repo との紐付けは、イメージのラベル
-  `org.opencontainers.image.source` で行われる
 
 ## Coveralls
 
