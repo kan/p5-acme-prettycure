@@ -70,7 +70,8 @@ method say_lines ($leader, $lines, @buddies) {
     }
 }
 
-# A pair: the leader needs her partner as the first buddy, who transforms with her without a word.
+# A pair: the leader needs her partner as the first buddy, who transforms with her without a word. The
+# other girls of the team (ShinyLuminous, CureFelice) transform after the pair, each on her own (#75).
 class Acme::PrettyCure::Team::Futari :isa(Acme::PrettyCure::Team);
 
 method check_needs ($leader, @buddies) {
@@ -80,8 +81,14 @@ method check_needs ($leader, @buddies) {
 }
 
 method after ($leader, @buddies) {
-    my $buddy = $buddies[0] or return;
+    my ($buddy, @others) = @buddies;
+    return unless $buddy;
     $buddy->is_precure(true) unless $buddy->is_precure;
+
+    # Not a girl who needs a partner (CureBright, given with CureBloom and CureEgret): she would die.
+    for my $girl (@others) {
+        $girl->transform unless $girl->is_precure || $girl->needs;
+    }
 }
 
 # Each girl transforms on her own; the whole team (`finale_with` buddies) says the finale.
@@ -135,7 +142,7 @@ Acme::PrettyCure::Team - プリキュアの変身の流れ
 
 =over 4
 
-=item * C<Acme::PrettyCure::Team::Futari> - ふたりで変身する（初代、Max Heart、Splash☆Star）
+=item * C<Acme::PrettyCure::Team::Futari> - ふたりで変身し、3 人目（シャイニールミナス、キュアフェリーチェ）は続けてひとりで変身する（初代、Max Heart、Splash☆Star、魔法つかい）
 
 =item * C<Acme::PrettyCure::Team::Each> - それぞれが変身し、全員そろうと決め台詞（Yes!5、5GoGo!、スマイル）
 
