@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- The third girl of a series of a pair transforms with her team: after the pair, ShinyLuminous of MaxHeart and CureFelice of MahoGirls say their lines and are transformed, in the teams of the movies too; before, they were silent and not transformed. To `transform` her again after the team now dies with "already transformed" (#75)
+
 ## [3.0.0] - 2026-12-11
 
 - `girls` takes First only for a team left out (or undef): `girls(0)` and `girls('')` die as teams that are not there, as `precure girls 0` does (#69)
