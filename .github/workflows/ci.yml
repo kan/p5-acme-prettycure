@@ -146,7 +146,7 @@ jobs:
           printf '%s\n' "$files"
           # Only what is for the users: not scripts/, the development container, nor the files for the
           # development of this repository (minil.toml).
-          if printf '%s\n' "$files" | grep -qE '^[^/]*/(scripts/|Dockerfile$|docker-compose\.yml$|AGENTS\.md$|RELEASE\.md$|\.github/)'; then
+          if printf '%s\n' "$files" | grep -qE '^[^/]*/(scripts/|Dockerfile$|docker-compose\.yml$|AGENTS\.md$|RELEASE\.md$|author/periodic-update\.md$|\.github/)'; then
             echo "the tarball contains a file for the development" >&2
             exit 1
           fi

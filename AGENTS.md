@@ -10,7 +10,8 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 - クラスは Perl 本体の `feature 'class'` で書く。Moo などのオブジェクト指向のモジュールは使わない
 - キャラクターとシリーズの情報は `lib/Acme/PrettyCure/Data.pm` にデータとして持つ。キャラクターごとの
   クラス（`lib/Acme/PrettyCure/Girl/*.pm`）は、そのデータを読む 1 行のクラス
-- 年 4 回、Claude がデータを更新する PR を出し、作者がレビューしてマージする
+- 年 4 回（各月の 20 日）、Claude の cloud の定期実行がデータを更新する PR を出し、作者がレビューして
+  マージする。手順は `author/periodic-update.md`
   - 1 月：新作の追加
   - 2 月：前作の確定の補正
   - 8 月：年の途中で出た追加戦士・フォーム、と Perl の版の更新
@@ -32,7 +33,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `lib/Acme/PrettyCure/Image.pm`、`Image/*.pm` | 画像の取得とキャッシュ、端末への出力（Kitty / iTerm2 / Sixel / 半ブロック） |
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
 | `xt/` | author tests（Perl::Critic、POD、META.json） |
-| `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録） |
+| `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録）と、データの定期更新の手順（`periodic-update.md`。配布物には入れない） |
 | `scripts/tagpr/` | kan/tagpr-scripts の subtree。手で編集しない |
 | `scripts/check-perl-version.pl` | Perl の版が揃っているかの確認 |
 
