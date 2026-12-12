@@ -7,6 +7,9 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- The five of FiveGoGo say their finale (Yes! プリキュア5!) when they transform with MilkyRose, who transforms after it; before, there was no finale with her among them. In the movies with the girls of FiveGoGo too (#76)
+  - MilkyRose no longer counts as one of the five: CureDream with three of the others and MilkyRose says no finale
+
 ## [3.0.0] - 2026-12-11
 
 - `girls` takes First only for a team left out (or undef): `girls(0)` and `girls('')` die as teams that are not there, as `precure girls 0` does (#69)

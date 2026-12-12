@@ -84,13 +84,18 @@ method after ($leader, @buddies) {
     $buddy->is_precure(true) unless $buddy->is_precure;
 }
 
-# Each girl transforms on her own; the whole team (`finale_with` buddies) says the finale.
+# Each girl transforms on her own; the whole team (`finale_with` buddies) says the finale. A girl who
+# transforms apart from the team (MilkyRose of FiveGoGo) is not of the finale, which is of the five:
+# she transforms after it (#76).
 class Acme::PrettyCure::Team::Each :isa(Acme::PrettyCure::Team);
 
 method after ($leader, @buddies) {
-    $_->transform for @buddies;
-    $self->say_lines($leader, $self->how->{finale}, @buddies)
-        if @buddies == $self->how->{finale_with};
+    my @team  = grep { ($_->transform_style // '') ne 'alone' } @buddies;
+    my @apart = grep { ($_->transform_style // '') eq 'alone' } @buddies;
+    $_->transform for @team;
+    $self->say_lines($leader, $self->how->{finale}, @team)
+        if @team == $self->how->{finale_with};
+    $_->transform for @apart;
 }
 
 # The leader calls, the buddies transform after her, and she says the finale.
@@ -137,7 +142,7 @@ Acme::PrettyCure::Team - プリキュアの変身の流れ
 
 =item * C<Acme::PrettyCure::Team::Futari> - ふたりで変身する（初代、Max Heart、Splash☆Star）
 
-=item * C<Acme::PrettyCure::Team::Each> - それぞれが変身し、全員そろうと決め台詞（Yes!5、5GoGo!、スマイル）
+=item * C<Acme::PrettyCure::Team::Each> - それぞれが変身し、全員そろうと決め台詞（Yes!5、5GoGo!、スマイル）。ミルキィローズは、5 人の決め台詞のあとに変身する
 
 =item * C<Acme::PrettyCure::Team::Chain> - リーダーの掛け声のあと、続けて変身し、リーダーが決め台詞（フレッシュ、ハートキャッチ、スイート、ドキドキ、ハピネスチャージ）
 

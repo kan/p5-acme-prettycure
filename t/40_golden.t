@@ -36,6 +36,11 @@ for my $key (qw(tv_series all_series)) {
     $now->{$key} = [ grep { $old{$_} } $now->{$key}->@* ];
 }
 
+# In 1.0.0, the five of FiveGoGo did not say the finale with MilkyRose among them. Now they transform
+# as Five does, with the finale, and she transforms after it (#76).
+$golden->{transform}{FiveGoGo}{all}{output} =
+    $golden->{transform}{Five}{all}{output} . $golden->{alone}{MilkyRose}{output};
+
 # AllStar has the girls of the series after 1.0.0 too (#45), after the girls of 1.0.0: what 1.0.0
 # had comes first, as it was, and so does what `allstar` printed.
 splice $now->{team}{AllStar}->@*, scalar $golden->{team}{AllStar}->@*;
