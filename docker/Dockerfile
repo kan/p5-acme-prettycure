@@ -6,14 +6,19 @@
 # to CPAN, from the root of the repository (`docker build -f docker/Dockerfile .`). The files it leaves
 # out are in Dockerfile.dockerignore. The development container is the Dockerfile at the root.
 #
-# **Both stages are FROM the same perl:<version>-slim.** The modules are under a directory named by the
-# patch version of Perl (site_perl/5.44.0): built on another image of 5.44, they could be where the
-# Perl of the image does not look. scripts/check-perl-version.pl checks every FROM line against the
-# Perl of the Dockerfile at the root.
+# **The image is a plain debian:<codename>-slim, with the Perl of the build copied in.** perl:<version>-slim
+# keeps what Perl was built and cpanm is run with (curl, the headers of libc, make), which the command
+# does not use: about half of what Grype finds in an image on it (image-scan.yml), and most of the
+# critical ones, are in those.
+#
+# **Both stages are on the same Debian (the codename of perl:<version>-slim-<codename>).** Perl and the
+# XS modules are linked to the libc and the libraries of the build: on another Debian they could be of
+# other versions, or not there. scripts/check-perl-version.pl checks every FROM line: the Perl against
+# the Dockerfile at the root, and the codenames against each other.
 
 # The build: the compiler and the headers that Imager, its plugins (JPEG, GIF, PNG) and Net::SSLeay are
 # built with.
-FROM perl:5.44-slim AS build
+FROM perl:5.44-slim-trixie AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -28,9 +33,9 @@ RUN cpanm --quiet --notest --with-recommends --installdeps /tmp/src
 COPY . /tmp/src
 RUN cpanm --quiet --notest /tmp/src
 
-# The image: the Perl modules and the command of the build, and the libraries they are linked to,
+# The image: Perl, the modules and the command of the build, and the libraries they are linked to,
 # without the compiler and the headers.
-FROM perl:5.44-slim
+FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.source="https://github.com/kan/p5-acme-prettycure" \
       org.opencontainers.image.description="Acme::PrettyCure: the command precure, on Perl 5.44" \
@@ -45,6 +50,10 @@ RUN apt-get update \
         libjpeg62-turbo libgif7 libpng16-16t64 libssl3t64 zlib1g ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
+# Perl (the binary, and its libraries and libperl.so under lib/perl5), the modules and the command.
+# /usr/bin/perl is Debian's own perl-base (its dpkg needs it), not this one: /usr/local/bin is first in
+# the PATH, and the command runs /usr/local/bin/perl by its #! line.
+COPY --from=build /usr/local/bin/perl /usr/local/bin/perl
 COPY --from=build /usr/local/lib/perl5 /usr/local/lib/perl5
 COPY --from=build /usr/local/bin/precure /usr/local/bin/precure
 

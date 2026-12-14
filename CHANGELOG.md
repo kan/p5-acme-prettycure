@@ -7,6 +7,8 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
+- The Docker image is on a plain debian:trixie-slim, with Perl copied in, instead of perl:5.44-slim: without curl, the headers of libc and make, which the command did not use, and about half of the vulnerabilities Grype found in it
+
 ## [3.0.1] - 2026-12-13
 
 - The five of FiveGoGo say their finale (Yes! プリキュア5!) when they transform with MilkyRose, who transforms after it; before, there was no finale with her among them. In the movies with the girls of FiveGoGo too (#76)
