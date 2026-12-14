@@ -82,7 +82,9 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 新しい安定版の Perl が出たら（例年、夏）、次をすべて同じ PR で上げる。`scripts/check-perl-version.pl`
 が、どれかが `Dockerfile` とずれていると落とす（CI の `perl-version-sync` ジョブ）。
 
-- `Dockerfile` と `docker/Dockerfile` の `FROM perl:<版>`（Dependabot が PR を出すのはこの 2 つだけ）
+- `Dockerfile` と `docker/Dockerfile` の `FROM perl:<版>`（Dependabot が PR を出すのはこの 2 つだけ）。
+  `docker/Dockerfile` は、ビルドが `perl:<版>-slim-<Debian のコードネーム>`、実行用が `debian:<コードネーム>-slim` で、
+  コードネームをそろえる（Debian の版が上がるときは両方を同じ PR で変える）
 - `docker-compose.yml` のボリューム名 `perl-local-<版>`（別の版でビルドした XS モジュールは読み込めない）
 - `.github/workflows/ci.yml` の `perl: '<版>'`、`image: perl:<版>`、`perl-version: '<版>'`（macOS / Windows）
 - `.github/workflows/publish.yml` の `perl-version`
