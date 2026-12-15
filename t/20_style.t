@@ -99,6 +99,26 @@ class My::Mirai :isa(Acme::PrettyCure::Girl::CureMiracle) { }
 ok(Acme::PrettyCure::Style->new(name => 'RubyStyle')->is_member(My::Mirai->new),
     'a class of a user\'s own is her');
 
+# take: the leader must be one of them, even with them as her buddies.
+my ($nozomi) = Acme::PrettyCure->girls('Five');
+like(
+    dies { $style->take($nozomi, $anna, @buddies) },
+    qr/\A夢原のぞみ does not take スターキラリングフォーム/,
+    'not hers to take'
+);
+
+# The base class says nothing of where its data is: a class under it does.
+like(
+    dies { Acme::PrettyCure::Ensemble->new(name => 'StarKiraringForm') },
+    qr/\AAcme::PrettyCure::Ensemble does not say where its data is/,
+    'Ensemble has no data of its own'
+);
+like(
+    dies { Acme::PrettyCure::Ensemble->all },
+    qr/\AAcme::PrettyCure::Ensemble does not say where its data is/,
+    'nor names'
+);
+
 # A girl with no style.
 my ($nagisa) = Acme::PrettyCure->girls('First');
 is([ $nagisa->styles ], [], 'no styles');
