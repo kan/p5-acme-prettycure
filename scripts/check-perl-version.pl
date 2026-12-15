@@ -33,28 +33,13 @@ my ($want) = slurp('Dockerfile') =~ /^FROM\s+perl:($V)\s*$/m
 my $ci      = slurp('.github/workflows/ci.yml');
 my $publish = slurp('.github/workflows/publish.yml');
 
-# The FROM lines of docker/Dockerfile: the build is on perl:<version>-slim-<codename>, the image on
-# debian:<codename>-slim, and the codenames are the same (the comment at the top of the file). A line
-# of neither form is reported as it is.
-my ( @image_perl, @image_bad, %codename );
-for my $from ( slurp('docker/Dockerfile') =~ /^FROM\s+(.*)$/mg ) {
-    if ( $from =~ /\Aperl:($V)-slim-([a-z]+)(?:\s+AS\s+\w+)?\s*\z/ ) {
-        push @image_perl, $1;
-        $codename{$2} = 1;
-    }
-    elsif ( $from =~ /\Adebian:([a-z]+)-slim(?:\s+AS\s+\w+)?\s*\z/ ) {
-        $codename{$1} = 1;
-    }
-    else {
-        push @image_bad, $from;
-    }
-}
-
 # Each entry: where it is, and the versions found there. An empty list is an error too, so that a
 # rewritten file does not pass by no longer matching.
 my @found = (
-    [ 'docker/Dockerfile: the build (FROM perl:<version>-slim-<codename> [AS name])',
-        [ @image_perl, map {"a line not of the form: FROM $_"} @image_bad ] ],
+    # The image runs on distroless, with the Perl of the build: the Debian of the two is checked in the
+    # build (docker/runtime-libs.sh).
+    [ 'docker/Dockerfile: the build (FROM perl:<version>-slim-<codename>)',
+        [ slurp('docker/Dockerfile') =~ /^FROM\s+perl:($V)-slim-[a-z]+\b/mg ] ],
     [ 'docker-compose.yml: the volume name (perl-local-<version>)',
         [ slurp('docker-compose.yml') =~ /perl-local-($V)/g ] ],
     [ "ci.yml: the stable Perl of the test matrix (perl: '<version>')",
@@ -81,10 +66,6 @@ for my $entry (@found) {
     for my $got (@$versions) {
         push @errors, "$where: $got" if $got ne $want;
     }
-}
-if ( keys %codename > 1 ) {
-    push @errors, 'docker/Dockerfile: the stages are on different Debian: '
-        . join( ', ', sort keys %codename );
 }
 
 if (@errors) {

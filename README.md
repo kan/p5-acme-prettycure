@@ -255,6 +255,12 @@ docker run --rm -it ghcr.io/kan/p5-acme-prettycure --lang en girls Smile
     docker run --rm -it -v precure-cache:/home/precure/.cache ghcr.io/kan/p5-acme-prettycure image CureBlack
     ```
 
+イメージは distroless（`gcr.io/distroless/base-debian13`）の上に Perl を置いたもので、シェルが無い。`--entrypoint sh` では中に入れないので、中を調べるときは `--entrypoint perl` を使う。
+
+```
+docker run --rm --entrypoint perl ghcr.io/kan/p5-acme-prettycure -MAcme::PrettyCure -E 'say Acme::PrettyCure->VERSION'
+```
+
 # I18N
 
 誰も得をしない I18N（[Acme::PrettyCure::I18N](https://metacpan.org/pod/Acme%3A%3APrettyCure%3A%3AI18N)）。既定は日本語で、出力は今までと変わらない。英語（`en`）にすると、次のように出る。

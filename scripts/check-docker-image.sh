@@ -30,8 +30,29 @@ docker run --rm --entrypoint perl "$image" -MImager -MHTTP::Tiny -e '
     print "Imager reads png jpeg gif, and HTTPS is there\n";
 '
 
+# Every .so of the modules loads: the libraries it is linked to are in the image (docker/runtime-libs.sh
+# gathers them by ldd; this is what would fail if one were missed). Loaded as they are, not by `require`
+# of their modules, which would run what the modules do when loaded too. The image is distroless (#87),
+# with no shell: the checks are in Perl.
+docker run --rm --entrypoint perl "$image" -MFile::Find -MDynaLoader -e '
+    my @so;
+    find(sub { push @so, $File::Find::name if /\.so\z/ }, grep { -d } map {"$_/auto"} @INC);
+    my @failed;
+    for my $so (@so) {
+        next if DynaLoader::dl_load_file($so, 0);
+        warn DynaLoader::dl_error(), "\n";
+        push @failed, $so;
+    }
+    die "the .so that do not load: @failed\n" if @failed;
+    printf "%d .so of the modules load\n", scalar @so;
+'
+
 # The cache of the images, on a new volume: the user of the image writes to it.
 volume="precure-check-$$"
 trap 'docker volume rm -f "$volume" >/dev/null' EXIT
-docker run --rm -v "$volume:/home/precure/.cache" --entrypoint sh "$image" \
-    -c 'touch ~/.cache/acme-prettycure/check && echo "the cache is writable"'
+docker run --rm -v "$volume:/home/precure/.cache" --entrypoint perl "$image" -e '
+    my $file = "$ENV{HOME}/.cache/acme-prettycure/check";
+    open my $fh, ">", $file or die "cannot write $file: $!\n";
+    close $fh or die "cannot write $file: $!\n";
+    print "the cache is writable\n";
+'
