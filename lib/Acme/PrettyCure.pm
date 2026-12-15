@@ -334,6 +334,10 @@ Sixel が使えるかは端末に問い合わせて判定する（DA1）ので�
 
 =back
 
+イメージは distroless（C<gcr.io/distroless/base-debian13>）の上に Perl を置いたもので、シェルが無い。C<--entrypoint sh> では中に入れないので、中を調べるときは C<--entrypoint perl> を使う。
+
+  docker run --rm --entrypoint perl ghcr.io/kan/p5-acme-prettycure -MAcme::PrettyCure -E 'say Acme::PrettyCure->VERSION'
+
 =head1 I18N
 
 誰も得をしない I18N（L<Acme::PrettyCure::I18N>）。既定は日本語で、出力は今までと変わらない。英語（C<en>）にすると、次のように出る。

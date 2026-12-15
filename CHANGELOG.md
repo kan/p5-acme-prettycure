@@ -7,7 +7,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 
 ## [Unreleased]
 
-- The Docker image is on a plain debian:trixie-slim, with Perl copied in, instead of perl:5.44-slim: without curl, the headers of libc and make, which the command did not use, and about half of the vulnerabilities Grype found in it
+- The Docker image is on distroless (gcr.io/distroless/base-debian13), with Perl and the libraries it is linked to copied in, instead of perl:5.44-slim: without a shell, apt, curl, the headers of libc and make, which the command did not use. It is a third of the size (264 MB to 89 MB), and Grype finds 19 vulnerabilities in it instead of 349 (2 of high and none of critical, instead of 113 and 16). There is no `sh` to run with `--entrypoint`: run `perl` instead. The user is still precure (uid 1000), so that a volume of the cache made before is hers (#87)
 
 ## [3.0.1] - 2026-12-13
 
