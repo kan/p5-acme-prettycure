@@ -8,6 +8,7 @@ Versions up to 0.1.3 were released from `Changes`, before this file existed.
 ## [Unreleased]
 
 - The Docker image is on distroless (gcr.io/distroless/base-debian13), with Perl and the libraries it is linked to copied in, instead of perl:5.44-slim: without a shell, apt, curl, the headers of libc and make, which the command did not use. It is a third of the size (264 MB to 89 MB), and Grype finds 19 vulnerabilities in it instead of 349 (2 of high and none of critical, instead of 113 and 16). There is no `sh` to run with `--entrypoint`: run `perl` instead. The user is still precure (uid 1000), so that a volume of the cache made before is hers (#87)
+- The styles and forms in which a girl keeps her name (the Star Kiraring Form, the styles of Mahō Tsukai, the form changes of Happiness Charge, ...) are `Acme::PrettyCure::Style`: `$girl->styles` gives hers, and `$girl->style_up($name, @buddies)` says the words to take one, by its name in the data or its title, and returns her as she is. `Acme::PrettyCure::SuperMove` and it are under `Acme::PrettyCure::Ensemble` (#85)
 
 ## [3.0.1] - 2026-12-13
 
