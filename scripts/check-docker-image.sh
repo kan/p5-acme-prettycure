@@ -30,10 +30,10 @@ docker run --rm --entrypoint perl "$image" -MImager -MHTTP::Tiny -e '
     print "Imager reads png jpeg gif, and HTTPS is there\n";
 '
 
-# Every .so of the modules loads: the libraries it is linked to are in the image (docker/runtime-libs.sh
-# gathers them by ldd; this is what would fail if one were missed). Loaded as they are, not by `require`
-# of their modules, which would run what the modules do when loaded too. The image is distroless (#87),
-# with no shell: the checks are in Perl.
+# Every .so of the modules loads: the libraries it is linked to are in the image (docker/Dockerfile
+# installs their packages by what scanelf finds; this is what would fail if one were missing). Loaded as they are, not by `require` of
+# their modules, which would run what the modules do when loaded too. The image has no shell: the checks
+# are in Perl.
 docker run --rm --entrypoint perl "$image" -MFile::Find -MDynaLoader -e '
     my @so;
     find(sub { push @so, $File::Find::name if /\.so\z/ }, grep { -d } map {"$_/auto"} @INC);
@@ -45,6 +45,13 @@ docker run --rm --entrypoint perl "$image" -MFile::Find -MDynaLoader -e '
     }
     die "the .so that do not load: @failed\n" if @failed;
     printf "%d .so of the modules load\n", scalar @so;
+'
+
+# The time zones are there: `now` is the girls on air today, in the zone of TZ (docker run -e TZ=...).
+docker run --rm -e TZ=Asia/Tokyo --entrypoint perl "$image" -e '
+    my $hour = (localtime 0)[2];
+    die "TZ=Asia/Tokyo is not in effect: the hour of the epoch is $hour, not 9\n" unless $hour == 9;
+    print "the time zones are there\n";
 '
 
 # The cache of the images, on a new volume: the user of the image writes to it.

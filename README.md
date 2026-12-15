@@ -255,7 +255,7 @@ docker run --rm -it ghcr.io/kan/p5-acme-prettycure --lang en girls Smile
     docker run --rm -it -v precure-cache:/home/precure/.cache ghcr.io/kan/p5-acme-prettycure image CureBlack
     ```
 
-イメージは distroless（`gcr.io/distroless/base-debian13`）の上に Perl を置いたもので、シェルが無い。`--entrypoint sh` では中に入れないので、中を調べるときは `--entrypoint perl` を使う。
+イメージは、空のイメージ（scratch）に、Alpine Linux でビルドした Perl と、Perl がリンクしているライブラリだけを置いたもので、シェルが無い。`--entrypoint sh` では中に入れないので、中を調べるときは `--entrypoint perl` を使う。
 
 ```
 docker run --rm --entrypoint perl ghcr.io/kan/p5-acme-prettycure -MAcme::PrettyCure -E 'say Acme::PrettyCure->VERSION'

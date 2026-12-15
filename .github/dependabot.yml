@@ -22,19 +22,15 @@ updates:
       # Moved together with scripts/tagpr/ by git subtree pull, never on its own
       - dependency-name: 'kan/tagpr-scripts*'
 
-  # Updates the base image of the development container (Dockerfile, `FROM perl:5.44`) and of the image
-  # to try the command with (docker/Dockerfile).
+  # Updates the base image of the development container (Dockerfile, `FROM perl:5.44.0`) and the Alpine
+  # of the image to try the command with (docker/Dockerfile, `FROM alpine:<version>`).
   #
-  # **Only the Dockerfiles are updated.** A pull request that moves the Perl version (5.44 to 5.46, say)
-  # must also move, by hand, the other places scripts/check-perl-version.pl lists; the perl-version-sync
-  # job of ci.yml fails until it does (AGENTS.md, "テスト").
+  # **Only the FROM lines are updated.** A pull request that moves the Perl (5.44.0 to 5.44.1 or 5.46.0,
+  # say) must also move, by hand, the Perl that docker/Dockerfile builds (ARG PERL_VERSION and
+  # PERL_SHA256), and for a new version the other places scripts/check-perl-version.pl lists; the
+  # perl-version-sync job of ci.yml fails until it does (AGENTS.md, "テスト").
   - package-ecosystem: docker
     directories: [/, /docker]
-    # One pull request for both: scripts/check-perl-version.pl fails one that moves only one of them.
-    groups:
-      perl:
-        patterns:
-          - "*"
     schedule:
       interval: weekly
     cooldown:
