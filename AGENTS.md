@@ -28,7 +28,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `lib/Acme/PrettyCure/Team.pm` | 変身の流れ（futari / each / chain） |
 | `lib/Acme/PrettyCure/Work.pm`、`Movie.pm`、`Fairy.pm` | 作品、映画、妖精 |
 | `script/precure`、`lib/Acme/PrettyCure/CLI.pm` | `precure` コマンド。`script/precure` は `CLI` を呼ぶだけで、サブコマンドは `CLI` のメソッド。`t/80_cli.t` が `CLI->run` を呼んで確かめる |
-| `docker/Dockerfile` | `precure` を試すための配布用のイメージ（`ghcr.io/kan/p5-acme-prettycure`）。開発用のルートの `Dockerfile` とは別。Alpine の上で Perl をソースからビルドし、実行用のイメージは scratch に、Perl と XS モジュールがリンクしている Alpine のパッケージだけを `apk add --root` で入れる（apk の記録も入るので、Grype が検査できる）。シェルは無い。入れるパッケージは、ビルドしたものがリンクしているライブラリを `scanelf` が集めて決める（手で持つ一覧は、証明書と tzdata のようにリンクされないものだけ）。`publish.yml` がリリースのたびにビルドして push し、`ci.yml` の `docker-image` ジョブが PR ごとにビルドを確かめる。どちらも `scripts/check-docker-image.sh` で動作を確かめる。脆弱性は Grype が見る（`ci.yml` の `docker-image` は修正版のある high 以上で落ち、`image-scan.yml` は ghcr.io の `latest` を週 1 で検査する。結果はどちらも Code scanning） |
+| `docker/Dockerfile` | `precure` を試すための配布用のイメージ（`ghcr.io/kan/p5-acme-prettycure`）。開発用のルートの `Dockerfile` とは別。Alpine の上で Perl をソースからビルドし、実行用のイメージは scratch に、Perl と XS モジュールがリンクしている Alpine のパッケージだけを `apk add --root` で入れる（apk の記録も入るので、Grype が検査できる）。シェルは無い。入れるパッケージは、ビルドしたものがリンクしているライブラリを `scanelf` が集めて決める（手で持つ一覧は、証明書と tzdata のようにリンクされないものだけ）。`image.yml` がタグのソースからビルドして push する（`publish.yml` がリリースのたびに呼ぶ）。`ci.yml` の `docker-image` ジョブが PR ごとにビルドを確かめる。どちらも `scripts/check-docker-image.sh` で動作を確かめる。脆弱性は Grype が見る（`ci.yml` の `docker-image` は修正版のある high 以上で落ち、`image-scan.yml` は ghcr.io の `latest` を週 1 で検査する。結果はどちらも Code scanning）。`image-scan.yml` は、Alpine のパッケージに修正版のある脆弱性があれば `image.yml` で `latest` と同じ版のタグから作り直し、その数が減ったときだけ push する。**イメージだけを作り直すときに `publish.yml` を走らせない**（PAUSE へもう一度アップロードしようとする） |
 | `lib/Acme/PrettyCure/I18N.pm`、`I18N/*.pm` | 誰も得をしない I18N（Locale::Maketext）。`I18N/en.pm` が英語の Lexicon（データの日本語 → 公式の英語の名前と題名）。新しい作品を足すときは、公式の英語の表記があれば足す。訳の無い言葉はローマ字になるので、推測で訳を足さない。`t/70_i18n.t` が、データに無い言葉が残っていないかを確かめる |
 | `lib/Acme/PrettyCure/Image.pm`、`Image/*.pm` | 画像の取得とキャッシュ、端末への出力（Kitty / iTerm2 / Sixel / 半ブロック） |
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
@@ -36,6 +36,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録）と、データの定期更新の手順（`periodic-update.md`。配布物には入れない） |
 | `scripts/tagpr/` | kan/tagpr-scripts の subtree。手で編集しない |
 | `scripts/check-perl-version.pl` | Perl の版が揃っているかの確認 |
+| `scripts/check-docker-image.sh`、`scripts/count-fixable.sh` | 配布用のイメージの動作の確認と、Grype の結果から修正版のある Alpine のパッケージの脆弱性を数えるもの（`image.yml`、`image-scan.yml`、`ci.yml` が使う） |
 
 ## 書き方の制約
 

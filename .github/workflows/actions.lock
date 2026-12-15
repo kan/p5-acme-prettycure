@@ -13,8 +13,10 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'anchore/scan-action@v7.4.3'
         - 'github/codeql-action@v4.39.5'
-    '.github/workflows/publish.yml':
+    '.github/workflows/image.yml':
         - 'actions/checkout@v7.0.1'
+        - 'anchore/scan-action@v7.4.3'
+    '.github/workflows/publish.yml': []
     '.github/workflows/tagpr-label.yml': []
     '.github/workflows/tagpr.yml': []
     '.github/workflows/verify-lockfile.yml':

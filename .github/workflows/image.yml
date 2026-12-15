@@ -1,0 +1,166 @@
+name: image
+
+# Builds the Docker image to try the command with (#47; docker/Dockerfile) from the source of a tag,
+# checks it and pushes it to ghcr.io as <version>, and as latest if the tag is the newest version.
+#
+# Called by publish.yml after the upload of a version to CPAN (there is no image of a version that is
+# not on CPAN), and by image-scan.yml when the image on ghcr.io has a vulnerability that a package of
+# Alpine has a fix for: the image of its version is built again from the same tag, with the packages of
+# the day, and pushed only if it has fewer of them (input fixable). It can be run by hand too
+# (workflow_dispatch), for the newest tag or another. It never uploads to CPAN: run this, not
+# publish.yml, to build an image again.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: The tag to build (v1.2.3); empty for the newest
+        type: string
+        default: ''
+      fixable:
+        description: >-
+          For a build again (image-scan.yml): the number of the vulnerabilities of the Alpine packages
+          with a fix in the image on ghcr.io. The image is pushed only if it has fewer.
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to build (v1.2.3); empty for the newest
+        type: string
+        default: ''
+
+permissions: {}
+
+env:
+  IMAGE: ghcr.io/kan/p5-acme-prettycure
+
+jobs:
+  # The tag: the one given (checked to be of a version, before it is checked out), or the newest.
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - name: Find the tag
+        id: tag
+        env:
+          WANT: ${{ inputs.tag }}
+        run: |
+          tag="${WANT:-$(git ls-remote --tags --refs "https://github.com/$GITHUB_REPOSITORY" 'v*' \
+            | sed 's#.*refs/tags/##' | sort -V | tail -n 1)}"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "not a tag of a version: '$tag'" >&2
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+  # On a runner of each CPU (no emulation), pushed as <version>-<arch>; manifest puts them together.
+  build:
+    needs: tag
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read  # check out the tag
+      packages: write # push to ghcr.io
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.tag.outputs.tag }}
+          persist-credentials: false
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$ACTOR" --password-stdin
+      - name: Build and check the image of ${{ matrix.arch }}
+        env:
+          ARCH: ${{ matrix.arch }}
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: |
+          tag="$IMAGE:$VERSION-$ARCH"
+          docker build -f docker/Dockerfile -t "$tag" .
+          # As the docker-image job of ci.yml checks it, and of the version of the tag
+          scripts/check-docker-image.sh "$tag" "$VERSION"
+      # A build again for the vulnerabilities of the Alpine packages (image-scan.yml): pushed only if it
+      # has fewer of them. scripts/count-fixable.sh is taken from the commit of this workflow, as the
+      # tag may be older than it.
+      - uses: actions/checkout@v7.0.1
+        if: inputs.fixable != ''
+        with:
+          path: .workflow
+          persist-credentials: false
+      - name: Scan the image of ${{ matrix.arch }}
+        id: scan
+        if: inputs.fixable != ''
+        uses: anchore/scan-action@v7.4.3
+        with:
+          image: ${{ env.IMAGE }}:${{ needs.tag.outputs.version }}-${{ matrix.arch }}
+          output-format: json
+          fail-build: false
+      - name: Are there fewer
+        if: inputs.fixable != ''
+        env:
+          REPORT: ${{ steps.scan.outputs.json }}
+          BEFORE: ${{ inputs.fixable }}
+        run: |
+          out="$(.workflow/scripts/count-fixable.sh "$REPORT")"
+          count="${out#count=}"
+          if ! [[ "$count" =~ ^[0-9]+$ && "$BEFORE" =~ ^[0-9]+$ ]]; then
+            echo "::error::cannot count the vulnerabilities: '$out' (before: '$BEFORE')"
+            exit 1
+          fi
+          if [ "$count" -ge "$BEFORE" ]; then
+            echo "::error::built again, the image has $count vulnerabilities of its Alpine packages with a fix, as many as before ($BEFORE): the fixes are not in the packages of its Alpine yet, or need a newer Alpine (a release). Not pushed."
+            exit 1
+          fi
+          echo "$count instead of $BEFORE"
+      - name: Push the image of ${{ matrix.arch }}
+        env:
+          ARCH: ${{ matrix.arch }}
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: docker push "$IMAGE:$VERSION-$ARCH"
+
+  # The images of the CPUs as one: <version>, and latest if the tag is the newest version when it is
+  # pushed (a run for an older one, or one that a release overtook, does not move latest back). One at a
+  # time, so that a run of publish.yml and one of image-scan.yml do not cross.
+  manifest:
+    needs: [tag, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: image-manifest
+      cancel-in-progress: false
+    permissions:
+      packages: write # push to ghcr.io
+    steps:
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$ACTOR" --password-stdin
+      - name: Push <version> and latest
+        env:
+          TAG: ${{ needs.tag.outputs.tag }}
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: |
+          newest="$(git ls-remote --tags --refs "https://github.com/$GITHUB_REPOSITORY" 'v*' \
+            | sed 's#.*refs/tags/##' | sort -V | tail -n 1)"
+          tags=(-t "$IMAGE:$VERSION")
+          if [ "$newest" = "$TAG" ]; then
+            tags+=(-t "$IMAGE:latest")
+          else
+            echo "::notice::$TAG is not the newest version ($newest): latest stays"
+          fi
+          docker buildx imagetools create "${tags[@]}" "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
