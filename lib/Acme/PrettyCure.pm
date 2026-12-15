@@ -306,7 +306,7 @@ C<cpanm Acme::PrettyCure> で入る。チームを省くと C<First>。終了コ
 
 =head2 Docker で試す
 
-手元に Perl 5.44 が無くても、Docker のイメージ（C<ghcr.io/kan/p5-acme-prettycure>）で C<precure> を試せる。イメージの入口が C<precure> なので、C<docker run> の後ろにサブコマンドを書く。版ごとのタグ（C<3.0.0> など）と C<latest> があり、amd64 と arm64 で動く。
+手元に Perl 5.44 が無くても、Docker のイメージ（C<ghcr.io/kan/p5-acme-prettycure>）で C<precure> を試せる。イメージの入口が C<precure> なので、C<docker run> の後ろにサブコマンドを書く。版ごとのタグ（C<3.0.0> など）と C<latest> があり、amd64 と arm64 で動く。いちばん新しい版のイメージは、リリースの間にも、中の Alpine のパッケージに脆弱性の修正が出ると作り直す。同じタグのイメージが変わるので、まったく同じイメージを使い続けるときは digest（C<@sha256:...>）で指定する。
 
   docker run --rm -it ghcr.io/kan/p5-acme-prettycure transform HeartCatch
   docker run --rm -it ghcr.io/kan/p5-acme-prettycure --lang en girls Smile

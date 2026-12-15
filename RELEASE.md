@@ -29,12 +29,20 @@
    テストして tarball を作り、PAUSE へアップロードしてから GitHub Release を作る。続けて、Docker の
    イメージ（`docker/Dockerfile`）を amd64 と arm64 のランナーでタグのソースからビルドし、
    `ghcr.io/kan/p5-acme-prettycure` へ `<版>` と `latest` で push する
-   - イメージのジョブ（`image`、`image-manifest`）だけが落ちたときは、CPAN の版はもう出ているので、
-     原因を直してから publish.yml の run の失敗したジョブを再実行する。版は上げない
-   - `latest` は、いちばん新しいタグのときだけ動く。古い版のジョブを再実行しても `latest` は戻らない
+   - イメージは `publish.yml` の `image` ジョブが `image.yml` を呼んで作る。イメージのジョブだけが
+     落ちたときは、CPAN の版はもう出ているので、原因を直してから publish.yml の run の失敗した
+     ジョブを再実行する。版は上げない。**publish.yml を新しく走らせ直さない**（PAUSE へもう一度
+     アップロードしようとする）。イメージだけを作り直すときは `image.yml` を手で起動する
+     （`gh workflow run image.yml -f tag=vX.Y.Z`。tag を省くといちばん新しいタグ）
+   - `latest` は、push するときにいちばん新しいタグであるときだけ動く。古い版を作り直しても
+     `latest` は戻らない
    - 公開したイメージは `image-scan.yml` が週 1 で Grype にかけ、見つかったものを Code scanning に
-     出す。イメージはリリースのときにしか作り直さないので、修正版のある high 以上が出たら、
-     リリースを出してベースイメージと Debian の修正を取り込む
+     出す。Alpine のパッケージに修正版のある脆弱性があれば、検査の前に `image.yml` が `latest` と
+     同じ版のタグからイメージを作り直し、その数が減ったときだけ push する（`<版>` と `latest` の
+     指すイメージは変わる）。減らないとき（修正がそのタグの Alpine の版にまだ無い）は push せずに
+     run が赤くなるので、`docker/Dockerfile` の Alpine を上げたリリースを出して取り込む。Perl 本体と
+     CPAN のモジュールの脆弱性は数えない。作り直しでは直らないので、Perl の版を上げるか、リリース
+     を出して取り込む
 5. PAUSE から届く索引のメールを確かめる
 
 **PAUSE へのアップロードは取り消せない。** 同じファイル名は二度と受け付けられないので、壊れた版を
