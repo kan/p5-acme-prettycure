@@ -6,34 +6,53 @@
 # to CPAN, from the root of the repository (`docker build -f docker/Dockerfile .`). The files it leaves
 # out are in Dockerfile.dockerignore. The development container is the Dockerfile at the root.
 #
-# **The image is distroless (gcr.io/distroless/base-debian<N>), with the Perl of the build copied in**
-# (#87). It has no shell, no apt and no coreutils: what Grype finds in an image of Debian (image-scan.yml)
-# is mostly in those, which the command does not use. It has libc, libssl, zlib and the certificates; the
-# other libraries Perl and the XS modules are linked to are copied in from the build
-# (docker/runtime-libs.sh).
+# **The image is scratch, with only the Alpine packages Perl and the XS modules are linked to** (musl,
+# OpenSSL, zlib, the libraries of the images), the certificates and the time zones, installed with apk
+# into an empty root, with the record of apk: Grype reads the packages from there (image-scan.yml). It has
+# no shell, no apk and no BusyBox, which the command does not use. Perl is built from its source here:
+# there is no image of Perl on Alpine.
 #
-# **Both stages are on the same Debian (the codename of perl:<version>-slim-<codename>, and the number of
-# distroless's debian<N>).** Perl and the XS modules are linked to the libc and the libraries of the
-# build: on another Debian they could be of other versions, or not there. docker/runtime-libs.sh fails
-# the build if they are not. scripts/check-perl-version.pl checks the Perl against the Dockerfile at the
-# root.
+# **The build and the image are on the same Alpine** (both are made from the stage alpine below): Perl
+# and the XS modules are linked to the libraries of the build.
 
-# The image the command runs on. A stage of its own, so that the build reads the packages it has.
-FROM gcr.io/distroless/base-debian13 AS distroless
+FROM alpine:3.25 AS alpine
 
-# The build: the compiler and the headers that Imager, its plugins (JPEG, GIF, PNG) and Net::SSLeay are
-# built with. The upgrade takes the fixes of Debian since the base images were made into the packages
-# copied to the image (docker/runtime-libs.sh; the Grype scan of ci.yml fails on a fixed vulnerability of
-# high or critical). The packages of distroless that perl:<version>-slim has not (the data of
-# media-types and tzdata-legacy) are installed too, so that their fixes get there as well.
-FROM perl:5.44-slim-trixie AS build
+# The build: Perl, from the source of CPAN, and the module, with the compiler and the headers that
+# Imager, its plugins (JPEG, GIF, PNG) and Net::SSLeay are built with. The version of Perl and its
+# SHA-256 are those of https://www.cpan.org/src/5.0/; scripts/check-perl-version.pl checks the version
+# against the FROM line of the Dockerfile at the root, which Dependabot moves. Net::SSLeay finds OpenSSL by
+# the command openssl. GNU wget is for cpanm, which cannot fetch with that of BusyBox; scanelf
+# (pax-utils) lists the libraries the build is linked to. cpanm is App::cpanminus of CPAN, of the version
+# and the SHA-256 of https://metacpan.org/dist/App-cpanminus. A command of a pipe that fails fails the
+# RUN (pipefail).
+FROM alpine AS build
 
-RUN apt-get update \
-    && apt-get upgrade -y \
-    && apt-get install -y --no-install-recommends \
-        gcc libc6-dev make libjpeg-dev libgif-dev libpng-dev libssl-dev zlib1g-dev ca-certificates \
-        media-types tzdata-legacy \
-    && rm -rf /var/lib/apt/lists/*
+SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
+
+ARG PERL_VERSION=5.44.0
+ARG PERL_SHA256=3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3
+ARG CPANM_VERSION=1.7049
+ARG CPANM_SHA256=b9ffb88e62a06aa91bd7d5a28ef6bdbb942608aea90e3969aa29b33640035214
+
+RUN apk upgrade --no-cache \
+    && apk add --no-cache build-base wget ca-certificates openssl pax-utils \
+        libjpeg-turbo-dev giflib-dev libpng-dev openssl-dev zlib-dev
+
+RUN wget -qO /tmp/perl.tar.gz "https://www.cpan.org/src/5.0/perl-${PERL_VERSION}.tar.gz" \
+    && echo "${PERL_SHA256}  /tmp/perl.tar.gz" | sha256sum -c - \
+    && mkdir /tmp/perl \
+    && tar -xzf /tmp/perl.tar.gz -C /tmp/perl --strip-components=1 \
+    && cd /tmp/perl \
+    && ./Configure -des -Dprefix=/usr/local -Dman1dir=none -Dman3dir=none \
+    && make -j"$(nproc)" \
+    && make install
+
+RUN wget -qO /tmp/cpanm.tar.gz \
+        "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/App-cpanminus-${CPANM_VERSION}.tar.gz" \
+    && echo "${CPANM_SHA256}  /tmp/cpanm.tar.gz" | sha256sum -c - \
+    && mkdir /tmp/cpanm \
+    && tar -xzf /tmp/cpanm.tar.gz -C /tmp/cpanm --strip-components=1 \
+    && perl /tmp/cpanm/bin/cpanm --quiet --notest /tmp/cpanm
 
 # What the module needs and recommends (the JPEG and GIF plugins of Imager) first, from cpanfile alone:
 # a change of the source does not build them again. The tests are not run here: publish.yml has run
@@ -41,37 +60,46 @@ RUN apt-get update \
 COPY cpanfile /tmp/src/
 RUN cpanm --quiet --notest --with-recommends --installdeps /tmp/src
 
-# The libraries the image does not have, with their packages (docker/runtime-libs.sh), in /runtime. Here,
-# before the source: the module is of pure Perl, and links no library its prerequisites do not.
-COPY --from=distroless /var/lib/dpkg/status.d /tmp/distroless/status.d
-COPY --from=distroless /usr/lib/os-release /tmp/distroless/os-release
-COPY docker/runtime-libs.sh /tmp/
-RUN /tmp/runtime-libs.sh /tmp/distroless /runtime
-
-# The user of the image (there is no useradd in distroless): precure, of the uid and the home of the
-# image before #87, so that a volume of the cache made then (precure-cache) is still hers. Her cache of
-# the images, ~/.cache/acme-prettycure, is made here, so that a new volume there
-# (docker run -v precure-cache:/home/precure/.cache) takes it with its owner, and keeps it between runs.
-COPY --from=distroless /etc/passwd /etc/group /runtime/etc/
-RUN echo 'precure:x:1000:1000:precure:/home/precure:/sbin/nologin' >>/runtime/etc/passwd \
-    && echo 'precure:x:1000:' >>/runtime/etc/group \
-    && mkdir -p /runtime/home/precure/.cache/acme-prettycure \
-    && chown -R 1000:1000 /runtime/home/precure
-
 COPY . /tmp/src
 RUN cpanm --quiet --notest /tmp/src
 
-# The image: Perl, the modules and the command of the build, the libraries they are linked to, and the user.
-FROM distroless
+# The libraries Perl and the modules are linked to, as so:<name> for apk, which installs the package that
+# has each. The list has musl at least (Perl is linked to it): one without is of a scanelf that failed.
+RUN scanelf --recursive --needed --nobanner --format '%n#F' /usr/local \
+    | tr ',' '\n' | sed -n 's/^\(..*\)$/so:\1/p' | sort -u >/tmp/needed \
+    && cat /tmp/needed \
+    && grep -q '^so:libc\.musl-' /tmp/needed
+
+# The root of the image: the packages of those libraries, the certificates, the time zones and the
+# os-release (alpine-release; Grype knows the packages as of this Alpine by it), installed by apk with
+# their dependencies and their record (lib/apk/db).
+#
+# The user of the image: precure, of the uid and the home of the images before, so that a volume of the
+# cache made then (precure-cache) is still hers. Her cache of the images, ~/.cache/acme-prettycure, is
+# made here, so that a new volume there (docker run -v precure-cache:/home/precure/.cache) takes it with
+# its owner, and keeps it between runs.
+FROM alpine AS root
+
+COPY --from=build /tmp/needed /tmp/needed
+RUN apk add --no-cache --initdb --root /root-fs \
+        --keys-dir /etc/apk/keys --repositories-file /etc/apk/repositories \
+        $(cat /tmp/needed) ca-certificates-bundle tzdata alpine-release \
+    && mkdir -p /root-fs/tmp /root-fs/home/precure/.cache/acme-prettycure \
+    && printf 'root:x:0:0:root:/root:/sbin/nologin\nprecure:x:1000:1000:precure:/home/precure:/sbin/nologin\n' \
+        >/root-fs/etc/passwd \
+    && printf 'root:x:0:\nprecure:x:1000:\n' >/root-fs/etc/group \
+    && chmod 1777 /root-fs/tmp \
+    && chown -R 1000:1000 /root-fs/home/precure
+
+# The image: the root, and Perl (the binary, and its library under lib/perl5), the modules and the
+# command of the build; not cpanm. The command runs /usr/local/bin/perl by its #! line.
+FROM scratch
 
 LABEL org.opencontainers.image.source="https://github.com/kan/p5-acme-prettycure" \
       org.opencontainers.image.description="Acme::PrettyCure: the command precure, on Perl 5.44" \
       org.opencontainers.image.licenses="Artistic-1.0-Perl OR GPL-1.0-or-later"
 
-COPY --from=build /runtime /
-
-# Perl (the binary, and its libraries and libperl.so under lib/perl5), the modules and the command. The
-# command runs /usr/local/bin/perl by its #! line.
+COPY --from=root /root-fs /
 COPY --from=build /usr/local/bin/perl /usr/local/bin/perl
 COPY --from=build /usr/local/lib/perl5 /usr/local/lib/perl5
 COPY --from=build /usr/local/bin/precure /usr/local/bin/precure

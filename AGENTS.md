@@ -28,7 +28,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `lib/Acme/PrettyCure/Team.pm` | 変身の流れ（futari / each / chain） |
 | `lib/Acme/PrettyCure/Work.pm`、`Movie.pm`、`Fairy.pm` | 作品、映画、妖精 |
 | `script/precure`、`lib/Acme/PrettyCure/CLI.pm` | `precure` コマンド。`script/precure` は `CLI` を呼ぶだけで、サブコマンドは `CLI` のメソッド。`t/80_cli.t` が `CLI->run` を呼んで確かめる |
-| `docker/Dockerfile` | `precure` を試すための配布用のイメージ（`ghcr.io/kan/p5-acme-prettycure`）。開発用のルートの `Dockerfile` とは別。実行用のステージは distroless で、シェルが無い。distroless に無い `.so`（Perl と XS モジュールがリンクしているもの）は、`docker/runtime-libs.sh` がビルド用のステージで ldd から集め、パッケージの記録と一緒にコピーする。`publish.yml` がリリースのたびにビルドして push し、`ci.yml` の `docker-image` ジョブが PR ごとにビルドを確かめる。どちらも `scripts/check-docker-image.sh` で動作を確かめる。脆弱性は Grype が見る（`ci.yml` の `docker-image` は修正版のある high 以上で落ち、`image-scan.yml` は ghcr.io の `latest` を週 1 で検査する。結果はどちらも Code scanning） |
+| `docker/Dockerfile` | `precure` を試すための配布用のイメージ（`ghcr.io/kan/p5-acme-prettycure`）。開発用のルートの `Dockerfile` とは別。Alpine の上で Perl をソースからビルドし、実行用のイメージは scratch に、Perl と XS モジュールがリンクしている Alpine のパッケージだけを `apk add --root` で入れる（apk の記録も入るので、Grype が検査できる）。シェルは無い。入れるパッケージは、ビルドしたものがリンクしているライブラリを `scanelf` が集めて決める（手で持つ一覧は、証明書と tzdata のようにリンクされないものだけ）。`publish.yml` がリリースのたびにビルドして push し、`ci.yml` の `docker-image` ジョブが PR ごとにビルドを確かめる。どちらも `scripts/check-docker-image.sh` で動作を確かめる。脆弱性は Grype が見る（`ci.yml` の `docker-image` は修正版のある high 以上で落ち、`image-scan.yml` は ghcr.io の `latest` を週 1 で検査する。結果はどちらも Code scanning） |
 | `lib/Acme/PrettyCure/I18N.pm`、`I18N/*.pm` | 誰も得をしない I18N（Locale::Maketext）。`I18N/en.pm` が英語の Lexicon（データの日本語 → 公式の英語の名前と題名）。新しい作品を足すときは、公式の英語の表記があれば足す。訳の無い言葉はローマ字になるので、推測で訳を足さない。`t/70_i18n.t` が、データに無い言葉が残っていないかを確かめる |
 | `lib/Acme/PrettyCure/Image.pm`、`Image/*.pm` | 画像の取得とキャッシュ、端末への出力（Kitty / iTerm2 / Sixel / 半ブロック） |
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
@@ -55,7 +55,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 ## テスト
 
 手元の Perl が 5.44 でなければ、`docker-compose.yml` のコンテナで実行する。イメージは repo の
-`Dockerfile`（公式の `perl:5.44` に cpm を足したもの）からビルドされる。
+`Dockerfile`（公式の `perl:5.44.0` に cpm を足したもの）からビルドされる。
 
 ```sh
 docker compose run --rm perl cpm install --top-level-relationship requires,recommends  # 依存を入れる（下のボリューム）
@@ -82,10 +82,9 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 新しい安定版の Perl が出たら（例年、夏）、次をすべて同じ PR で上げる。`scripts/check-perl-version.pl`
 が、どれかが `Dockerfile` とずれていると落とす（CI の `perl-version-sync` ジョブ）。
 
-- `Dockerfile` と `docker/Dockerfile` の `FROM perl:<版>`（Dependabot が PR を出すのはこの 2 つだけ）。
-  `docker/Dockerfile` は、ビルドが `perl:<版>-slim-<Debian のコードネーム>`、実行用が
-  `gcr.io/distroless/base-debian<Debian の版の番号>` で、Debian の版をそろえる（Debian の版が上がるときは
-  両方を同じ PR で変える。ずれていると `docker/runtime-libs.sh` がビルドを落とす）
+- `Dockerfile` の `FROM perl:<版>.<番号>`（3 つ組。この一覧で Dependabot が上げるのはここだけ）
+- `docker/Dockerfile` の `ARG PERL_VERSION`（`FROM` と同じ 3 つ組）と `ARG PERL_SHA256`（Perl をソースから
+  ビルドする）。チェックサムは https://www.cpan.org/src/5.0/ の `perl-<版>.<番号>.tar.gz.sha256.txt`
 - `docker-compose.yml` のボリューム名 `perl-local-<版>`（別の版でビルドした XS モジュールは読み込めない）
 - `.github/workflows/ci.yml` の `perl: '<版>'`、`image: perl:<版>`、`perl-version: '<版>'`（macOS / Windows）
 - `.github/workflows/publish.yml` の `perl-version`
@@ -94,6 +93,10 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 
 あわせて、`t/90_perl_features.t` の TODO が新しい Perl で通る（直った）ようになっていれば、TODO を外して
 その機能を `lib/` で使い始める。POD の「使いたかったが、まだ使えていないもの」からも外す。
+
+同じ版の保守リリース（5.44.1 など）が出たときは、Dependabot が `Dockerfile` の `FROM perl:<版>.<番号>` を
+上げる PR を出す。その PR で、`docker/Dockerfile` の `ARG PERL_VERSION` と `ARG PERL_SHA256` を手で上げる
+（上げるまで `perl-version-sync` が落ちる）。ほかの場所は `<版>`（5.44）だけを書いているので変えない。
 
 前のボリュームは `docker volume rm p5-acme-prettycure_perl-local-<前の版>` で消す。
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env perl
 # Checks that the Perl of the development container (the FROM line of Dockerfile) is the version named
 # everywhere else that has to move with it (AGENTS.md, "テスト"). Only the latest stable Perl is
-# supported, so all of them move together when a new one is out. Dependabot updates only the
-# Dockerfiles (Dockerfile and docker/Dockerfile); without this check, its pull request would pass CI on
-# the old version.
+# supported, so all of them move together when a new one is out. Dependabot updates only the FROM line
+# of the Dockerfile, which names the full version (5.44.0), so that it does for a maintenance release
+# too; without this check, its pull request would pass CI on the old version. The Perl docker/Dockerfile
+# builds from its source (ARG PERL_VERSION) is checked against the full version: its SHA-256
+# (ARG PERL_SHA256) is checked by the build.
 #
 # Usage: perl scripts/check-perl-version.pl
 #
@@ -27,8 +29,9 @@ sub slurp {
     return scalar <$fh>;
 }
 
-my ($want) = slurp('Dockerfile') =~ /^FROM\s+perl:($V)\s*$/m
-    or die "Dockerfile: no FROM perl:<version> line\n";
+my ( $want, $point ) = slurp('Dockerfile') =~ /^FROM\s+perl:($V)\.([0-9]+)\s*$/m
+    or die "Dockerfile: no FROM perl:<version>.<n> line\n";
+my $full = "$want.$point";
 
 my $ci      = slurp('.github/workflows/ci.yml');
 my $publish = slurp('.github/workflows/publish.yml');
@@ -36,10 +39,6 @@ my $publish = slurp('.github/workflows/publish.yml');
 # Each entry: where it is, and the versions found there. An empty list is an error too, so that a
 # rewritten file does not pass by no longer matching.
 my @found = (
-    # The image runs on distroless, with the Perl of the build: the Debian of the two is checked in the
-    # build (docker/runtime-libs.sh).
-    [ 'docker/Dockerfile: the build (FROM perl:<version>-slim-<codename>)',
-        [ slurp('docker/Dockerfile') =~ /^FROM\s+perl:($V)-slim-[a-z]+\b/mg ] ],
     [ 'docker-compose.yml: the volume name (perl-local-<version>)',
         [ slurp('docker-compose.yml') =~ /perl-local-($V)/g ] ],
     [ "ci.yml: the stable Perl of the test matrix (perl: '<version>')",
@@ -54,24 +53,29 @@ my @found = (
         [ map { s/\A5\.0*/5./r } slurp('cpanfile') =~ /^requires\s+'perl'\s*=>\s*'(5\.[0-9]+)'/mg ] ],
     [ 'lib/Acme/PrettyCure.pm: REQUIREMENTS of the POD (今は Perl <version>)',
         [ slurp('lib/Acme/PrettyCure.pm') =~ /今は Perl ($V)/g ] ],
+
+    # Of the full version: the image builds that Perl from its source.
+    [ 'docker/Dockerfile: the Perl built (ARG PERL_VERSION=<version>.<n>)',
+        [ slurp('docker/Dockerfile') =~ /^ARG\s+PERL_VERSION=($V\.[0-9]+)\s*$/mg ], $full ],
 );
 
 my @errors;
 for my $entry (@found) {
-    my ( $where, $versions ) = @$entry;
+    my ( $where, $versions, $expected ) = @$entry;
+    $expected //= $want;
     if ( !@$versions ) {
         push @errors, "$where: not found";
         next;
     }
     for my $got (@$versions) {
-        push @errors, "$where: $got" if $got ne $want;
+        push @errors, "$where: $got" if $got ne $expected;
     }
 }
 
 if (@errors) {
-    print STDERR "The Perl of Dockerfile is $want, but:\n";
+    print STDERR "The Perl of Dockerfile is $full, but:\n";
     print STDERR "  $_\n" for @errors;
     print STDERR "Update them in the same pull request (AGENTS.md, \"テスト\").\n";
     exit 1;
 }
-print "Perl $want everywhere\n";
+print "Perl $full everywhere\n";

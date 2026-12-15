@@ -2,8 +2,10 @@
 # not part of the distribution (minil.toml excludes it).
 #
 # The Perl here is the one the module supports (the latest stable one). scripts/check-perl-version.pl
-# checks that the other places that name it agree.
-FROM perl:5.44
+# checks that the other places that name it agree. It is of the full version (5.44.0, not 5.44), so that
+# Dependabot opens a pull request for each maintenance release too: the Perl that docker/Dockerfile
+# builds has to move with it.
+FROM perl:5.44.0
 
 # The uid and gid of the host user, so that local/ and the files minil build writes are owned by the
 # host user. docker-compose.yml passes the same values.
