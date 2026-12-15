@@ -83,7 +83,7 @@ jobs:
           fail-build: false
       - name: Upload the scan to Code scanning
         if: steps.image.outputs.there == 'true' && steps.fixable.outputs.count == '0'
-        uses: github/codeql-action/upload-sarif@v4.39.5
+        uses: github/codeql-action/upload-sarif@v4.39.6
         with:
           sarif_file: ${{ steps.sarif.outputs.sarif }}
           category: docker-image-latest
@@ -126,7 +126,7 @@ jobs:
           image: ${{ env.IMAGE }}
           fail-build: false
       - name: Upload the scan to Code scanning
-        uses: github/codeql-action/upload-sarif@v4.39.5
+        uses: github/codeql-action/upload-sarif@v4.39.6
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
           category: docker-image-latest
