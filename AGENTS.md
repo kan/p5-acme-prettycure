@@ -132,6 +132,7 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 | `coverage` | Devel::Cover で測って Coveralls に送る | |
 | `perl-version-sync` | Perl の版が揃っているか | ○ |
 | `docker` | 開発用のコンテナでテストが通るか | ○ |
+| `docker-image` | 配布用のイメージ（`docker/Dockerfile`）が amd64 でビルドでき、`scripts/check-docker-image.sh` が通るか。Grype が検査し、修正版のある high 以上の脆弱性で落ちる。結果は Code scanning に送る | |
 | `tagpr-subtree` | `scripts/tagpr/` が呼んでいる tagpr-scripts と一致するか | ○ |
 
 `verify-lockfile.yml` の `Verify actions.lock` も必須。必須のチェックはブランチ保護（`RELEASE.md`）で設定する。
