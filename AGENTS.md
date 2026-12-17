@@ -166,8 +166,10 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 
 - **`master` へ直接 push しない。** ブランチを切って PR で入れる。tagpr はマージされた PR から
   リリース PR を組み立てるため、直接 push した変更はリリースの流れから漏れる
-- tagpr のリリース PR では CI が走らない（`GITHUB_TOKEN` で作られた PR は workflow を起動しない）。
-  リリース PR の版と CHANGELOG は、tagpr の run の中で確かめる。ブランチ保護の bypass でマージする
+- tagpr のリリース PR の CI は、実行の承認待ち（`action_required`）で止まる（`GITHUB_TOKEN` で作られた PR のため）。
+  リリース PR を approve し、head の `action_required` の run を承認して、CI が通ってからマージする。
+  **管理者の bypass（`gh pr merge --admin`）は使わない。** 手順は `RELEASE.md`「普段の流れ」の 3。
+  リリース PR の版と CHANGELOG は、tagpr の run の中の `release-prepare.mjs` が確かめる
 - **tagpr の run が赤いリリース PR はマージしない**
 - コミットメッセージと PR、issue は日本語で書く（コードのコメントは英語）
 - 脆弱性の報告は `SECURITY.md`
