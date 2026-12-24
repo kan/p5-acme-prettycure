@@ -3,7 +3,7 @@ name: publish
 # Ships a tagged version to CPAN. Started by `tagpr.yml` with `workflow_dispatch` on the tag it made (a
 # tag pushed with GITHUB_TOKEN does not start `push: tags`). `push: tags` is for a tag pushed by hand.
 # The jobs are the shared workflow of kan/tagpr-scripts ("The CPAN publish workflow" of
-# scripts/tagpr/README.md): test, `minil dist`, upload to PAUSE, then the GitHub release. After it,
+# scripts/tagpr/README.md): test, `minil dist`, attest, upload to PAUSE, then the GitHub release. After it,
 # the job `image` (image.yml) pushes the Docker image to ghcr.io (RELEASE.md). To build only the image
 # again, run image.yml, not this: this would upload to PAUSE again.
 on:
@@ -22,10 +22,14 @@ permissions: {}
 jobs:
   publish:
     # The same commit as scripts/tagpr/ (the tagpr-subtree job of ci.yml checks it)
-    uses: kan/tagpr-scripts/.github/workflows/publish-cpan.yml@be6095beb0c6fe918900c5e1d38f2309e0b94268
+    uses: kan/tagpr-scripts/.github/workflows/publish-cpan.yml@1565578aea2e9f1edd6c32292d782e267e46cadf
+    # All four are needed: with one missing, no job starts, and the tag cannot be fixed afterwards
     permissions:
-      contents: write  # read the repository, create the release
-    # The PAUSE credentials are in the `cpan` environment of this repository (RELEASE.md)
+      contents: write           # read the repository, create the release
+      id-token: write           # Sigstore signing certificate for the attestation
+      attestations: write       # store the build provenance attestation
+      artifact-metadata: write  # storage record for the attested tarball
+    # The API token of PAUSE is in the `cpan` environment of this repository (RELEASE.md)
     secrets: inherit
     with:
       # The tests of t/, as ci.yml runs them

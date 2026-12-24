@@ -26,7 +26,8 @@
      変えたいときはリリース PR に `tagpr:minor` / `tagpr:major` を付ける。`tagpr-label.yml` が
      リリース PR を draft にして作り直し、ready に戻す。ready に戻るのを待ってからマージする
 4. マージすると、tagpr がタグ（`vX.Y.Z`）を打ち、`publish.yml` が起動する。`publish.yml` は
-   テストして tarball を作り、PAUSE へアップロードしてから GitHub Release を作る。続けて、Docker の
+   テストして tarball を作り、attestation を付けて PAUSE へアップロードしてから、tarball を添付した
+   GitHub Release を作る。続けて、Docker の
    イメージ（`docker/Dockerfile`）を amd64 と arm64 のランナーでタグのソースからビルドし、
    `ghcr.io/kan/p5-acme-prettycure` へ `<版>` と `latest` で push する
    - イメージは `publish.yml` の `image` ジョブが `image.yml` を呼んで作る。イメージのジョブだけが
@@ -61,8 +62,10 @@
 
 - Settings → Actions → General の「Allow GitHub Actions to create and approve pull requests」を
   有効にする（無いと最初の tagpr の run が 403 で落ちる）
-- Settings → Environments に `cpan` を作り、secret `PAUSE_USER`（PAUSE の ID。今までの版は `MIKIHOSHI` で上げている）と `PAUSE_PASSWORD` を
-  置く。「Deployment branches and tags」で、タグ `v*` だけに絞る
+- Settings → Environments に `cpan` を作り、secret `PAUSE_TOKEN`（PAUSE の API token。今までの版は
+  `MIKIHOSHI` で上げているので、その ID で作る）を置く。期限は最長 180 日。作り方と、期限が切れたときの
+  直し方は `scripts/tagpr/README.md` の「The CPAN publish workflow」にある。`PAUSE_TOKEN` が無い間は、
+  `PAUSE_USER` と `PAUSE_PASSWORD` で送られる。「Deployment branches and tags」で、タグ `v*` だけに絞る
 - ブランチ保護を設定する（下の「ブランチ保護」）
 
 ## Coveralls

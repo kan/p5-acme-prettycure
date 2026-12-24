@@ -104,7 +104,9 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 ## 生成物
 
 - `README.md`、`META.json`、`Build.PL` は Minilla が作る。直接編集せず、元（POD、`cpanfile`、
-  `minil.toml`）を直して `minil build` する
+  `minil.toml`）を直して `minil build` し、同じ PR でコミットする。リリースの workflow は作り直さず、
+  コミットされたものをそのまま配布する。作り直し忘れは `ci.yml` の `dist` ジョブが落とす
+  （`META.json` の `x_contributors` は比べない）
 - `lib/Acme/PrettyCure/Girl/<name>.pm` は、`Data.pm` にキャラクターを足したあと
   `perl -Ilib author/generate-girls.pl` で作る。ファイルの無いキャラクターの分だけ作り、あるファイルは
   上書きしない。個別のネタがあるキャラクターは、自分のファイルにメソッドを書き足す。
@@ -132,7 +134,7 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 | `test (perl devel)` | 開発版の Perl（`perl:devel`）で `t/`。落ちてもよい。`t/90_perl_features.t` の「TODO passed」に気を付ける | |
 | `test (macos-latest)` / `test (windows-latest)` | actions-setup-perl の 5.44 で `t/`。Windows では `ACME_PRETTYCURE_SKIP_IMAGER=1` で `t/61_image_terminal.t` を飛ばす（ランナーの gcc は UCRT で、msvcrt の Perl と合わず、ビルドした Imager が読み込みで落ちる） | |
 | `author` | `xt/`（Perl::Critic、POD、META.json） | ○ |
-| `dist` | `minil dist` の tarball に開発用のファイルが入っていないか、CPAN と同じ形でテストが通るか、PAUSE で MIKIHOSHI が各パッケージを索引できるか | ○ |
+| `dist` | `minil dist` の tarball に開発用のファイルが入っていないか、`minil build` の生成物が古くないか、CPAN と同じ形でテストが通るか、PAUSE で MIKIHOSHI が各パッケージを索引できるか | ○ |
 | `coverage` | Devel::Cover で測って Coveralls に送る | |
 | `perl-version-sync` | Perl の版が揃っているか | ○ |
 | `docker` | 開発用のコンテナでテストが通るか | ○ |
