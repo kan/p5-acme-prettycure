@@ -64,8 +64,8 @@
   有効にする（無いと最初の tagpr の run が 403 で落ちる）
 - Settings → Environments に `cpan` を作り、secret `PAUSE_TOKEN`（PAUSE の API token。今までの版は
   `MIKIHOSHI` で上げているので、その ID で作る）を置く。期限は最長 180 日。作り方と、期限が切れたときの
-  直し方は `scripts/tagpr/README.md` の「The CPAN publish workflow」にある。`PAUSE_TOKEN` が無い間は、
-  `PAUSE_USER` と `PAUSE_PASSWORD` で送られる。「Deployment branches and tags」で、タグ `v*` だけに絞る
+  直し方は `scripts/tagpr/README.md` の「The CPAN publish workflow」にある。「Deployment branches and
+  tags」で、タグ `v*` だけに絞る
 - ブランチ保護を設定する（下の「ブランチ保護」）
 
 ## Coveralls
