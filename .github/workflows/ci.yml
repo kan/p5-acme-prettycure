@@ -117,9 +117,10 @@ jobs:
       - name: Author tests
         run: prove -l xt
 
-  # The tarball that publish.yml uploads, made the same way (`minil dist --no-test` in the build job of
-  # the shared publish-cpan.yml, scripts/tagpr/.github/workflows/), so that what goes into the
-  # distribution is checked before a release: scripts/ must stay out (minil.toml). publish-cpan.yml
+  # The tarball that publish.yml uploads, made the same way (`minil dist --no-test --skip-prepare` in the
+  # build job of the shared publish-cpan.yml, scripts/tagpr/.github/workflows/), so that what goes into
+  # the distribution is checked before a release: scripts/ must stay out (minil.toml), and the committed
+  # README.md, META.json and Build.PL, which go into it as they are, must be up to date. publish-cpan.yml
   # gets Perl from actions-setup-perl; this job uses the perl image, as the others here do.
   dist:
     runs-on: ubuntu-latest
@@ -127,7 +128,7 @@ jobs:
     container:
       image: perl:5.44
     steps:
-      # The whole history, as in publish-cpan.yml: Minilla makes x_contributors from `git log`.
+      # The whole history, as in publish-cpan.yml: Minilla reads `git log`.
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
@@ -135,13 +136,16 @@ jobs:
       # The checkout belongs to another user than the container's root, and Minilla runs git.
       - name: Configure git
         run: git config --system --add safe.directory '*'
-      # Only what `minil dist` needs: Minilla, the markdown_maker of minil.toml, and
-      # Module::Build::Tiny for the Build.PL it runs.
+      # Minilla and the markdown_maker of minil.toml, in the versions of scripts/tagpr/minilla.cpanfile
+      # (the release uses the same file; cpanm looks for it from ./scripts/tagpr), and
+      # Module::Build::Tiny for the Build.PL.
       - name: Install Minilla
-        run: cpanm --quiet --notest Minilla Pod::Markdown::Github Module::Build::Tiny
+        run: |
+          cpanm --quiet --notest --with-develop --installdeps --cpanfile minilla.cpanfile ./scripts/tagpr
+          cpanm --quiet --notest Module::Build::Tiny
       - name: Build the tarball
         run: |
-          minil dist --no-test
+          minil dist --no-test --skip-prepare
           files="$(tar tzf Acme-PrettyCure-*.tar.gz)"
           printf '%s\n' "$files"
           # Only what is for the users: not scripts/, the development container, nor the files for the
@@ -150,6 +154,9 @@ jobs:
             echo "the tarball contains a file for the development" >&2
             exit 1
           fi
+      # When this fails, run `minil build` and commit the result.
+      - name: Check the files made by Minilla
+        run: perl scripts/tagpr/verify-minil.pl
       # Test the tarball as a CPAN client does when it installs it (`./Build test` of the unpacked
       # tarball, without `.` in @INC), so that what CPAN users get is tested too (#7).
       - name: Test the tarball as a CPAN install
