@@ -34,6 +34,7 @@
       "develop" : {
          "requires" : {
             "Minilla" : "v3.2.0",
+            "Module::Build::Tiny" : "0",
             "Perl::Tidy" : "20260826",
             "Pod::Markdown::Github" : "0",
             "Test::CPAN::Meta" : "0",

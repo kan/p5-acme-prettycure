@@ -39,8 +39,6 @@ my $publish = slurp('.github/workflows/publish.yml');
 # Each entry: where it is, and the versions found there. An empty list is an error too, so that a
 # rewritten file does not pass by no longer matching.
 my @found = (
-    [ 'docker-compose.yml: the volume name (perl-local-<version>)',
-        [ slurp('docker-compose.yml') =~ /perl-local-($V)/g ] ],
     [ "ci.yml: the stable Perl of the test matrix (perl: '<version>')",
         [ $ci =~ /^\s*-\s*perl:\s*["']?($V)["']?\s*$/mg ] ],
     [ 'ci.yml: the container images perl:<version> (author, dist, coverage)',

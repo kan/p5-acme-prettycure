@@ -1,0 +1,6 @@
+# Settings of Caravan (https://caravan.cpanmin.us/), which installs the modules for the development.
+
+[install]
+# Only take a release 3 days after its upload, as the cooldown of .github/dependabot.yml does: a broken or
+# hijacked one is usually pulled within a few days.
+cooldown = "3d"
