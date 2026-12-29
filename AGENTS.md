@@ -34,6 +34,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
 | `xt/` | author tests（Perl::Critic、POD、META.json） |
 | `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録）と、データの定期更新の手順（`periodic-update.md`。配布物には入れない） |
+| `cpanfile.snapshot`、`cpanfile.snapshot.sha256`、`caravan.toml` | 開発に使う依存の版とチェックサムの固定と、Caravan の設定（下の「テスト」）。配布物には入れない |
 | `scripts/tagpr/` | kan/tagpr-scripts の subtree。手で編集しない |
 | `scripts/check-perl-version.pl` | Perl の版が揃っているかの確認 |
 | `scripts/check-docker-image.sh`、`scripts/count-fixable.sh` | 配布用のイメージの動作の確認と、Grype の結果から修正版のある Alpine のパッケージの脆弱性を数えるもの（`image.yml`、`image-scan.yml`、`ci.yml` が使う） |
@@ -56,13 +57,13 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 ## テスト
 
 手元の Perl が 5.44 でなければ、`docker-compose.yml` のコンテナで実行する。イメージは repo の
-`Dockerfile`（公式の `perl:5.44.0` に cpm を足したもの）からビルドされる。
+`Dockerfile`（公式の `perl:5.44.0` に [Caravan](https://caravan.cpanmin.us/) を足したもの）からビルドされる。
 
 ```sh
-docker compose run --rm perl cpm install --top-level-relationship requires,recommends  # 依存を入れる（下のボリューム）
-docker compose run --rm perl prove -lr t      # 全テスト
-docker compose run --rm perl prove -l xt      # author tests（Perl::Critic、POD、META.json）
-docker compose run --rm perl minil build      # 生成物の作り直し（下の「生成物」）
+docker compose run --rm perl caravan install --frozen           # 依存を入れる（下のボリューム）
+docker compose run --rm perl caravan exec -- prove -lr t        # 全テスト
+docker compose run --rm perl caravan exec -- prove -l xt        # author tests（Perl::Critic、POD、META.json）
+docker compose run --rm perl caravan exec -- minil build        # 生成物の作り直し（下の「生成物」）
 ```
 
 - コンテナはホストのユーザー（既定は uid / gid 1000）で動くので、書き出したファイルは root の所有に
@@ -70,13 +71,27 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
   自動で読む）に `HOST_UID=<uid>` と `HOST_GID=<gid>` を書き、`docker compose build` からやり直す。
   ボリュームの所有者は作ったときの uid のまま変わらないので、作った後なら `docker compose down -v` で
   消してから入れ直す
-- 依存は名前付きボリューム `perl-local-5.44` に入る（repo の `local/` ではない）
-- cpm は既定で全 phase（configure、test、develop など）を入れる。`recommends` は既定では入らないので、
-  `--top-level-relationship requires,recommends` で足す。JPEG と GIF の画像を読む Imager::File::JPEG と
-  Imager::File::GIF は `recommends` にある（GIF に要る `libgif-dev` は `Dockerfile` が入れる）
-- コンテナの `HOME` は同じボリュームの中の `/app/local/.home`。`cpm install` が失敗したら、
-  `docker compose run --rm perl cat /app/local/.home/.perl-cpm/build.log` でログを読む
-- カバレッジは `HARNESS_PERL_SWITCHES=-MDevel::Cover=+ignore,^t/ prove -lr t` の後に `cover`
+- 依存は、コンテナの `HOME`（`/home/dev`、名前付きボリューム `home`）の `~/.caravan` に入る（repo の
+  `local/` ではない）。コンテナの中では、依存を使うコマンド（`prove`、`minil`、`perl`）に `caravan exec --` を
+  付ける。付けないと依存が見つからない
+- **依存の版は `cpanfile.snapshot`、アーカイブの SHA-256 は `cpanfile.snapshot.sha256` で固定している。**
+  どちらも Caravan が書くので、手で編集しない。`cpanfile` を変えたら `--frozen` を付けずに
+  `caravan install` を実行し、2 つとも同じ PR でコミットする。依存を新しい版に上げるのは `caravan update`
+  （Dependabot は上げない）。公開から 3 日たっていない版は選ばれない（`caravan.toml` の `cooldown`）
+- `caravan install` が入れるのは runtime、test、develop の `requires` だけ。`configure` は入らないので、
+  `minil` に要る `Module::Build::Tiny` は `develop` にも書いてある。`recommends` も入らないが、JPEG と GIF の
+  画像は、Imager がビルドのときに libjpeg と giflib のヘッダー（イメージに入っている）を見つけて読めるようにする
+- `caravan install` が失敗したら、エラーに出るログのファイルを
+  `docker compose run --rm perl cat <ログのパス>` で読む
+- Caravan の版は `Dockerfile` の `ARG CARAVAN_VERSION` と、アーキテクチャごとの `ARG CARAVAN_SHA256_*`
+  （リリースの `SHA256SUMS` の値）で固定している。Dependabot は上げないので、手で上げる
+- カバレッジは、コンテナの中（`docker compose run --rm perl bash`）で次を実行する
+  （`--with` は `cpanfile` に無いモジュールをその実行にだけ足す）
+
+  ```sh
+  HARNESS_PERL_SWITCHES=-MDevel::Cover=+ignore,^t/ caravan run --with Devel::Cover prove -lr t
+  caravan run --with Devel::Cover cover
+  ```
 
 ### Perl の版を上げる
 
@@ -86,10 +101,9 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 - `Dockerfile` の `FROM perl:<版>.<番号>`（3 つ組。この一覧で Dependabot が上げるのはここだけ）
 - `docker/Dockerfile` の `ARG PERL_VERSION`（`FROM` と同じ 3 つ組）と `ARG PERL_SHA256`（Perl をソースから
   ビルドする）。チェックサムは https://www.cpan.org/src/5.0/ の `perl-<版>.<番号>.tar.gz.sha256.txt`
-- `docker-compose.yml` のボリューム名 `perl-local-<版>`（別の版でビルドした XS モジュールは読み込めない）
 - `.github/workflows/ci.yml` の `perl: '<版>'`、`image: perl:<版>`、`perl-version: '<版>'`（macOS / Windows）
 - `.github/workflows/publish.yml` の `perl-version`
-- `cpanfile` の `requires 'perl' => '5.0<版>'`
+- `cpanfile` の `requires 'perl' => '5.0<版>'`。変えたら `caravan install` で `cpanfile.snapshot` も更新する
 - `lib/Acme/PrettyCure.pm` の POD の REQUIREMENTS（「今は Perl <版>」）。`README.md` は `minil build` で作り直す
 
 あわせて、`t/90_perl_features.t` の TODO が新しい Perl で通る（直った）ようになっていれば、TODO を外して
@@ -99,7 +113,7 @@ docker compose run --rm perl minil build      # 生成物の作り直し（下�
 上げる PR を出す。その PR で、`docker/Dockerfile` の `ARG PERL_VERSION` と `ARG PERL_SHA256` を手で上げる
 （上げるまで `perl-version-sync` が落ちる）。ほかの場所は `<版>`（5.44）だけを書いているので変えない。
 
-前のボリュームは `docker volume rm p5-acme-prettycure_perl-local-<前の版>` で消す。
+ボリュームは Perl の版を変えてもそのまま使える（Caravan がビルドを Perl の版ごとに分けて置く）。
 
 ## 生成物
 

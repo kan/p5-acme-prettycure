@@ -25,6 +25,8 @@ on 'test' => sub {
 on 'develop' => sub {
     # v3.2.0: manage_changes in minil.toml (the change log is CHANGELOG.md)
     requires 'Minilla', 'v3.2.0';
+    # Minilla runs Build.PL, and `caravan install` leaves out what is only of configure
+    requires 'Module::Build::Tiny';
     requires 'Pod::Markdown::Github';
     requires 'Test::Perl::Critic';
     requires 'Test::Pod', '1.41';

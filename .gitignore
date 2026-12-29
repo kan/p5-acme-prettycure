@@ -13,7 +13,8 @@ MANIFEST
 MANIFEST.bak
 /Acme-PrettyCure-*
 
-# The dependencies installed by cpm / carton (local544/: those of a Perl 5.44 of its own)
+# The dependencies installed by Caravan / cpm / carton (local544/: those of a Perl 5.44 of its own)
+/.caravan/
 /carton.lock
 /.carton/
 /local/

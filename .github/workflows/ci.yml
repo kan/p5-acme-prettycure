@@ -148,9 +148,9 @@ jobs:
           minil dist --no-test --skip-prepare
           files="$(tar tzf Acme-PrettyCure-*.tar.gz)"
           printf '%s\n' "$files"
-          # Only what is for the users: not scripts/, the development container, nor the files for the
-          # development of this repository (minil.toml).
-          if printf '%s\n' "$files" | grep -qE '^[^/]*/(scripts/|Dockerfile$|docker-compose\.yml$|AGENTS\.md$|RELEASE\.md$|author/periodic-update\.md$|\.github/)'; then
+          # Only what is for the users: not scripts/, the development container, the files of Caravan, nor
+          # the files for the development of this repository (minil.toml).
+          if printf '%s\n' "$files" | grep -qE '^[^/]*/(scripts/|Dockerfile$|docker-compose\.yml$|caravan\.toml$|cpanfile\.snapshot|AGENTS\.md$|RELEASE\.md$|author/periodic-update\.md$|\.github/)'; then
             echo "the tarball contains a file for the development" >&2
             exit 1
           fi
@@ -210,11 +210,20 @@ jobs:
       - name: Build the image
         run: docker compose build
       # -T: no tty on the runner (docker-compose.yml asks for one, for the terminal).
-      # With recommends: Imager::File::GIF is built against the libgif-dev of the Dockerfile.
+      # --frozen: the versions of cpanfile.snapshot, or fail when cpanfile needs what is not there. Without
+      # cpanfile.snapshot.sha256 it only warns, and does not check the archives.
       - name: Install the dependencies
-        run: docker compose run --rm -T perl cpm install --top-level-relationship requires,recommends
+        run: |
+          test -s cpanfile.snapshot.sha256
+          docker compose run --rm -T perl caravan install --frozen
+      # Imager leaves out a format whose library it does not find when it is built (libgif-dev of the
+      # Dockerfile, libjpeg-dev of the perl image), and no test of t/ reads a JPEG or a GIF.
+      - name: Check the image formats
+        run: |
+          docker compose run --rm -T perl caravan exec -- perl -MImager -e \
+            'my %f = map { $_ => 1 } Imager->read_types; for (qw(png jpeg gif)) { die "Imager reads no $_\n" unless $f{$_} }'
       - name: Test
-        run: docker compose run --rm -T perl prove -lr t
+        run: docker compose run --rm -T perl caravan exec -- prove -lr t
 
   # The image to try the command with (docker/Dockerfile, #47), as publish.yml builds it after the upload
   # to CPAN: a broken one is found here, not at the release. Only amd64; publish.yml builds arm64 too.

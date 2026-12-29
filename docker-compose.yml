@@ -1,7 +1,7 @@
 # The development container (AGENTS.md, "テスト"):
 #
-#   docker compose run --rm perl cpm install --top-level-relationship requires,recommends
-#   docker compose run --rm perl prove -lr t
+#   docker compose run --rm perl caravan install --frozen
+#   docker compose run --rm perl caravan exec -- prove -lr t
 services:
   perl:
     build:
@@ -14,16 +14,11 @@ services:
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     volumes:
       - ./:/app
-      - perl-local-5.44:/app/local
-    environment:
-      # Inside the named volume, so that cpm's download cache and build.log (~/.perl-cpm) survive
-      # `docker compose run --rm`.
-      HOME: /app/local/.home
-      PERL5LIB: /app/local/lib/perl5
+      - home:/home/dev
     tty: true
 
 volumes:
-  # The modules installed by cpm. Named for the Perl version: XS modules built for another version
-  # cannot be loaded.
-  perl-local-5.44:
+  # The home of the container, with what Caravan builds and downloads (~/.caravan), so that it survives
+  # `docker compose run --rm`. Not named for the Perl version: Caravan keeps the builds of each apart.
+  home:
     driver: local
