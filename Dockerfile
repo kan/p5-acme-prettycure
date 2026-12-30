@@ -14,7 +14,8 @@ ARG UID=1000
 ARG GID=1000
 
 # The version of Caravan, and the SHA-256 of its archives for Linux: those of SHA256SUMS of the release
-# (https://github.com/miyagawa/caravan/releases). Moved by hand: Dependabot does not read them.
+# (https://github.com/miyagawa/caravan/releases). Moved by hand, with CARAVAN_VERSION of ci.yml
+# (scripts/check-perl-version.pl checks it): Dependabot does not read them.
 ARG CARAVAN_VERSION=1.0.2
 ARG CARAVAN_SHA256_X86_64=08fec5486810ad2d7f6e7af17479fac5981c66fec8e9f6d31477eccf88db8b83
 ARG CARAVAN_SHA256_AARCH64=2df07bade73d5ae9d2915d582e2f0a74023398d4056aeda1a60382d1803a58b2

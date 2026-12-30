@@ -36,7 +36,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録）と、データの定期更新の手順（`periodic-update.md`。配布物には入れない） |
 | `cpanfile.snapshot`、`cpanfile.snapshot.sha256`、`caravan.toml` | 開発に使う依存の版とチェックサムの固定と、Caravan の設定（下の「テスト」）。配布物には入れない |
 | `scripts/tagpr/` | kan/tagpr-scripts の subtree。手で編集しない |
-| `scripts/check-perl-version.pl` | Perl の版が揃っているかの確認 |
+| `scripts/check-perl-version.pl` | Perl と Caravan の版が揃っているかの確認 |
 | `scripts/check-docker-image.sh`、`scripts/count-fixable.sh` | 配布用のイメージの動作の確認と、Grype の結果から修正版のある Alpine のパッケージの脆弱性を数えるもの（`image.yml`、`image-scan.yml`、`ci.yml` が使う） |
 
 ## 書き方の制約
@@ -78,13 +78,19 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
   どちらも Caravan が書くので、手で編集しない。`cpanfile` を変えたら `--frozen` を付けずに
   `caravan install` を実行し、2 つとも同じ PR でコミットする。依存を新しい版に上げるのは `caravan update`
   （Dependabot は上げない）。公開から 3 日たっていない版は選ばれない（`caravan.toml` の `cooldown`）
+- 脆弱性の修正版は 3 日待たずに上げる（`caravan update --cooldown-exempt <モジュール> <モジュール>`）
+- **macOS でだけ要るモジュール（`Mozilla::CA` など）は、Linux の `caravan install` では `cpanfile.snapshot` に
+  入らない。** 入っていたものも、それを要るモジュールを Linux で新しい版に上げると消える。足りないと
+  `test (macos-latest)` が落ち、足す差分が「Show the modules cpanfile.snapshot lacks for macOS」の
+  ステップのログに出る。その差分を `git apply` で取り込んでコミットする
 - `caravan install` が入れるのは runtime、test、develop の `requires` だけ。`configure` は入らないので、
   `minil` に要る `Module::Build::Tiny` は `develop` にも書いてある。`recommends` も入らないが、JPEG と GIF の
   画像は、Imager がビルドのときに libjpeg と giflib のヘッダー（イメージに入っている）を見つけて読めるようにする
 - `caravan install` が失敗したら、エラーに出るログのファイルを
   `docker compose run --rm perl cat <ログのパス>` で読む
-- Caravan の版は `Dockerfile` の `ARG CARAVAN_VERSION` と、アーキテクチャごとの `ARG CARAVAN_SHA256_*`
-  （リリースの `SHA256SUMS` の値）で固定している。Dependabot は上げないので、手で上げる
+- Caravan の版とアーカイブの SHA-256（リリースの `SHA256SUMS` の値）は、`Dockerfile` の `ARG CARAVAN_*` と
+  `ci.yml` の `CARAVAN_*` で固定している。Dependabot は上げないので、すべて同じ PR で手で上げる。
+  `Dockerfile` と `ci.yml` がずれていると `perl-version-sync` が落ちる
 - カバレッジは、コンテナの中（`docker compose run --rm perl bash`）で次を実行する
   （`--with` は `cpanfile` に無いモジュールをその実行にだけ足す）
 
@@ -146,17 +152,21 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
 |---|---|---|
 | `test (perl 5.44)` | 最新の安定版の Perl（`perl:5.44` のコンテナ）で `t/` | ○ |
 | `test (perl devel)` | 開発版の Perl（`perl:devel`）で `t/`。落ちてもよい。`t/90_perl_features.t` の「TODO passed」に気を付ける | |
-| `test (macos-latest)` / `test (windows-latest)` | actions-setup-perl の 5.44 で `t/`。Windows では `ACME_PRETTYCURE_SKIP_IMAGER=1` で `t/61_image_terminal.t` を飛ばす（ランナーの gcc は UCRT で、msvcrt の Perl と合わず、ビルドした Imager が読み込みで落ちる） | |
+| `test (macos-latest)` / `test (windows-latest)` | actions-setup-perl の 5.44 で `t/`。Windows では、Caravan が無いので cpanm で最新の依存を入れ、`ACME_PRETTYCURE_SKIP_IMAGER=1` で `t/61_image_terminal.t` を飛ばす（ランナーの gcc は UCRT で、msvcrt の Perl と合わず、ビルドした Imager が読み込みで落ちる） | |
 | `author` | `xt/`（Perl::Critic、POD、META.json） | ○ |
 | `dist` | `minil dist` の tarball に開発用のファイルが入っていないか、`minil build` の生成物が古くないか、CPAN と同じ形でテストが通るか、PAUSE で MIKIHOSHI が各パッケージを索引できるか | ○ |
 | `coverage` | Devel::Cover で測って Coveralls に送る | |
-| `perl-version-sync` | Perl の版が揃っているか | ○ |
+| `perl-version-sync` | Perl と Caravan の版が揃っているか | ○ |
 | `docker` | 開発用のコンテナでテストが通るか | ○ |
 | `docker-image` | 配布用のイメージ（`docker/Dockerfile`）が amd64 でビルドでき、`scripts/check-docker-image.sh` が通るか。Grype が検査し、修正版のある high 以上の脆弱性で落ちる。結果は Code scanning に送る | |
 | `tagpr-subtree` | `scripts/tagpr/` が呼んでいる tagpr-scripts と一致するか | ○ |
 
 `verify-lockfile.yml` の `Verify actions.lock` も必須。必須のチェックはブランチ保護（`RELEASE.md`）で設定する。
 ジョブを足したり名前を変えたりしたら、ブランチ保護と、この表と、`RELEASE.md` を合わせて直す。
+
+`test`（Windows を除く）、`author`、`coverage`、`docker` は、`cpanfile.snapshot` の版の依存を Caravan で入れる。
+`test (windows-latest)` と `dist` は、cpanm で最新の版を入れる。依存の新しい版で動かなくなったことは、
+この 2 つで見つかる。
 
 ## バージョンとリリース
 

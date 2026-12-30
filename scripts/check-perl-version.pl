@@ -7,6 +7,9 @@
 # builds from its source (ARG PERL_VERSION) is checked against the full version: its SHA-256
 # (ARG PERL_SHA256) is checked by the build.
 #
+# The Caravan of ci.yml (CARAVAN_VERSION) is checked in the same way against that of the Dockerfile
+# (ARG CARAVAN_VERSION), and so is its SHA-256 for Linux x86_64. They are moved by hand.
+#
 # Usage: perl scripts/check-perl-version.pl
 #
 # It runs on any Perl 5 (the CI job runs it on the runner's), so it uses none of the newer features.
@@ -32,6 +35,10 @@ sub slurp {
 my ( $want, $point ) = slurp('Dockerfile') =~ /^FROM\s+perl:($V)\.([0-9]+)\s*$/m
     or die "Dockerfile: no FROM perl:<version>.<n> line\n";
 my $full = "$want.$point";
+my ($caravan) = slurp('Dockerfile') =~ /^ARG\s+CARAVAN_VERSION=([0-9.]+)\s*$/m
+    or die "Dockerfile: no ARG CARAVAN_VERSION=<version> line\n";
+my ($caravan_sha256) = slurp('Dockerfile') =~ /^ARG\s+CARAVAN_SHA256_X86_64=([0-9a-f]{64})\s*$/m
+    or die "Dockerfile: no ARG CARAVAN_SHA256_X86_64=<SHA-256> line\n";
 
 my $ci      = slurp('.github/workflows/ci.yml');
 my $publish = slurp('.github/workflows/publish.yml');
@@ -55,6 +62,11 @@ my @found = (
     # Of the full version: the image builds that Perl from its source.
     [ 'docker/Dockerfile: the Perl built (ARG PERL_VERSION=<version>.<n>)',
         [ slurp('docker/Dockerfile') =~ /^ARG\s+PERL_VERSION=($V\.[0-9]+)\s*$/mg ], $full ],
+
+    [ 'ci.yml: the Caravan of setup-caravan (CARAVAN_VERSION: <version>)',
+        [ $ci =~ /^\s*CARAVAN_VERSION:\s*["']?([0-9.]+)["']?\s*$/mg ], $caravan ],
+    [ 'ci.yml: the SHA-256 of Caravan for Linux (CARAVAN_SHA256_LINUX: <SHA-256>)',
+        [ $ci =~ /^\s*CARAVAN_SHA256_LINUX:\s*["']?([0-9a-f]{64})["']?\s*$/mg ], $caravan_sha256 ],
 );
 
 my @errors;
@@ -71,9 +83,9 @@ for my $entry (@found) {
 }
 
 if (@errors) {
-    print STDERR "The Perl of Dockerfile is $full, but:\n";
+    print STDERR "The Perl of Dockerfile is $full, and its Caravan $caravan, but:\n";
     print STDERR "  $_\n" for @errors;
     print STDERR "Update them in the same pull request (AGENTS.md, \"テスト\").\n";
     exit 1;
 }
-print "Perl $full everywhere\n";
+print "Perl $full and Caravan $caravan everywhere\n";

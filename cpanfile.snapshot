@@ -232,6 +232,7 @@ DISTRIBUTIONS
       File::Spec 3.12
       File::Temp 0.19
       File::Which 0.05
+      Mac::SystemDirectory 0.04
       POSIX 0
       perl 5.008003
   File-ShareDir-1.118
@@ -314,21 +315,22 @@ DISTRIBUTIONS
       Time::Zone 0
       perl 5.006002
       strict 0
-  IO-Socket-SSL-2.099
-    pathname: S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz
+  IO-Socket-SSL-2.100
+    pathname: S/SU/SULLR/IO-Socket-SSL-2.100.tar.gz
     provides:
-      IO::Socket::SSL 2.099
+      IO::Socket::SSL 2.100
       IO::Socket::SSL::Intercept 2.056
-      IO::Socket::SSL::OCSP_Cache 2.099
-      IO::Socket::SSL::OCSP_Resolver 2.099
+      IO::Socket::SSL::OCSP_Cache 2.100
+      IO::Socket::SSL::OCSP_Resolver 2.100
       IO::Socket::SSL::PublicSuffix undef
-      IO::Socket::SSL::SSL_Context 2.099
-      IO::Socket::SSL::SSL_HANDLE 2.099
-      IO::Socket::SSL::Session_Cache 2.099
-      IO::Socket::SSL::Trace 2.099
+      IO::Socket::SSL::SSL_Context 2.100
+      IO::Socket::SSL::SSL_HANDLE 2.100
+      IO::Socket::SSL::Session_Cache 2.100
+      IO::Socket::SSL::Trace 2.100
       IO::Socket::SSL::Utils 2.015
     requirements:
       ExtUtils::MakeMaker 0
+      Mozilla::CA 0
       Net::SSLeay 1.46
       Scalar::Util 0
   IPC-Run-20260402.0
@@ -506,6 +508,17 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006
+  Mac-SystemDirectory-0.14
+    pathname: E/ET/ETHER/Mac-SystemDirectory-0.14.tar.gz
+    provides:
+      Mac::SystemDirectory 0.14
+    requirements:
+      Exporter 0
+      ExtUtils::MakeMaker 0
+      XSLoader 0
+      perl 5.006
+      strict 0
+      warnings 0
   Minilla-v3.3.2
     pathname: S/SO/SONGMU/Minilla-v3.3.2.tar.gz
     provides:
@@ -762,6 +775,12 @@ DISTRIBUTIONS
       Text::LineFold 0
       perl 5.008001
       strictures 2
+  Mozilla-CA-20261204
+    pathname: L/LW/LWP/Mozilla-CA-20261204.tar.gz
+    provides:
+      Mozilla::CA 20261204
+    requirements:
+      ExtUtils::MakeMaker 0
   Net-SSLeay-2.00
     pathname: C/CH/CHRISN/Net-SSLeay-2.00.tar.gz
     provides:

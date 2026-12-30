@@ -11,6 +11,15 @@ on:
 permissions:
   contents: read
 
+env:
+  # The Caravan of the jobs that install the versions of cpanfile.snapshot (AGENTS.md, "テスト"): that of the
+  # Dockerfile (scripts/check-perl-version.pl checks it), with the SHA-256 of its archives for the runners
+  # (Linux x86_64, macOS arm64), those of SHA256SUMS of the release. `perl-version: system` of
+  # setup-caravan is the perl on PATH, of the image or of actions-setup-perl.
+  CARAVAN_VERSION: 1.0.2
+  CARAVAN_SHA256_LINUX: 08fec5486810ad2d7f6e7af17479fac5981c66fec8e9f6d31477eccf88db8b83
+  CARAVAN_SHA256_MACOS: f4ecc7a5d6ae39a3058f8f4adbf1fe163edd600d6c8413232be6111578a30922
+
 jobs:
   # Only the newest stable Perl is supported (README.md, "REQUIREMENTS"), so the tests run on it alone.
   # The development release (perl:devel, 5.45.x now) runs too, to catch early the changes to the
@@ -40,15 +49,24 @@ jobs:
           persist-credentials: false
       - name: perl -V
         run: perl -V
+      - uses: miyagawa/setup-caravan@v1.0.0
+        with:
+          version: ${{ env.CARAVAN_VERSION }}
+          checksum: ${{ env.CARAVAN_SHA256_LINUX }}
+          perl-version: system
       - name: Install dependencies
-        run: cpanm --quiet --notest --installdeps --with-configure .
+        run: caravan install --frozen
       - name: Test
-        run: prove -l -r t
+        run: caravan exec -- prove -l -r t
 
   # The same tests on macOS and Windows, with the Perl of actions-setup-perl (the latest stable one, as
   # everywhere else; scripts/check-perl-version.pl checks it). Only the newest Perl is supported, on any OS
   # (#21). actions-setup-perl downloads Perl from GitHub Releases without a token, which fails with 504
   # when GitHub throttles anonymous traffic; re-run the failed job then.
+  #
+  # Caravan has no release for Windows, so the dependencies are installed with cpanm there. They are the
+  # newest ones, not those of cpanfile.snapshot: with the dist job, it finds a new release that breaks the
+  # module.
   os:
     name: test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -66,14 +84,36 @@ jobs:
           perl-version: '5.44'
       - name: perl -V
         run: perl -V
+      - uses: miyagawa/setup-caravan@v1.0.0
+        if: runner.os != 'Windows'
+        with:
+          version: ${{ env.CARAVAN_VERSION }}
+          checksum: ${{ env.CARAVAN_SHA256_MACOS }}
+          perl-version: system
       - name: Install dependencies
-        run: cpanm --quiet --notest --installdeps --with-configure .
+        id: install
+        if: runner.os != 'Windows'
+        run: caravan install --frozen
+      # Some modules need others on macOS alone (Mozilla::CA for IO::Socket::SSL), which `caravan install` on
+      # Linux does not write into cpanfile.snapshot. The diff to apply is in the log (AGENTS.md, "テスト").
+      - name: Show the modules cpanfile.snapshot lacks for macOS
+        if: failure() && steps.install.outcome == 'failure'
+        run: |
+          caravan install
+          git --no-pager diff --no-color -- cpanfile.snapshot cpanfile.snapshot.sha256
       - name: Test
+        if: runner.os != 'Windows'
+        run: caravan exec -- prove -l -r t
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        run: cpanm --quiet --notest --installdeps --with-configure .
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
         run: prove -l -r t
         env:
           # The gcc of the Windows runners has another C runtime (UCRT) than this perl (msvcrt, gcc 8.3), and
           # the Imager it builds dies when loaded: the tests that draw with Imager are skipped there (#21).
-          ACME_PRETTYCURE_SKIP_IMAGER: ${{ runner.os == 'Windows' && '1' || '' }}
+          ACME_PRETTYCURE_SKIP_IMAGER: '1'
 
   # The coverage of the tests, sent to Coveralls with Devel::Cover::Report::Coveralls (the module of the
   # author; #21). The repository is enabled on coveralls.io; GITHUB_TOKEN is the token there.
@@ -89,18 +129,26 @@ jobs:
       # The checkout belongs to another user than the container's root, and the report runs git.
       - name: Configure git
         run: git config --system --add safe.directory '*'
+      - uses: miyagawa/setup-caravan@v1.0.0
+        with:
+          version: ${{ env.CARAVAN_VERSION }}
+          checksum: ${{ env.CARAVAN_SHA256_LINUX }}
+          perl-version: system
       - name: Install dependencies
-        run: |
-          cpanm --quiet --notest --installdeps --with-configure .
-          cpanm --quiet --notest Devel::Cover Devel::Cover::Report::Coveralls
+        run: caravan install --frozen
+      # Devel::Cover and its report are not in cpanfile: --with adds them to these runs alone.
       - name: Test with Devel::Cover
         env:
           HARNESS_PERL_SWITCHES: -MDevel::Cover=+ignore,^t/
-        run: prove -l -r t
+        run: >-
+          caravan run --frozen --with Devel::Cover --with Devel::Cover::Report::Coveralls
+          prove -l -r t
       - name: Send the coverage to Coveralls
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: cover -report coveralls
+        run: >-
+          caravan run --frozen --with Devel::Cover --with Devel::Cover::Report::Coveralls
+          cover -report coveralls
 
   # The author tests of xt/ (Perl::Critic, with xt/perlcriticrc).
   author:
@@ -112,10 +160,15 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: miyagawa/setup-caravan@v1.0.0
+        with:
+          version: ${{ env.CARAVAN_VERSION }}
+          checksum: ${{ env.CARAVAN_SHA256_LINUX }}
+          perl-version: system
       - name: Install dependencies
-        run: cpanm --quiet --notest --installdeps --with-configure --with-develop .
+        run: caravan install --frozen
       - name: Author tests
-        run: prove -l xt
+        run: caravan exec -- prove -l xt
 
   # The tarball that publish.yml uploads, made the same way (`minil dist --no-test --skip-prepare` in the
   # build job of the shared publish-cpan.yml, scripts/tagpr/.github/workflows/), so that what goes into
