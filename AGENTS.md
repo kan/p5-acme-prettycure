@@ -78,6 +78,10 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
   どちらも Caravan が書くので、手で編集しない。`cpanfile` を変えたら `--frozen` を付けずに
   `caravan install` を実行し、2 つとも同じ PR でコミットする。依存を新しい版に上げるのは `caravan update`
   （Dependabot は上げない）。公開から 3 日たっていない版は選ばれない（`caravan.toml` の `cooldown`）
+- **macOS でだけ要るモジュール（`Mozilla::CA` など）は、Linux の `caravan install` では `cpanfile.snapshot` に
+  入らない。** 足りないと `test (macos-latest)` が落ち、足す差分が
+  「Show the modules cpanfile.snapshot lacks for macOS」のステップのログに出る。その差分を `git apply` で
+  取り込んでコミットする
 - `caravan install` が入れるのは runtime、test、develop の `requires` だけ。`configure` は入らないので、
   `minil` に要る `Module::Build::Tiny` は `develop` にも書いてある。`recommends` も入らないが、JPEG と GIF の
   画像は、Imager がビルドのときに libjpeg と giflib のヘッダー（イメージに入っている）を見つけて読めるようにする

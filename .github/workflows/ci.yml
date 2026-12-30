@@ -91,8 +91,16 @@ jobs:
           checksum: ${{ env.CARAVAN_SHA256_MACOS }}
           perl-version: system
       - name: Install dependencies
+        id: install
         if: runner.os != 'Windows'
         run: caravan install --frozen
+      # Some modules need others on macOS alone (Mozilla::CA for IO::Socket::SSL), which `caravan install` on
+      # Linux does not write into cpanfile.snapshot. The diff to apply is in the log (AGENTS.md, "テスト").
+      - name: Show the modules cpanfile.snapshot lacks for macOS
+        if: failure() && steps.install.outcome == 'failure'
+        run: |
+          caravan install
+          git --no-pager diff --no-color -- cpanfile.snapshot cpanfile.snapshot.sha256
       - name: Test
         if: runner.os != 'Windows'
         run: caravan exec -- prove -l -r t
