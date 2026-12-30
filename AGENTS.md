@@ -34,7 +34,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 | `t/` | テスト（Test2::V0）。`t/lib/Test/PrettyCure.pm` が共通部分、`t/50_data.t` がデータの整合性、`t/90_perl_features.t` が使えていない Perl の機能の TODO |
 | `xt/` | author tests（Perl::Critic、POD、META.json） |
 | `author/` | 開発用のスクリプト（キャラクターのファイルの生成、画像の URL の確認、1.0.0 の記録）と、データの定期更新の手順（`periodic-update.md`。配布物には入れない） |
-| `cpanfile.snapshot`、`cpanfile.snapshot.sha256`、`caravan.toml` | 開発に使う依存の版とチェックサムの固定と、Caravan の設定（下の「テスト」）。配布物には入れない |
+| `caravan.toml` | Caravan の設定（下の「テスト」）。配布物には入れない |
 | `scripts/tagpr/` | kan/tagpr-scripts の subtree。手で編集しない |
 | `scripts/check-perl-version.pl` | Perl と Caravan の版が揃っているかの確認 |
 | `scripts/check-docker-image.sh`、`scripts/count-fixable.sh` | 配布用のイメージの動作の確認と、Grype の結果から修正版のある Alpine のパッケージの脆弱性を数えるもの（`image.yml`、`image-scan.yml`、`ci.yml` が使う） |
@@ -60,7 +60,7 @@ Acme::PrettyCure の開発の手引き。人にも、自動で PR を出すエ�
 `Dockerfile`（公式の `perl:5.44.0` に [Caravan](https://caravan.cpanmin.us/) を足したもの）からビルドされる。
 
 ```sh
-docker compose run --rm perl caravan install --frozen           # 依存を入れる（下のボリューム）
+docker compose run --rm perl caravan install                    # 依存を入れる（下のボリューム）
 docker compose run --rm perl caravan exec -- prove -lr t        # 全テスト
 docker compose run --rm perl caravan exec -- prove -l xt        # author tests（Perl::Critic、POD、META.json）
 docker compose run --rm perl caravan exec -- minil build        # 生成物の作り直し（下の「生成物」）
@@ -74,15 +74,12 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
 - 依存は、コンテナの `HOME`（`/home/dev`、名前付きボリューム `home`）の `~/.caravan` に入る（repo の
   `local/` ではない）。コンテナの中では、依存を使うコマンド（`prove`、`minil`、`perl`）に `caravan exec --` を
   付ける。付けないと依存が見つからない
-- **依存の版は `cpanfile.snapshot`、アーカイブの SHA-256 は `cpanfile.snapshot.sha256` で固定している。**
-  どちらも Caravan が書くので、手で編集しない。`cpanfile` を変えたら `--frozen` を付けずに
-  `caravan install` を実行し、2 つとも同じ PR でコミットする。依存を新しい版に上げるのは `caravan update`
-  （Dependabot は上げない）。公開から 3 日たっていない版は選ばれない（`caravan.toml` の `cooldown`）
-- 脆弱性の修正版は 3 日待たずに上げる（`caravan update --cooldown-exempt <モジュール> <モジュール>`）
-- **macOS でだけ要るモジュール（`Mozilla::CA` など）は、Linux の `caravan install` では `cpanfile.snapshot` に
-  入らない。** 入っていたものも、それを要るモジュールを Linux で新しい版に上げると消える。足りないと
-  `test (macos-latest)` が落ち、足す差分が「Show the modules cpanfile.snapshot lacks for macOS」の
-  ステップのログに出る。その差分を `git apply` で取り込んでコミットする
+- **`cpanfile.snapshot` と `cpanfile.snapshot.sha256` はコミットしない**（`.gitignore` 済み）。CPAN に出す
+  ライブラリで、利用者には使われないため、依存の版を固定せず、CI は毎回、最新の版で試す。公開から 3 日
+  たっていない版は選ばれない（`caravan.toml` の `cooldown`。cpanm を使う `test (windows-latest)` と `dist` を除く）
+- `caravan install` は、手元に `cpanfile.snapshot` があればその版を使い続ける。CI と同じ最新の版にするには
+  `caravan update` を実行する。3 日待たずに脆弱性の修正版を入れるときは
+  `caravan update --cooldown-exempt <モジュール> <モジュール>`
 - `caravan install` が入れるのは runtime、test、develop の `requires` だけ。`configure` は入らないので、
   `minil` に要る `Module::Build::Tiny` は `develop` にも書いてある。`recommends` も入らないが、JPEG と GIF の
   画像は、Imager がビルドのときに libjpeg と giflib のヘッダー（イメージに入っている）を見つけて読めるようにする
@@ -109,7 +106,7 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
   ビルドする）。チェックサムは https://www.cpan.org/src/5.0/ の `perl-<版>.<番号>.tar.gz.sha256.txt`
 - `.github/workflows/ci.yml` の `perl: '<版>'`、`image: perl:<版>`、`perl-version: '<版>'`（macOS / Windows）
 - `.github/workflows/publish.yml` の `perl-version`
-- `cpanfile` の `requires 'perl' => '5.0<版>'`。変えたら `caravan install` で `cpanfile.snapshot` も更新する
+- `cpanfile` の `requires 'perl' => '5.0<版>'`
 - `lib/Acme/PrettyCure.pm` の POD の REQUIREMENTS（「今は Perl <版>」）。`README.md` は `minil build` で作り直す
 
 あわせて、`t/90_perl_features.t` の TODO が新しい Perl で通る（直った）ようになっていれば、TODO を外して
@@ -164,9 +161,8 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
 `verify-lockfile.yml` の `Verify actions.lock` も必須。必須のチェックはブランチ保護（`RELEASE.md`）で設定する。
 ジョブを足したり名前を変えたりしたら、ブランチ保護と、この表と、`RELEASE.md` を合わせて直す。
 
-`test`（Windows を除く）、`author`、`coverage`、`docker` は、`cpanfile.snapshot` の版の依存を Caravan で入れる。
-`test (windows-latest)` と `dist` は、cpanm で最新の版を入れる。依存の新しい版で動かなくなったことは、
-この 2 つで見つかる。
+依存は、`test`（Windows を除く）、`author`、`coverage`、`docker` では Caravan で、`test (windows-latest)` と
+`dist` では cpanm で入れる。どちらも版を固定していないので、変更と関係なく、依存の新しい版が原因で落ちることがある。
 
 ## バージョンとリリース
 

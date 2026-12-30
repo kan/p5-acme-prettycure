@@ -9,11 +9,10 @@ manage_changes = false
 
 [FileGatherer]
 # Not part of the distribution: scripts/ (the git subtree of kan/tagpr-scripts at scripts/tagpr/, and
-# scripts/check-perl-version.pl), the development container, the files of Caravan (caravan.toml,
-# cpanfile.snapshot, cpanfile.snapshot.sha256), and the files for the development of this repository
-# (AGENTS.md, RELEASE.md, author/periodic-update.md, .github/), as the other modules of the author do (#21).
+# scripts/check-perl-version.pl), the development container, the settings of Caravan (caravan.toml), and
+# the files for the development of this repository (AGENTS.md, RELEASE.md, author/periodic-update.md, .github/), as the other modules of the author do (#21).
 exclude_match = [
     "^scripts/", "^Dockerfile$", "^docker-compose\\.yml$", "^docker/",
-    "^caravan\\.toml$", "^cpanfile\\.snapshot",
+    "^caravan\\.toml$",
     "^AGENTS\\.md$", "^RELEASE\\.md$", "^author/periodic-update\\.md$", "^\\.github/", "\\.pause$",
 ]

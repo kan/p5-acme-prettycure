@@ -1,5 +1,5 @@
 # Development image: the official perl image with Caravan (https://caravan.cpanmin.us/), which installs the
-# modules of cpanfile.snapshot. Used by docker-compose.yml (AGENTS.md, "テスト"); not part of the
+# modules of cpanfile. Used by docker-compose.yml (AGENTS.md, "テスト"); not part of the
 # distribution (minil.toml excludes it).
 #
 # The Perl here is the one the module supports (the latest stable one). scripts/check-perl-version.pl

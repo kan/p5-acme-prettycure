@@ -1,6 +1,6 @@
 # The development container (AGENTS.md, "テスト"):
 #
-#   docker compose run --rm perl caravan install --frozen
+#   docker compose run --rm perl caravan install
 #   docker compose run --rm perl caravan exec -- prove -lr t
 services:
   perl:

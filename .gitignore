@@ -15,6 +15,9 @@ MANIFEST.bak
 
 # The dependencies installed by Caravan / cpm / carton (local544/: those of a Perl 5.44 of its own)
 /.caravan/
+# Written by `caravan install`. Not committed: this is a library, tested with the newest releases (AGENTS.md)
+/cpanfile.snapshot
+/cpanfile.snapshot.sha256
 /carton.lock
 /.carton/
 /local/
