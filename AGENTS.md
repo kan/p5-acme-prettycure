@@ -80,18 +80,17 @@ docker compose run --rm perl caravan exec -- minil build        # 生成物の�
   （Dependabot は上げない）。公開から 3 日たっていない版は選ばれない（`caravan.toml` の `cooldown`）
 - 脆弱性の修正版は 3 日待たずに上げる（`caravan update --cooldown-exempt <モジュール> <モジュール>`）
 - **macOS でだけ要るモジュール（`Mozilla::CA` など）は、Linux の `caravan install` では `cpanfile.snapshot` に
-  入らない。** 入っていたものも、それを要るモジュールを Linux で新しい版に上げると消える。足りないと `test (macos-latest)` が落ち、足す差分が
-  「Show the modules cpanfile.snapshot lacks for macOS」のステップのログに出る。その差分を `git apply` で
-  取り込んでコミットする
+  入らない。** 入っていたものも、それを要るモジュールを Linux で新しい版に上げると消える。足りないと
+  `test (macos-latest)` が落ち、足す差分が「Show the modules cpanfile.snapshot lacks for macOS」の
+  ステップのログに出る。その差分を `git apply` で取り込んでコミットする
 - `caravan install` が入れるのは runtime、test、develop の `requires` だけ。`configure` は入らないので、
   `minil` に要る `Module::Build::Tiny` は `develop` にも書いてある。`recommends` も入らないが、JPEG と GIF の
   画像は、Imager がビルドのときに libjpeg と giflib のヘッダー（イメージに入っている）を見つけて読めるようにする
 - `caravan install` が失敗したら、エラーに出るログのファイルを
   `docker compose run --rm perl cat <ログのパス>` で読む
-- Caravan の版は `Dockerfile` の `ARG CARAVAN_VERSION` と、アーキテクチャごとの `ARG CARAVAN_SHA256_*`
-  （リリースの `SHA256SUMS` の値）、`ci.yml` の `CARAVAN_VERSION` と `CARAVAN_SHA256_*` で固定している。
-  Dependabot は上げないので、すべて同じ PR で手で上げる（`Dockerfile` と `ci.yml` がずれていると
-  `perl-version-sync` が落ちる）
+- Caravan の版とアーカイブの SHA-256（リリースの `SHA256SUMS` の値）は、`Dockerfile` の `ARG CARAVAN_*` と
+  `ci.yml` の `CARAVAN_*` で固定している。Dependabot は上げないので、すべて同じ PR で手で上げる。
+  `Dockerfile` と `ci.yml` がずれていると `perl-version-sync` が落ちる
 - カバレッジは、コンテナの中（`docker compose run --rm perl bash`）で次を実行する
   （`--with` は `cpanfile` に無いモジュールをその実行にだけ足す）
 

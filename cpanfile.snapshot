@@ -330,6 +330,7 @@ DISTRIBUTIONS
       IO::Socket::SSL::Utils 2.015
     requirements:
       ExtUtils::MakeMaker 0
+      Mozilla::CA 0
       Net::SSLeay 1.46
       Scalar::Util 0
   IPC-Run-20260402.0
@@ -774,6 +775,12 @@ DISTRIBUTIONS
       Text::LineFold 0
       perl 5.008001
       strictures 2
+  Mozilla-CA-20261204
+    pathname: L/LW/LWP/Mozilla-CA-20261204.tar.gz
+    provides:
+      Mozilla::CA 20261204
+    requirements:
+      ExtUtils::MakeMaker 0
   Net-SSLeay-2.00
     pathname: C/CH/CHRISN/Net-SSLeay-2.00.tar.gz
     provides:
